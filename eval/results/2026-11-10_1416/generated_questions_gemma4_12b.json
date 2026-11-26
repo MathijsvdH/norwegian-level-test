@@ -1,0 +1,460 @@
+[
+  {
+    "model": "gemma4:12b",
+    "level": "A1",
+    "grammar_area": "word_order",
+    "ok": true,
+    "llm_calls": 5,
+    "rejections": [
+      {
+        "check": "answer_in_sentence",
+        "detail": "answer 'bor jeg' already appears in the sentence",
+        "sentence": "Hjemme ___ bor jeg."
+      },
+      {
+        "check": "repeated_word",
+        "detail": "'går vi' gives the repeated word 'vi vi'",
+        "sentence": "Om vinteren ___ vi går på skolen."
+      },
+      {
+        "check": "answer_in_sentence",
+        "detail": "answer 'trener jeg' already appears in the sentence",
+        "sentence": "Om kvelden ___ trener jeg."
+      }
+    ],
+    "question": {
+      "sentence": "Etter skolen ___ til stranden.",
+      "hint": "(jeg, drar)",
+      "accepted_answers": [
+        "drar jeg"
+      ],
+      "explanation": "In Norwegian, the verb must be the second element in a sentence, causing inversion when the sentence starts with an adverbial phrase.",
+      "type": "fill_blank",
+      "level": "A1",
+      "grammar_area": "word_order",
+      "topic": "holidays",
+      "model": "gemma4:12b"
+    },
+    "seconds": 31.0
+  },
+  {
+    "model": "gemma4:12b",
+    "level": "A1",
+    "grammar_area": "noun_gender",
+    "ok": true,
+    "llm_calls": 2,
+    "rejections": [],
+    "question": {
+      "sentence": "Jeg bor i ___ store hus.",
+      "hint": "stor",
+      "accepted_answers": [
+        "et"
+      ],
+      "explanation": "The word 'hus' is a neuter noun, so the indefinite article 'et' is required.",
+      "type": "fill_blank",
+      "level": "A1",
+      "grammar_area": "noun_gender",
+      "topic": "housing",
+      "model": "gemma4:12b"
+    },
+    "seconds": 7.9
+  },
+  {
+    "model": "gemma4:12b",
+    "level": "A1",
+    "grammar_area": "verb_tense",
+    "ok": true,
+    "llm_calls": 3,
+    "rejections": [
+      {
+        "check": "wrong_word_class",
+        "detail": "'går' is tagged ['NOUN'], which doesn't fit verb_tense",
+        "sentence": "I ___ (å gå) i skogen nå."
+      }
+    ],
+    "question": {
+      "sentence": "Jeg ___ (å bruke) mobilen min nå.",
+      "hint": "å bruke",
+      "accepted_answers": [
+        "bruker"
+      ],
+      "explanation": "The word 'nå' indicates the present tense.",
+      "type": "fill_blank",
+      "level": "A1",
+      "grammar_area": "verb_tense",
+      "topic": "technology",
+      "model": "gemma4:12b"
+    },
+    "seconds": 12.7
+  },
+  {
+    "model": "gemma4:12b",
+    "level": "A1",
+    "grammar_area": "preposition",
+    "ok": true,
+    "llm_calls": 2,
+    "rejections": [],
+    "question": {
+      "sentence": "Vi går ___ fjellet i dag.",
+      "hint": "",
+      "accepted_answers": [
+        "på"
+      ],
+      "explanation": "The preposition 'på' is used with 'fjellet' to indicate being on top of a mountain.",
+      "type": "fill_blank",
+      "level": "A1",
+      "grammar_area": "preposition",
+      "topic": "nature",
+      "model": "gemma4:12b"
+    },
+    "seconds": 7.1
+  },
+  {
+    "model": "gemma4:12b",
+    "level": "A2",
+    "grammar_area": "word_order",
+    "ok": true,
+    "llm_calls": 5,
+    "rejections": [
+      {
+        "check": "repeated_word",
+        "detail": "'åt vi' gives the repeated word 'vi vi'",
+        "sentence": "Etterpå ___ vi spiste middag."
+      },
+      {
+        "check": "unsolvable",
+        "detail": "solver answered 'spilte', not in ['spilte jeg']",
+        "sentence": "I fjor ___ fotball med vennene mine."
+      }
+    ],
+    "question": {
+      "sentence": "I morgen ___ en ny telefon.",
+      "hint": "(jeg, kjøper)",
+      "accepted_answers": [
+        "kjøper jeg"
+      ],
+      "explanation": "In Norwegian, the verb must be the second element in a sentence, requiring inversion when a time expression starts the sentence.",
+      "type": "fill_blank",
+      "level": "A2",
+      "grammar_area": "word_order",
+      "topic": "technology",
+      "model": "gemma4:12b"
+    },
+    "seconds": 22.9
+  },
+  {
+    "model": "gemma4:12b",
+    "level": "A2",
+    "grammar_area": "noun_gender",
+    "ok": true,
+    "llm_calls": 3,
+    "rejections": [
+      {
+        "check": "hint_gives_answer",
+        "detail": "hint 'en' gives away the answer 'en'",
+        "sentence": "Jeg kjøpte ___ nye bil i går."
+      }
+    ],
+    "question": {
+      "sentence": "Jeg kjøpte ___ nye bil i går.",
+      "hint": "ny",
+      "accepted_answers": [
+        "en"
+      ],
+      "explanation": "The sentence requires the indefinite article 'en' to agree with the feminine noun 'bil'.",
+      "type": "fill_blank",
+      "level": "A2",
+      "grammar_area": "noun_gender",
+      "topic": "money",
+      "model": "gemma4:12b"
+    },
+    "seconds": 12.5
+  },
+  {
+    "model": "gemma4:12b",
+    "level": "A2",
+    "grammar_area": "verb_tense",
+    "ok": true,
+    "llm_calls": 3,
+    "rejections": [
+      {
+        "check": "wrong_word_class",
+        "detail": "'møtte' is tagged ['ADJ'], which doesn't fit verb_tense",
+        "sentence": "I ___ (møte) vennene mine i går kveld."
+      }
+    ],
+    "question": {
+      "sentence": "I ___ (kjøpe) en ny jakke i går fordi den var på salg.",
+      "hint": "kjøpe",
+      "accepted_answers": [
+        "kjøpte"
+      ],
+      "explanation": "The word 'i går' (yesterday) indicates the past tense.",
+      "type": "fill_blank",
+      "level": "A2",
+      "grammar_area": "verb_tense",
+      "topic": "money",
+      "model": "gemma4:12b"
+    },
+    "seconds": 15.3
+  },
+  {
+    "model": "gemma4:12b",
+    "level": "A2",
+    "grammar_area": "preposition",
+    "ok": true,
+    "llm_calls": 4,
+    "rejections": [
+      {
+        "check": "unsolvable",
+        "detail": "solver answered 'for', not in ['i']",
+        "sentence": "Jeg flyttet inn i det nye huset ___ forrige måned."
+      }
+    ],
+    "question": {
+      "sentence": "Jeg jobber ___ et kontor i sentrum.",
+      "hint": "",
+      "accepted_answers": [
+        "på"
+      ],
+      "explanation": "The preposition 'på' is used when describing a workplace.",
+      "type": "fill_blank",
+      "level": "A2",
+      "grammar_area": "preposition",
+      "topic": "work",
+      "model": "gemma4:12b"
+    },
+    "seconds": 14.9
+  },
+  {
+    "model": "gemma4:12b",
+    "level": "B1",
+    "grammar_area": "word_order",
+    "ok": false,
+    "llm_calls": 5,
+    "rejections": [
+      {
+        "check": "repeated_word",
+        "detail": "'åt vi' gives the repeated word 'vi vi'",
+        "sentence": "Etterpå ___ vi spiste middag."
+      },
+      {
+        "check": "answer_in_sentence",
+        "detail": "answer 'reiste vi' already appears in the sentence",
+        "sentence": "I fjor ___ reiste vi til Bergen med tog."
+      },
+      {
+        "check": "unsolvable",
+        "detail": "solver answered 'drar', not in ['drar jeg', 'starter jeg', 'begynner jeg']",
+        "sentence": "Klokka åtte ___ trener jeg på treningssenteret for å holde meg i form."
+      },
+      {
+        "check": "answer_in_sentence",
+        "detail": "answer 'spilte de' already appears in the sentence",
+        "sentence": "Etterpå ___ spilte de fotball i parken."
+      }
+    ],
+    "seconds": 33.2
+  },
+  {
+    "model": "gemma4:12b",
+    "level": "B1",
+    "grammar_area": "noun_gender",
+    "ok": true,
+    "llm_calls": 5,
+    "rejections": [
+      {
+        "check": "hint_gives_answer",
+        "detail": "hint 'det' gives away the answer 'det'",
+        "sentence": "Jeg liker ikke å gå ut når det er ___ kaldt ute."
+      },
+      {
+        "check": "unsolvable",
+        "detail": "solver answered 'skogen', not in ['den']",
+        "sentence": "Jeg liker å gå tur i ___ skogen når det er fint vær."
+      }
+    ],
+    "question": {
+      "sentence": "Jeg har kjøpt ___ nye laptopen min fordi den gamle ble ødelagt.",
+      "hint": "",
+      "accepted_answers": [
+        "en"
+      ],
+      "explanation": "The noun 'laptop' is masculine, requiring the indefinite article 'en'.",
+      "type": "fill_blank",
+      "level": "B1",
+      "grammar_area": "noun_gender",
+      "topic": "technology",
+      "model": "gemma4:12b"
+    },
+    "seconds": 24.3
+  },
+  {
+    "model": "gemma4:12b",
+    "level": "B1",
+    "grammar_area": "verb_tense",
+    "ok": true,
+    "llm_calls": 2,
+    "rejections": [],
+    "question": {
+      "sentence": "Jeg ___ (betale) regningen i går, så nå har jeg ikke mer penger igjen.",
+      "hint": "betale",
+      "accepted_answers": [
+        "betalte"
+      ],
+      "explanation": "The word 'i går' (yesterday) indicates that the preterite tense must be used.",
+      "type": "fill_blank",
+      "level": "B1",
+      "grammar_area": "verb_tense",
+      "topic": "money",
+      "model": "gemma4:12b"
+    },
+    "seconds": 8.8
+  },
+  {
+    "model": "gemma4:12b",
+    "level": "B1",
+    "grammar_area": "preposition",
+    "ok": true,
+    "llm_calls": 2,
+    "rejections": [],
+    "question": {
+      "sentence": "Jeg gleder meg til å spise middag ___ restauranten i kveld.",
+      "hint": "",
+      "accepted_answers": [
+        "på"
+      ],
+      "explanation": "The preposition 'på' is used with 'restaurant' when referring to a location.",
+      "type": "fill_blank",
+      "level": "B1",
+      "grammar_area": "preposition",
+      "topic": "food",
+      "model": "gemma4:12b"
+    },
+    "seconds": 7.7
+  },
+  {
+    "model": "gemma4:12b",
+    "level": "B2",
+    "grammar_area": "word_order",
+    "ok": true,
+    "llm_calls": 5,
+    "rejections": [
+      {
+        "check": "repeated_word",
+        "detail": "'skal vi' gives the repeated word 'vi vi'",
+        "sentence": "På lørdag ___ vi skal besøke den nye utleieboligen for å vurdere leiekontrakten."
+      },
+      {
+        "check": "unsolvable",
+        "detail": "solver answered 'skal', not in ['skal vi']",
+        "sentence": "Neste uke ___ planlegger vi å reise til utlandet for å få litt avkobling fra hverdagens stress."
+      }
+    ],
+    "question": {
+      "sentence": "I morgen ___ en ny strategi for effektivisering av arbeidsflyten.",
+      "hint": "(ledelsen innføre, vil)",
+      "accepted_answers": [
+        "vil ledelsen innføre",
+        "skal ledelsen innføre",
+        "blir ledelsen innført"
+      ],
+      "explanation": "When a sentence starts with an adverbial phrase like 'I morgen', the verb must come in the second position (V2 rule), followed by the subject.",
+      "type": "fill_blank",
+      "level": "B2",
+      "grammar_area": "word_order",
+      "topic": "work",
+      "model": "gemma4:12b"
+    },
+    "seconds": 29.1
+  },
+  {
+    "model": "gemma4:12b",
+    "level": "B2",
+    "grammar_area": "noun_gender",
+    "ok": true,
+    "llm_calls": 3,
+    "rejections": [
+      {
+        "check": "hint_gives_answer",
+        "detail": "hint 'en' gives away the answer 'en'",
+        "sentence": "Det er viktig for idrettsutøvere å opprettholde ___ sunne livsstil for å unngå belastningsskader."
+      }
+    ],
+    "question": {
+      "sentence": "Det er viktig å vurdere ___ sosiale konsekvenser av den raske urbaniseringen i storbyene.",
+      "hint": "sosial",
+      "accepted_answers": [
+        "de"
+      ],
+      "explanation": "The word 'konsekvenser' is a plural noun, so the definite plural article 'de' is required.",
+      "type": "fill_blank",
+      "level": "B2",
+      "grammar_area": "noun_gender",
+      "topic": "housing",
+      "model": "gemma4:12b"
+    },
+    "seconds": 18.2
+  },
+  {
+    "model": "gemma4:12b",
+    "level": "B2",
+    "grammar_area": "verb_tense",
+    "ok": true,
+    "llm_calls": 3,
+    "rejections": [
+      {
+        "check": "wrong_word_class",
+        "detail": "'had det begynt' is tagged ['SCONJ', 'PRON', 'VERB'], which doesn't fit verb_tense",
+        "sentence": "Da vi endelig kom frem til fjelltoppen, ___ (å begynne) det å snø kraftig, noe som gjorde turen betydelig vanskeligere."
+      }
+    ],
+    "question": {
+      "sentence": "Da læreren kom inn i klasserommet, ___ elevene allerede begynt å skrive på oppgavene sine. (å begynne)",
+      "hint": "å begynne",
+      "accepted_answers": [
+        "had"
+      ],
+      "explanation": "The past perfect 'had begun' is used to describe an action completed before another action in the past.",
+      "type": "fill_blank",
+      "level": "B2",
+      "grammar_area": "verb_tense",
+      "topic": "school",
+      "model": "gemma4:12b"
+    },
+    "seconds": 19.5
+  },
+  {
+    "model": "gemma4:12b",
+    "level": "B2",
+    "grammar_area": "preposition",
+    "ok": true,
+    "llm_calls": 6,
+    "rejections": [
+      {
+        "check": "unsolvable",
+        "detail": "solver answered 'og', not in ['i']",
+        "sentence": "Det er viktig å ta hensyn til familiens behov når man planlegger for fremtiden ___ felleskapet."
+      },
+      {
+        "check": "unsolvable",
+        "detail": "solver answered 'inn på', not in ['inn']",
+        "sentence": "Mange unge voksne i storbyene opplever det som utfordrende å komme ___ boligmarkedet på grunn av de høye prisene."
+      }
+    ],
+    "question": {
+      "sentence": "Læreren la vekt på at elevene må ta ansvar ___ sine egne læringsprosesser for å lykkes i videre utdanning.",
+      "hint": "",
+      "accepted_answers": [
+        "for"
+      ],
+      "explanation": "The fixed expression 'ta ansvar for' means 'to take responsibility for'.",
+      "type": "fill_blank",
+      "level": "B2",
+      "grammar_area": "preposition",
+      "topic": "school",
+      "model": "gemma4:12b"
+    },
+    "seconds": 29.0
+  }
+]

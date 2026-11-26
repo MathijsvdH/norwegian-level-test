@@ -1,0 +1,323 @@
+[
+  {
+    "model": "qwen3.5:9b",
+    "level": "A1",
+    "grammar_area": "word_order",
+    "ok": true,
+    "attempts": 1,
+    "question": {
+      "sentence": "Etter jobben ___ vi hjem.",
+      "hint": "(vi, går)",
+      "accepted_answers": [
+        "går vi"
+      ],
+      "explanation": "V2 word order requires the finite verb to appear before the subject when the sentence starts with a fronted element.",
+      "type": "fill_blank",
+      "level": "A1",
+      "grammar_area": "word_order",
+      "model": "qwen3.5:9b"
+    },
+    "seconds": 1.9
+  },
+  {
+    "model": "qwen3.5:9b",
+    "level": "A1",
+    "grammar_area": "noun_gender",
+    "ok": true,
+    "attempts": 1,
+    "question": {
+      "sentence": "Jeg ser på ___ bil.",
+      "hint": "(en)",
+      "accepted_answers": [
+        "den"
+      ],
+      "explanation": "Definite demonstrative pronoun must agree in gender (en) and number with the noun 'bil'.",
+      "type": "fill_blank",
+      "level": "A1",
+      "grammar_area": "noun_gender",
+      "model": "qwen3.5:9b"
+    },
+    "seconds": 1.5
+  },
+  {
+    "model": "qwen3.5:9b",
+    "level": "A1",
+    "grammar_area": "verb_tense",
+    "ok": true,
+    "attempts": 1,
+    "question": {
+      "sentence": "I morgen ___ jeg bilen.",
+      "hint": "(køre)",
+      "accepted_answers": [
+        "kjører"
+      ],
+      "explanation": "Future action indicated by 'i morgen' requires present tense in Norwegian.",
+      "type": "fill_blank",
+      "level": "A1",
+      "grammar_area": "verb_tense",
+      "model": "qwen3.5:9b"
+    },
+    "seconds": 1.4
+  },
+  {
+    "model": "qwen3.5:9b",
+    "level": "A1",
+    "grammar_area": "preposition",
+    "ok": true,
+    "attempts": 1,
+    "question": {
+      "sentence": "Vi skal reise ___ Paris.",
+      "hint": "",
+      "accepted_answers": [
+        "til"
+      ],
+      "explanation": "Use 'til' for direction towards a city.",
+      "type": "fill_blank",
+      "level": "A1",
+      "grammar_area": "preposition",
+      "model": "qwen3.5:9b"
+    },
+    "seconds": 1.2
+  },
+  {
+    "model": "qwen3.5:9b",
+    "level": "A2",
+    "grammar_area": "word_order",
+    "ok": true,
+    "attempts": 1,
+    "question": {
+      "sentence": "I dag ___ du ikke tid.",
+      "hint": "(du, har)",
+      "accepted_answers": [
+        "har du"
+      ],
+      "explanation": "With a fronted element 'I dag', the finite verb must come second in the main clause.",
+      "type": "fill_blank",
+      "level": "A2",
+      "grammar_area": "word_order",
+      "model": "qwen3.5:9b"
+    },
+    "seconds": 1.6
+  },
+  {
+    "model": "qwen3.5:9b",
+    "level": "A2",
+    "grammar_area": "noun_gender",
+    "ok": true,
+    "attempts": 1,
+    "question": {
+      "sentence": "Jeg kjøpte en liten ___, men nå vil jeg ha ei ny.",
+      "hint": "(brødrister)",
+      "accepted_answers": [
+        "brødristere"
+      ],
+      "explanation": "The noun 'brødrister' is masculine ('en'), so the plural definite article form requires the neuter plural ending in this specific compound construction context or simply the plural indefinite form 'brødristere' agrees with the implied countable object, however, a simpler example is better:",
+      "type": "fill_blank",
+      "level": "A2",
+      "grammar_area": "noun_gender",
+      "model": "qwen3.5:9b"
+    },
+    "seconds": 2.7
+  },
+  {
+    "model": "qwen3.5:9b",
+    "level": "A2",
+    "grammar_area": "verb_tense",
+    "ok": true,
+    "attempts": 1,
+    "question": {
+      "sentence": "I går ___ jeg en kaffepause.",
+      "hint": "(ta)",
+      "accepted_answers": [
+        "tok"
+      ],
+      "explanation": "Past tense is required because of the time expression 'i går'.",
+      "type": "fill_blank",
+      "level": "A2",
+      "grammar_area": "verb_tense",
+      "model": "qwen3.5:9b"
+    },
+    "seconds": 1.4
+  },
+  {
+    "model": "qwen3.5:9b",
+    "level": "A2",
+    "grammar_area": "preposition",
+    "ok": true,
+    "attempts": 1,
+    "question": {
+      "sentence": "Vi snakket mye om ferien ___ vi dro hjem.",
+      "hint": "",
+      "accepted_answers": [
+        "før"
+      ],
+      "explanation": "The preposition 'før' is used to indicate the time before an event happened.",
+      "type": "fill_blank",
+      "level": "A2",
+      "grammar_area": "preposition",
+      "model": "qwen3.5:9b"
+    },
+    "seconds": 1.5
+  },
+  {
+    "model": "qwen3.5:9b",
+    "level": "B1",
+    "grammar_area": "word_order",
+    "ok": true,
+    "attempts": 1,
+    "question": {
+      "sentence": "Etter jobben ___ du og kollegaene dine.",
+      "hint": "(gå, til)",
+      "accepted_answers": [
+        "går du"
+      ],
+      "explanation": "Verb-subject inversion is required after a fronted time expression like 'Etter jobben'.",
+      "type": "fill_blank",
+      "level": "B1",
+      "grammar_area": "word_order",
+      "model": "qwen3.5:9b"
+    },
+    "seconds": 1.7
+  },
+  {
+    "model": "qwen3.5:9b",
+    "level": "B1",
+    "grammar_area": "noun_gender",
+    "ok": true,
+    "attempts": 1,
+    "question": {
+      "sentence": "Hun har allerede lest ___ bok.",
+      "hint": "(en)",
+      "accepted_answers": [
+        "en"
+      ],
+      "explanation": "The feminine noun 'bok' takes the indefinite article 'en'.",
+      "type": "fill_blank",
+      "level": "B1",
+      "grammar_area": "noun_gender",
+      "model": "qwen3.5:9b"
+    },
+    "seconds": 1.4
+  },
+  {
+    "model": "qwen3.5:9b",
+    "level": "B1",
+    "grammar_area": "verb_tense",
+    "ok": true,
+    "attempts": 1,
+    "question": {
+      "sentence": "Siden hun var syk, ___ hun legemidler.",
+      "hint": "(ta)",
+      "accepted_answers": [
+        "tok"
+      ],
+      "explanation": "Past tense is required because the subordinate clause describes a completed past situation causing a past action.",
+      "type": "fill_blank",
+      "level": "B1",
+      "grammar_area": "verb_tense",
+      "model": "qwen3.5:9b"
+    },
+    "seconds": 1.6
+  },
+  {
+    "model": "qwen3.5:9b",
+    "level": "B1",
+    "grammar_area": "preposition",
+    "ok": true,
+    "attempts": 1,
+    "question": {
+      "sentence": "Vi skal møte ___ klubbhuset i kveld.",
+      "hint": "",
+      "accepted_answers": [
+        "på"
+      ],
+      "explanation": "The preposition 'på' is used before locations like buildings or places where an activity takes place.",
+      "type": "fill_blank",
+      "level": "B1",
+      "grammar_area": "preposition",
+      "model": "qwen3.5:9b"
+    },
+    "seconds": 1.6
+  },
+  {
+    "model": "qwen3.5:9b",
+    "level": "B2",
+    "grammar_area": "word_order",
+    "ok": true,
+    "attempts": 1,
+    "question": {
+      "sentence": "Etter møtet ___ de ikke.",
+      "hint": "(de, rekker)",
+      "accepted_answers": [
+        "rekker de"
+      ],
+      "explanation": "Inversion rule: the finite verb must come before the subject when a fronted adverbial phrase starts the sentence.",
+      "type": "fill_blank",
+      "level": "B2",
+      "grammar_area": "word_order",
+      "model": "qwen3.5:9b"
+    },
+    "seconds": 1.8
+  },
+  {
+    "model": "qwen3.5:9b",
+    "level": "B2",
+    "grammar_area": "noun_gender",
+    "ok": true,
+    "attempts": 1,
+    "question": {
+      "sentence": "Det er ingen tvil om at ___ nye regler vil endre alt.",
+      "hint": "(nye)",
+      "accepted_answers": [
+        "nyen",
+        "de nye"
+      ],
+      "explanation": "The article 'ingen' requires a definite plural noun phrase, so the adjective must be in the plural form 'nye' and can refer to the rules with 'de nye' or the neuter past participle construction 'nyen'.",
+      "type": "fill_blank",
+      "level": "B2",
+      "grammar_area": "noun_gender",
+      "model": "qwen3.5:9b"
+    },
+    "seconds": 2.5
+  },
+  {
+    "model": "qwen3.5:9b",
+    "level": "B2",
+    "grammar_area": "verb_tense",
+    "ok": true,
+    "attempts": 1,
+    "question": {
+      "sentence": "Siden vi allerede har bestilt billetter, ___ vi nå til kinoen.",
+      "hint": "(gå)",
+      "accepted_answers": [
+        "går"
+      ],
+      "explanation": "Present tense is used because the action is happening now or has already been arranged.",
+      "type": "fill_blank",
+      "level": "B2",
+      "grammar_area": "verb_tense",
+      "model": "qwen3.5:9b"
+    },
+    "seconds": 1.7
+  },
+  {
+    "model": "qwen3.5:9b",
+    "level": "B2",
+    "grammar_area": "preposition",
+    "ok": true,
+    "attempts": 1,
+    "question": {
+      "sentence": "Vi reiste ___ Europa for å besøke gamle venner.",
+      "hint": "",
+      "accepted_answers": [
+        "til"
+      ],
+      "explanation": "Use 'til' to indicate direction towards a continent or large geographic area.",
+      "type": "fill_blank",
+      "level": "B2",
+      "grammar_area": "preposition",
+      "model": "qwen3.5:9b"
+    },
+    "seconds": 1.5
+  }
+]

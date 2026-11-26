@@ -1,0 +1,495 @@
+[
+  {
+    "model": "qwen3.5:9b",
+    "level": "A1",
+    "grammar_area": "word_order",
+    "ok": false,
+    "llm_calls": 4,
+    "rejections": [
+      {
+        "check": "too_few_options",
+        "detail": "only 0 wrong option(s) for answer 'skal'",
+        "sentence": "Hjemme ___ vi bo."
+      },
+      {
+        "check": "too_few_options",
+        "detail": "only 0 wrong option(s) for answer 'kjører'",
+        "sentence": "Om vinteren ___ jeg til skolen med ski."
+      },
+      {
+        "check": "too_few_options",
+        "detail": "only 0 wrong option(s) for answer 'må'",
+        "sentence": "Om kvelden ___ jeg alltid spise et sunt måltid."
+      },
+      {
+        "check": "too_few_options",
+        "detail": "only 0 wrong option(s) for answer 'skal'",
+        "sentence": "Etter skolen ___ vi reise hjem."
+      }
+    ],
+    "seconds": 26.6
+  },
+  {
+    "model": "qwen3.5:9b",
+    "level": "A1",
+    "grammar_area": "noun_gender",
+    "ok": true,
+    "llm_calls": 3,
+    "rejections": [
+      {
+        "check": "too_few_options",
+        "detail": "only 0 wrong option(s) for answer 'kjøkken'",
+        "sentence": "Jeg bor i en liten leilighet med et stort ___."
+      }
+    ],
+    "question": {
+      "type": "multiple_choice",
+      "level": "A1",
+      "grammar_area": "noun_gender",
+      "sentence": "___ solskinnet var hyggelig.",
+      "options": [
+        "Det",
+        "De",
+        "En",
+        "Den"
+      ],
+      "answer": "Det",
+      "explanation": "The definite neuter article 'det' is required because 'solskinnet' is a neuter noun in its definite form.",
+      "topic": "nature",
+      "model": "qwen3.5:9b"
+    },
+    "seconds": 6.5
+  },
+  {
+    "model": "qwen3.5:9b",
+    "level": "A1",
+    "grammar_area": "verb_tense",
+    "ok": true,
+    "llm_calls": 3,
+    "rejections": [
+      {
+        "check": "wrong_word_class",
+        "detail": "'sette' is tagged ['ADJ'], which doesn't fit verb_tense",
+        "sentence": "I går ___ solen opp over fjellet."
+      }
+    ],
+    "question": {
+      "type": "multiple_choice",
+      "level": "A1",
+      "grammar_area": "verb_tense",
+      "sentence": "Jeg ___ en ny telefon i går.",
+      "options": [
+        "kjøper",
+        "har kjøpt",
+        "kjøpte",
+        "kjer"
+      ],
+      "answer": "kjøpte",
+      "explanation": "The time word 'i går' (yesterday) requires the past tense verb form.",
+      "topic": "technology",
+      "model": "qwen3.5:9b"
+    },
+    "seconds": 5.1
+  },
+  {
+    "model": "qwen3.5:9b",
+    "level": "A1",
+    "grammar_area": "preposition",
+    "ok": true,
+    "llm_calls": 5,
+    "rejections": [
+      {
+        "check": "wrong_word_class",
+        "detail": "'i' is tagged ['SCONJ'], which doesn't fit preposition",
+        "sentence": "Det er en stor ulv ___ skogen."
+      },
+      {
+        "check": "answer_judged_wrong",
+        "detail": "judge accepted ['i'], not the answer 'på'",
+        "sentence": "Jeg er veldig ___ dårlig form etter den lange turen."
+      }
+    ],
+    "question": {
+      "type": "multiple_choice",
+      "level": "A1",
+      "grammar_area": "preposition",
+      "sentence": "Jeg har mange venner, men jeg snakker ofte ___ min beste venn.",
+      "options": [
+        "i",
+        "med",
+        "av",
+        "på"
+      ],
+      "answer": "med",
+      "explanation": "The preposition 'med' is required after 'snakke' to mean 'to talk with someone'.",
+      "topic": "friends",
+      "model": "qwen3.5:9b"
+    },
+    "seconds": 7.7
+  },
+  {
+    "model": "qwen3.5:9b",
+    "level": "A2",
+    "grammar_area": "word_order",
+    "ok": false,
+    "llm_calls": 4,
+    "rejections": [
+      {
+        "check": "too_few_options",
+        "detail": "only 0 wrong option(s) for answer 'skal'",
+        "sentence": "Etterpå ___ han spise en stor kake."
+      },
+      {
+        "check": "wrong_word_class",
+        "detail": "'har ikke' is tagged ['AUX', 'PART'], which doesn't fit word_order",
+        "sentence": "I fjor ___ du spilt fotball."
+      },
+      {
+        "check": "too_few_options",
+        "detail": "only 0 wrong option(s) for answer 'skal'",
+        "sentence": "Neste uke ___ jeg flyttet."
+      },
+      {
+        "check": "too_few_options",
+        "detail": "only 0 wrong option(s) for answer 'had'",
+        "sentence": "Etterpå ___ han ikke lenger penger."
+      }
+    ],
+    "seconds": 8.0
+  },
+  {
+    "model": "qwen3.5:9b",
+    "level": "A2",
+    "grammar_area": "noun_gender",
+    "ok": true,
+    "llm_calls": 2,
+    "rejections": [],
+    "question": {
+      "type": "multiple_choice",
+      "level": "A2",
+      "grammar_area": "noun_gender",
+      "sentence": "Jeg har ikke nok penger til å kjøpe ___ ny bil.",
+      "options": [
+        "det",
+        "den",
+        "en",
+        "de"
+      ],
+      "answer": "en",
+      "explanation": "The indefinite article 'en' is used because 'bil' is a common gender noun in the singular indefinite form.",
+      "topic": "money",
+      "model": "qwen3.5:9b"
+    },
+    "seconds": 2.9
+  },
+  {
+    "model": "qwen3.5:9b",
+    "level": "A2",
+    "grammar_area": "verb_tense",
+    "ok": true,
+    "llm_calls": 4,
+    "rejections": [
+      {
+        "check": "distractor_also_correct",
+        "detail": "judge also accepted ['var']",
+        "sentence": "Jeg og min venn ___ i skogen i går."
+      }
+    ],
+    "question": {
+      "type": "multiple_choice",
+      "level": "A2",
+      "grammar_area": "verb_tense",
+      "sentence": "I går ___ solen skinnende da jeg gikk i skogen.",
+      "options": [
+        "er",
+        "har",
+        "var",
+        "skal"
+      ],
+      "answer": "var",
+      "explanation": "The time word 'i går' requires the past tense form of the verb.",
+      "topic": "nature",
+      "model": "qwen3.5:9b"
+    },
+    "seconds": 6.4
+  },
+  {
+    "model": "qwen3.5:9b",
+    "level": "A2",
+    "grammar_area": "preposition",
+    "ok": true,
+    "llm_calls": 3,
+    "rejections": [
+      {
+        "check": "invalid_output",
+        "detail": "retried by src.llm",
+        "sentence": ""
+      }
+    ],
+    "question": {
+      "type": "multiple_choice",
+      "level": "A2",
+      "grammar_area": "preposition",
+      "sentence": "Vi bor ___ en liten leilighet i sentrum.",
+      "options": [
+        "i",
+        "til",
+        "på",
+        "ved"
+      ],
+      "answer": "i",
+      "explanation": "The preposition 'i' is used to express being inside a room or building in Norwegian.",
+      "topic": "housing",
+      "model": "qwen3.5:9b"
+    },
+    "seconds": 4.8
+  },
+  {
+    "model": "qwen3.5:9b",
+    "level": "B1",
+    "grammar_area": "word_order",
+    "ok": false,
+    "llm_calls": 4,
+    "rejections": [
+      {
+        "check": "wrong_word_class",
+        "detail": "'at du' is tagged ['SCONJ', 'PRON'], which doesn't fit word_order",
+        "sentence": "Etterpå ___ jeg spiste en iskrem."
+      },
+      {
+        "check": "too_few_options",
+        "detail": "only 0 wrong option(s) for answer 'ble'",
+        "sentence": "Etterpå ___ han følt seg mye bedre."
+      },
+      {
+        "check": "too_few_options",
+        "detail": "only 0 wrong option(s) for answer 'har'",
+        "sentence": "Om vinteren ___ jeg ikke ha penger."
+      },
+      {
+        "check": "too_few_options",
+        "detail": "only 0 wrong option(s) for answer 'skal'",
+        "sentence": "I morgen ___ vi betalt regningen."
+      }
+    ],
+    "seconds": 54.2
+  },
+  {
+    "model": "qwen3.5:9b",
+    "level": "B1",
+    "grammar_area": "noun_gender",
+    "ok": true,
+    "llm_calls": 2,
+    "rejections": [],
+    "question": {
+      "type": "multiple_choice",
+      "level": "B1",
+      "grammar_area": "noun_gender",
+      "sentence": "Det er et stormy vær ute, så vi må ta ___ paraply med oss.",
+      "options": [
+        "en",
+        "det",
+        "de",
+        "den"
+      ],
+      "answer": "en",
+      "explanation": "The indefinite article 'en' is required because 'paraply' is a common-gender noun used in the indefinite form.",
+      "topic": "weather",
+      "model": "qwen3.5:9b"
+    },
+    "seconds": 3.2
+  },
+  {
+    "model": "qwen3.5:9b",
+    "level": "B1",
+    "grammar_area": "verb_tense",
+    "ok": true,
+    "llm_calls": 3,
+    "rejections": [
+      {
+        "check": "wrong_word_class",
+        "detail": "'sparte' is tagged ['ADJ'], which doesn't fit verb_tense",
+        "sentence": "Jeg har ___ penger på kontoen min siden i går."
+      }
+    ],
+    "question": {
+      "type": "multiple_choice",
+      "level": "B1",
+      "grammar_area": "verb_tense",
+      "sentence": "Da jeg kjøpte den nye laptopen forrige uke, ___ jeg allerede installert programvaren.",
+      "options": [
+        "har",
+        "har hatt",
+        "har installert",
+        "installerte"
+      ],
+      "answer": "har",
+      "explanation": "The time phrase 'forrige uke' requires the present perfect tense (har + past participle), making 'har' the correct auxiliary verb.",
+      "topic": "technology",
+      "model": "qwen3.5:9b"
+    },
+    "seconds": 6.1
+  },
+  {
+    "model": "qwen3.5:9b",
+    "level": "B1",
+    "grammar_area": "preposition",
+    "ok": false,
+    "llm_calls": 5,
+    "rejections": [
+      {
+        "check": "wrong_word_class",
+        "detail": "'mot' is tagged ['NOUN'], which doesn't fit preposition",
+        "sentence": "Jeg er veldig ___ med maten vi spiser her."
+      },
+      {
+        "check": "answer_judged_wrong",
+        "detail": "judge accepted [], not the answer 'med'",
+        "sentence": "Hun er ikke ___ penger, men hun har nok til å overleve."
+      },
+      {
+        "check": "wrong_word_class",
+        "detail": "'på bilen' is tagged ['ADP', 'NOUN'], which doesn't fit preposition",
+        "sentence": "Jeg er veldig glad i ___, men jeg liker ikke å kjøre bil."
+      },
+      {
+        "check": "wrong_word_class",
+        "detail": "'se' is tagged ['VERB'], which doesn't fit preposition",
+        "sentence": "Vi er veldig glade for at du ___ telefonen din til meg."
+      }
+    ],
+    "seconds": 10.3
+  },
+  {
+    "model": "qwen3.5:9b",
+    "level": "B2",
+    "grammar_area": "word_order",
+    "ok": false,
+    "llm_calls": 4,
+    "rejections": [
+      {
+        "check": "too_few_options",
+        "detail": "only 0 wrong option(s) for answer 'var'",
+        "sentence": "På lørdag ___ boligen solgt av meg."
+      },
+      {
+        "check": "too_few_options",
+        "detail": "only 0 wrong option(s) for answer 'har'",
+        "sentence": "Neste uke ___ vi reist til Japan."
+      },
+      {
+        "check": "wrong_word_class",
+        "detail": "'vil bli oppfordret av' is tagged ['AUX', 'AUX', 'VERB', 'ADP'], which doesn't fit word_order",
+        "sentence": "I morgen ___ de ansatte."
+      },
+      {
+        "check": "too_few_options",
+        "detail": "only 0 wrong option(s) for answer 'var'",
+        "sentence": "På lørdag ___ det regne i hele dagen."
+      }
+    ],
+    "seconds": 8.3
+  },
+  {
+    "model": "qwen3.5:9b",
+    "level": "B2",
+    "grammar_area": "noun_gender",
+    "ok": true,
+    "llm_calls": 5,
+    "rejections": [
+      {
+        "check": "invalid_output",
+        "detail": "retried by src.llm",
+        "sentence": ""
+      },
+      {
+        "check": "answer_judged_wrong",
+        "detail": "judge accepted ['det'], not the answer 'den'",
+        "sentence": "Under OL i 2016 vant den norske utøveren en medalje, men det var ___ første gang Norge fikk flere gullmedaljer i fotball."
+      }
+    ],
+    "question": {
+      "type": "multiple_choice",
+      "level": "B2",
+      "grammar_area": "noun_gender",
+      "sentence": "Da hun begynte på universitetet, var ___ opplevelse å bli med i studentforeningen.",
+      "options": [
+        "de",
+        "det",
+        "en",
+        "den"
+      ],
+      "answer": "det",
+      "explanation": "The neuter pronoun 'det' is required because the noun 'opplevelse' is neuter and indefinite in this context.",
+      "topic": "school",
+      "model": "qwen3.5:9b"
+    },
+    "seconds": 10.8
+  },
+  {
+    "model": "qwen3.5:9b",
+    "level": "B2",
+    "grammar_area": "verb_tense",
+    "ok": true,
+    "llm_calls": 4,
+    "rejections": [
+      {
+        "check": "invalid_output",
+        "detail": "retried by src.llm",
+        "sentence": ""
+      },
+      {
+        "check": "wrong_word_class",
+        "detail": "'gått ned' is tagged ['VERB', 'ADP'], which doesn't fit verb_tense",
+        "sentence": "Da jeg dro til jobben i går, hadde det ___ nedregnet på nitten timer."
+      }
+    ],
+    "question": {
+      "type": "multiple_choice",
+      "level": "B2",
+      "grammar_area": "verb_tense",
+      "sentence": "Da jeg forlot jobben i 2015, hadde han allerede ___ alle oppgaver til neste kvartals.",
+      "options": [
+        "overføre",
+        "overført",
+        "overfører",
+        "overførte"
+      ],
+      "answer": "overført",
+      "explanation": "The past perfect tense 'had transferred' is required because the action was completed before another past event.",
+      "topic": "work",
+      "model": "qwen3.5:9b"
+    },
+    "seconds": 8.1
+  },
+  {
+    "model": "qwen3.5:9b",
+    "level": "B2",
+    "grammar_area": "preposition",
+    "ok": false,
+    "llm_calls": 4,
+    "rejections": [
+      {
+        "check": "wrong_word_class",
+        "detail": "'kan' is tagged ['AUX'], which doesn't fit preposition",
+        "sentence": "Da moren døde, ___ jeg og søskenene mine alltid på besøk hos besteforeldrene."
+      },
+      {
+        "check": "wrong_word_class",
+        "detail": "'på kontoret' is tagged ['ADP', 'NOUN'], which doesn't fit preposition",
+        "sentence": "Etter at selskapet hadde flyttet hovedkontoret til Stockholm, ble det bestemt at ansatte ikke burde jobbe ___, men heller fra hjemmet."
+      },
+      {
+        "check": "wrong_word_class",
+        "detail": "'til' is tagged ['SCONJ'], which doesn't fit preposition",
+        "sentence": "Jeg tenkte på å avslutte vennskapet med ham, fordi han ikke kunne leve opp til ___ jeg forventet."
+      },
+      {
+        "check": "wrong_word_class",
+        "detail": "'henviste' is tagged ['VERB'], which doesn't fit preposition",
+        "sentence": "Det er viktig å ta hensyn til at stress ikke bare påvirker helsen din, men også hvordan du ___, og hvilke valg du gjør i hverdagen."
+      }
+    ],
+    "seconds": 12.0
+  }
+]

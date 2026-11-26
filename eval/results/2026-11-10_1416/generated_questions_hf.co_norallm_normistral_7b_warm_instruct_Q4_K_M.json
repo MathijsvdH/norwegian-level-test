@@ -1,0 +1,490 @@
+[
+  {
+    "model": "hf.co/norallm/normistral-7b-warm-instruct:Q4_K_M",
+    "level": "A1",
+    "grammar_area": "word_order",
+    "ok": false,
+    "llm_calls": 13,
+    "rejections": [
+      {
+        "check": "invalid_output",
+        "detail": "hf.co/norallm/normistral-7b-warm-instruct:Q4_K_M gave no valid QuestionDraft in 3 attempts. Last error: 1 validation error for QuestionDraft\nsentence\n  Value error, sentence must contain exactly one ___, found 0 [type=value_error, input_value='Hjemme', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+      },
+      {
+        "check": "invalid_output",
+        "detail": "hf.co/norallm/normistral-7b-warm-instruct:Q4_K_M gave no valid QuestionDraft in 3 attempts. Last error: 1 validation error for QuestionDraft\nsentence\n  Value error, sentence must contain exactly one ___, found 0 [type=value_error, input_value='Om vinteren, går han på skolen.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+      },
+      {
+        "check": "invalid_output",
+        "detail": "retried by src.llm"
+      },
+      {
+        "check": "invalid_output",
+        "detail": "retried by src.llm"
+      },
+      {
+        "check": "wrong_word_class",
+        "detail": "'gikk' is tagged ['VERB'], which doesn't fit word_order",
+        "sentence": "Om kvelden ___"
+      },
+      {
+        "check": "invalid_output",
+        "detail": "retried by src.llm"
+      },
+      {
+        "check": "invalid_output",
+        "detail": "retried by src.llm"
+      },
+      {
+        "check": "unsolvable",
+        "detail": "solver answered 'Etter skolen gikk hun på kino.', not in ['gikk hun på kino', 'gikk hun til parken', 'gikk hun på shopping', 'gikk hun på biblioteket']",
+        "sentence": "Etter skolen ___"
+      }
+    ],
+    "seconds": 32.2
+  },
+  {
+    "model": "hf.co/norallm/normistral-7b-warm-instruct:Q4_K_M",
+    "level": "A1",
+    "grammar_area": "noun_gender",
+    "ok": false,
+    "llm_calls": 10,
+    "rejections": [
+      {
+        "check": "invalid_output",
+        "detail": "hf.co/norallm/normistral-7b-warm-instruct:Q4_K_M gave no valid QuestionDraft in 3 attempts. Last error: 1 validation error for QuestionDraft\nsentence\n  Value error, sentence must contain exactly one ___, found 0 [type=value_error, input_value='The dog is playing outside.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+      },
+      {
+        "check": "invalid_output",
+        "detail": "hf.co/norallm/normistral-7b-warm-instruct:Q4_K_M gave no valid QuestionDraft in 3 attempts. Last error: 1 validation error for QuestionDraft\nsentence\n  Value error, sentence must contain exactly one ___, found 0 [type=value_error, input_value='The tall, black tree grows in the busy city.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+      },
+      {
+        "check": "answer_in_sentence",
+        "detail": "answer 'the room' already appears in the sentence",
+        "sentence": "The wind blows ___ the cold air into the room."
+      },
+      {
+        "check": "invalid_output",
+        "detail": "hf.co/norallm/normistral-7b-warm-instruct:Q4_K_M gave no valid QuestionDraft in 3 attempts. Last error: 1 validation error for QuestionDraft\nsentence\n  Value error, sentence must contain exactly one ___, found 0 [type=value_error, input_value='The man was looking at the woman.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+      }
+    ],
+    "seconds": 29.5
+  },
+  {
+    "model": "hf.co/norallm/normistral-7b-warm-instruct:Q4_K_M",
+    "level": "A1",
+    "grammar_area": "verb_tense",
+    "ok": false,
+    "llm_calls": 12,
+    "rejections": [
+      {
+        "check": "invalid_output",
+        "detail": "hf.co/norallm/normistral-7b-warm-instruct:Q4_K_M gave no valid QuestionDraft in 3 attempts. Last error: 1 validation error for QuestionDraft\nsentence\n  Value error, sentence must contain exactly one ___, found 0 [type=value_error, input_value='The gap is the singing o...he birds in the forest.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+      },
+      {
+        "check": "invalid_output",
+        "detail": "hf.co/norallm/normistral-7b-warm-instruct:Q4_K_M gave no valid QuestionDraft in 3 attempts. Last error: 1 validation error for QuestionDraft\nsentence\n  Value error, sentence must contain exactly one ___, found 0 [type=value_error, input_value='The newest mobile phone has a great camera.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+      },
+      {
+        "check": "invalid_output",
+        "detail": "hf.co/norallm/normistral-7b-warm-instruct:Q4_K_M gave no valid QuestionDraft in 3 attempts. Last error: 1 validation error for QuestionDraft\nsentence\n  Value error, sentence must contain exactly one ___, found 0 [type=value_error, input_value='She plays football every week.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+      },
+      {
+        "check": "invalid_output",
+        "detail": "hf.co/norallm/normistral-7b-warm-instruct:Q4_K_M gave no valid QuestionDraft in 3 attempts. Last error: 1 validation error for QuestionDraft\nsentence\n  Value error, sentence must contain exactly one ___, found 0 [type=value_error, input_value='Ã¢â\\x80\\x93The winner...that won.Ã¢â\\x80\\x94', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+      }
+    ],
+    "seconds": 36.1
+  },
+  {
+    "model": "hf.co/norallm/normistral-7b-warm-instruct:Q4_K_M",
+    "level": "A1",
+    "grammar_area": "preposition",
+    "ok": false,
+    "llm_calls": 10,
+    "rejections": [
+      {
+        "check": "answer_in_sentence",
+        "detail": "answer 'in the' already appears in the sentence",
+        "sentence": "I want to do something in the ___ of nature."
+      },
+      {
+        "check": "invalid_output",
+        "detail": "hf.co/norallm/normistral-7b-warm-instruct:Q4_K_M gave no valid QuestionDraft in 3 attempts. Last error: 1 validation error for QuestionDraft\nsentence\n  Value error, sentence must contain exactly one ___, found 0 [type=value_error, input_value='The man worked with a', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+      },
+      {
+        "check": "invalid_output",
+        "detail": "hf.co/norallm/normistral-7b-warm-instruct:Q4_K_M gave no valid QuestionDraft in 3 attempts. Last error: 1 validation error for QuestionDraft\nsentence\n  Value error, sentence must contain exactly one ___, found 0 [type=value_error, input_value='The family of {family_member} is very big.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+      },
+      {
+        "check": "invalid_output",
+        "detail": "hf.co/norallm/normistral-7b-warm-instruct:Q4_K_M gave no valid QuestionDraft in 3 attempts. Last error: 1 validation error for QuestionDraft\nsentence\n  Value error, sentence must contain exactly one ___, found 0 [type=value_error, input_value='Han har en time hos legen i dag.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+      }
+    ],
+    "seconds": 60.5
+  },
+  {
+    "model": "hf.co/norallm/normistral-7b-warm-instruct:Q4_K_M",
+    "level": "A2",
+    "grammar_area": "word_order",
+    "ok": false,
+    "llm_calls": 10,
+    "rejections": [
+      {
+        "check": "answer_in_sentence",
+        "detail": "answer 'spise' already appears in the sentence",
+        "sentence": "Jeg skal spise ___ etter skolen."
+      },
+      {
+        "check": "invalid_output",
+        "detail": "hf.co/norallm/normistral-7b-warm-instruct:Q4_K_M gave no valid QuestionDraft in 3 attempts. Last error: 1 validation error for QuestionDraft\nsentence\n  Value error, sentence must contain exactly one ___, found 0 [type=value_error, input_value='I fjor spilte jeg fotball.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+      },
+      {
+        "check": "invalid_output",
+        "detail": "hf.co/norallm/normistral-7b-warm-instruct:Q4_K_M gave no valid QuestionDraft in 3 attempts. Last error: 1 validation error for QuestionDraft\nsentence\n  Value error, sentence must contain exactly one ___, found 0 [type=value_error, input_value='Jeg vil stå opp tidlig i morgen.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+      },
+      {
+        "check": "invalid_output",
+        "detail": "hf.co/norallm/normistral-7b-warm-instruct:Q4_K_M gave no valid QuestionDraft in 3 attempts. Last error: 1 validation error for QuestionDraft\nsentence\n  Value error, sentence must contain exactly one ___, found 0 [type=value_error, input_value='Neste uke skal jeg til skolen.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+      }
+    ],
+    "seconds": 831.8
+  },
+  {
+    "model": "hf.co/norallm/normistral-7b-warm-instruct:Q4_K_M",
+    "level": "A2",
+    "grammar_area": "noun_gender",
+    "ok": false,
+    "llm_calls": 9,
+    "rejections": [
+      {
+        "check": "hint_gives_answer",
+        "detail": "hint 'en' gives away the answer 'en'",
+        "sentence": "Jeg har ___ penger."
+      },
+      {
+        "check": "invalid_output",
+        "detail": "retried by src.llm"
+      },
+      {
+        "check": "invalid_output",
+        "detail": "retried by src.llm"
+      },
+      {
+        "check": "wrong_word_class",
+        "detail": "spaCy found no tokens for 'en'",
+        "sentence": "Jeg liker å___ penger."
+      },
+      {
+        "check": "invalid_output",
+        "detail": "retried by src.llm"
+      },
+      {
+        "check": "hint_gives_answer",
+        "detail": "hint 'en' gives away the answer 'en'",
+        "sentence": "Mine venner og jeg ___ en gang i uka."
+      },
+      {
+        "check": "invalid_output",
+        "detail": "retried by src.llm"
+      },
+      {
+        "check": "invalid_output",
+        "detail": "retried by src.llm"
+      },
+      {
+        "check": "answer_in_sentence",
+        "detail": "answer 'the championship game' already appears in the sentence",
+        "sentence": "The team ___ the championship game yesterday"
+      }
+    ],
+    "seconds": 20.0
+  },
+  {
+    "model": "hf.co/norallm/normistral-7b-warm-instruct:Q4_K_M",
+    "level": "A2",
+    "grammar_area": "verb_tense",
+    "ok": false,
+    "llm_calls": 10,
+    "rejections": [
+      {
+        "check": "invalid_output",
+        "detail": "retried by src.llm"
+      },
+      {
+        "check": "invalid_output",
+        "detail": "retried by src.llm"
+      },
+      {
+        "check": "wrong_word_class",
+        "detail": "'plays' is tagged ['PROPN'], which doesn't fit verb_tense",
+        "sentence": "They played  ___ together."
+      },
+      {
+        "check": "invalid_output",
+        "detail": "hf.co/norallm/normistral-7b-warm-instruct:Q4_K_M gave no valid QuestionDraft in 3 attempts. Last error: 1 validation error for QuestionDraft\nsentence\n  Value error, sentence must contain exactly one ___, found 0 [type=value_error, input_value='Jeg har et brev her som ...e og returnere til meg.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+      },
+      {
+        "check": "invalid_output",
+        "detail": "retried by src.llm"
+      },
+      {
+        "check": "invalid_output",
+        "detail": "retried by src.llm"
+      },
+      {
+        "check": "hint_gives_answer",
+        "detail": "hint '[walked]' gives away the answer 'walked'",
+        "sentence": "He ___"
+      },
+      {
+        "check": "answer_in_sentence",
+        "detail": "answer 'jobbet' already appears in the sentence",
+        "sentence": "Hun jobbet ___."
+      }
+    ],
+    "seconds": 76.1
+  },
+  {
+    "model": "hf.co/norallm/normistral-7b-warm-instruct:Q4_K_M",
+    "level": "A2",
+    "grammar_area": "preposition",
+    "ok": false,
+    "llm_calls": 12,
+    "rejections": [
+      {
+        "check": "invalid_output",
+        "detail": "hf.co/norallm/normistral-7b-warm-instruct:Q4_K_M gave no valid QuestionDraft in 3 attempts. Last error: 1 validation error for QuestionDraft\nsentence\n  Value error, sentence must contain exactly one ___, found 0 [type=value_error, input_value='Hun leide en leilighet i sentrum.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+      },
+      {
+        "check": "invalid_output",
+        "detail": "hf.co/norallm/normistral-7b-warm-instruct:Q4_K_M gave no valid QuestionDraft in 3 attempts. Last error: 1 validation error for QuestionDraft\nsentence\n  Value error, sentence must contain exactly one ___, found 0 [type=value_error, input_value='Hun har jobbet på denne...eidsplassen i lang tid.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+      },
+      {
+        "check": "invalid_output",
+        "detail": "hf.co/norallm/normistral-7b-warm-instruct:Q4_K_M gave no valid QuestionDraft in 3 attempts. Last error: 1 validation error for QuestionDraft\nsentence\n  Value error, sentence must contain exactly one ___, found 0 [type=value_error, input_value='Toget fra London til Paris var forsinket.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+      },
+      {
+        "check": "invalid_output",
+        "detail": "hf.co/norallm/normistral-7b-warm-instruct:Q4_K_M gave no valid QuestionDraft in 3 attempts. Last error: 1 validation error for QuestionDraft\nsentence\n  Value error, sentence must contain exactly one ___, found 0 [type=value_error, input_value='I travel by train', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+      }
+    ],
+    "seconds": 72.2
+  },
+  {
+    "model": "hf.co/norallm/normistral-7b-warm-instruct:Q4_K_M",
+    "level": "B1",
+    "grammar_area": "word_order",
+    "ok": false,
+    "llm_calls": 12,
+    "rejections": [
+      {
+        "check": "invalid_output",
+        "detail": "hf.co/norallm/normistral-7b-warm-instruct:Q4_K_M gave no valid QuestionDraft in 3 attempts. Last error: 1 validation error for QuestionDraft\nsentence\n  Value error, sentence must contain exactly one ___, found 0 [type=value_error, input_value='etterpå', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+      },
+      {
+        "check": "invalid_output",
+        "detail": "hf.co/norallm/normistral-7b-warm-instruct:Q4_K_M gave no valid QuestionDraft in 3 attempts. Last error: 1 validation error for QuestionDraft\nsentence\n  Value error, sentence must contain exactly one ___, found 0 [type=value_error, input_value='I fjor reiste jeg med bil.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+      },
+      {
+        "check": "invalid_output",
+        "detail": "hf.co/norallm/normistral-7b-warm-instruct:Q4_K_M gave no valid QuestionDraft in 3 attempts. Last error: 1 validation error for QuestionDraft\nsentence\n  Value error, sentence must contain exactly one ___, found 0 [type=value_error, input_value='Klokka åtte var han på sjukehuset.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+      },
+      {
+        "check": "invalid_output",
+        "detail": "hf.co/norallm/normistral-7b-warm-instruct:Q4_K_M gave no valid QuestionDraft in 3 attempts. Last error: 1 validation error for QuestionDraft\nsentence\n  Value error, sentence must contain exactly one ___, found 0 [type=value_error, input_value='Etterpå, etter den spen...d på å feire seieren.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+      }
+    ],
+    "seconds": 47.5
+  },
+  {
+    "model": "hf.co/norallm/normistral-7b-warm-instruct:Q4_K_M",
+    "level": "B1",
+    "grammar_area": "noun_gender",
+    "ok": false,
+    "llm_calls": 10,
+    "rejections": [
+      {
+        "check": "hint_gives_answer",
+        "detail": "hint 'Det er en dag, så det riktige svaret ville vært en artikkel, et possessivt pronomen eller en adjektivform som samsvarer med substantivet.' gives away the answer 'en'",
+        "sentence": "Det er ___ dag i dag."
+      },
+      {
+        "check": "invalid_output",
+        "detail": "hf.co/norallm/normistral-7b-warm-instruct:Q4_K_M gave no valid QuestionDraft in 3 attempts. Last error: 1 validation error for QuestionDraft\nsentence\n  Value error, sentence must contain exactly one ___, found 0 [type=value_error, input_value='I like to spend time in nature.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+      },
+      {
+        "check": "invalid_output",
+        "detail": "hf.co/norallm/normistral-7b-warm-instruct:Q4_K_M gave no valid QuestionDraft in 3 attempts. Last error: 1 validation error for QuestionDraft\nsentence\n  Value error, sentence must contain exactly one ___, found 0 [type=value_error, input_value='They often use the lates...e field of engineering.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+      },
+      {
+        "check": "invalid_output",
+        "detail": "hf.co/norallm/normistral-7b-warm-instruct:Q4_K_M gave no valid QuestionDraft in 3 attempts. Last error: 1 validation error for QuestionDraft\nsentence\n  Value error, sentence must contain exactly one ___, found 0 [type=value_error, input_value='I går var det et stort ...det lokale fotballaget.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+      }
+    ],
+    "seconds": 68.9
+  },
+  {
+    "model": "hf.co/norallm/normistral-7b-warm-instruct:Q4_K_M",
+    "level": "B1",
+    "grammar_area": "verb_tense",
+    "ok": false,
+    "llm_calls": 10,
+    "rejections": [
+      {
+        "check": "invalid_output",
+        "detail": "hf.co/norallm/normistral-7b-warm-instruct:Q4_K_M gave no valid QuestionDraft in 3 attempts. Last error: 1 validation error for QuestionDraft\nsentence\n  Value error, sentence must contain exactly one ___, found 0 [type=value_error, input_value='Han har brukt alle pengene sine på en ny bil.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+      },
+      {
+        "check": "invalid_output",
+        "detail": "hf.co/norallm/normistral-7b-warm-instruct:Q4_K_M gave no valid QuestionDraft in 3 attempts. Last error: 1 validation error for QuestionDraft\nsentence\n  Value error, sentence must contain exactly one ___, found 0 [type=value_error, input_value='Sønnen min...', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+      },
+      {
+        "check": "invalid_output",
+        "detail": "hf.co/norallm/normistral-7b-warm-instruct:Q4_K_M gave no valid QuestionDraft in 3 attempts. Last error: 1 validation error for QuestionDraft\nsentence\n  Value error, sentence must contain exactly one ___, found 0 [type=value_error, input_value='She wants to write a let...r friend at her school.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+      },
+      {
+        "check": "wrong_word_class",
+        "detail": "'Christmas' is tagged ['PROPN'], which doesn't fit verb_tense",
+        "sentence": "I always look forward to ___."
+      }
+    ],
+    "seconds": 29.4
+  },
+  {
+    "model": "hf.co/norallm/normistral-7b-warm-instruct:Q4_K_M",
+    "level": "B1",
+    "grammar_area": "preposition",
+    "ok": false,
+    "llm_calls": 9,
+    "rejections": [
+      {
+        "check": "wrong_word_class",
+        "detail": "'at' is tagged ['SCONJ'], which doesn't fit preposition",
+        "sentence": "Jeg spiser ofte et måltid ___ lunsj."
+      },
+      {
+        "check": "invalid_output",
+        "detail": "hf.co/norallm/normistral-7b-warm-instruct:Q4_K_M gave no valid QuestionDraft in 3 attempts. Last error: 1 validation error for QuestionDraft\nsentence\n  Value error, sentence must contain exactly one ___, found 0 [type=value_error, input_value='Det regner ute.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+      },
+      {
+        "check": "invalid_output",
+        "detail": "hf.co/norallm/normistral-7b-warm-instruct:Q4_K_M gave no valid QuestionDraft in 3 attempts. Last error: 1 validation error for QuestionDraft\nsentence\n  Value error, sentence must contain exactly one ___, found 0 [type=value_error, input_value='Den røde bilen på park...utenfor kjøpesenteret.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+      },
+      {
+        "check": "invalid_output",
+        "detail": "retried by src.llm"
+      },
+      {
+        "check": "wrong_word_class",
+        "detail": "'på grunn av' is tagged ['ADP', 'NOUN', 'ADP'], which doesn't fit preposition",
+        "sentence": "Han ble syk ___."
+      }
+    ],
+    "seconds": 58.2
+  },
+  {
+    "model": "hf.co/norallm/normistral-7b-warm-instruct:Q4_K_M",
+    "level": "B2",
+    "grammar_area": "word_order",
+    "ok": false,
+    "llm_calls": 12,
+    "rejections": [
+      {
+        "check": "invalid_output",
+        "detail": "hf.co/norallm/normistral-7b-warm-instruct:Q4_K_M gave no valid QuestionDraft in 3 attempts. Last error: 1 validation error for QuestionDraft\nsentence\n  Value error, sentence must contain exactly one ___, found 0 [type=value_error, input_value='På lørdag var de på visning', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+      },
+      {
+        "check": "invalid_output",
+        "detail": "hf.co/norallm/normistral-7b-warm-instruct:Q4_K_M gave no valid QuestionDraft in 3 attempts. Last error: 1 validation error for QuestionDraft\nsentence\n  Value error, sentence must contain exactly one ___, found 0 [type=value_error, input_value='Neste uke skal jeg på ferie.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+      },
+      {
+        "check": "invalid_output",
+        "detail": "hf.co/norallm/normistral-7b-warm-instruct:Q4_K_M gave no valid QuestionDraft in 3 attempts. Last error: 1 validation error for QuestionDraft\nsentence\n  Value error, sentence must contain exactly one ___, found 0 [type=value_error, input_value='I morgen skal jeg til legen.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+      },
+      {
+        "check": "invalid_output",
+        "detail": "hf.co/norallm/normistral-7b-warm-instruct:Q4_K_M gave no valid QuestionDraft in 3 attempts. Last error: 1 validation error for QuestionDraft\nsentence\n  Value error, sentence must contain exactly one ___, found 0 [type=value_error, input_value='Etterpå ble måltidet servert.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+      }
+    ],
+    "seconds": 73.1
+  },
+  {
+    "model": "hf.co/norallm/normistral-7b-warm-instruct:Q4_K_M",
+    "level": "B2",
+    "grammar_area": "noun_gender",
+    "ok": false,
+    "llm_calls": 12,
+    "rejections": [
+      {
+        "check": "invalid_output",
+        "detail": "hf.co/norallm/normistral-7b-warm-instruct:Q4_K_M gave no valid QuestionDraft in 3 attempts. Last error: 1 validation error for QuestionDraft\nsentence\n  Value error, sentence must contain exactly one ___, found 0 [type=value_error, input_value='The winner of the football match was...', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+      },
+      {
+        "check": "invalid_output",
+        "detail": "hf.co/norallm/normistral-7b-warm-instruct:Q4_K_M gave no valid QuestionDraft in 3 attempts. Last error: 1 validation error for QuestionDraft\nsentence\n  Value error, sentence must contain exactly one ___, found 0 [type=value_error, input_value='The house is large.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+      },
+      {
+        "check": "invalid_output",
+        "detail": "hf.co/norallm/normistral-7b-warm-instruct:Q4_K_M gave no valid QuestionDraft in 3 attempts. Last error: ResponseError: prediction aborted, token repeat limit reached (status code: 500)"
+      },
+      {
+        "check": "invalid_output",
+        "detail": "hf.co/norallm/normistral-7b-warm-instruct:Q4_K_M gave no valid QuestionDraft in 3 attempts. Last error: 1 validation error for QuestionDraft\nsentence\n  Value error, sentence must contain exactly one ___, found 0 [type=value_error, input_value='The man travelled quickly by car.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+      }
+    ],
+    "seconds": 44.8
+  },
+  {
+    "model": "hf.co/norallm/normistral-7b-warm-instruct:Q4_K_M",
+    "level": "B2",
+    "grammar_area": "verb_tense",
+    "ok": false,
+    "llm_calls": 12,
+    "rejections": [
+      {
+        "check": "invalid_output",
+        "detail": "hf.co/norallm/normistral-7b-warm-instruct:Q4_K_M gave no valid QuestionDraft in 3 attempts. Last error: 1 validation error for QuestionDraft\nsentence\n  Value error, sentence must contain exactly one ___, found 0 [type=value_error, input_value='The city experienced a severe storm last night.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+      },
+      {
+        "check": "invalid_output",
+        "detail": "hf.co/norallm/normistral-7b-warm-instruct:Q4_K_M gave no valid QuestionDraft in 3 attempts. Last error: 1 validation error for QuestionDraft\nsentence\n  Value error, sentence must contain exactly one ___, found 0 [type=value_error, input_value='The child was given a ta...to clean the classroom.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+      },
+      {
+        "check": "invalid_output",
+        "detail": "hf.co/norallm/normistral-7b-warm-instruct:Q4_K_M gave no valid QuestionDraft in 3 attempts. Last error: 1 validation error for QuestionDraft\nsentence\n  Value error, sentence must contain exactly one ___, found 0 [type=value_error, input_value='Den glade familien har a...å være miljøbevisst.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+      },
+      {
+        "check": "invalid_output",
+        "detail": "hf.co/norallm/normistral-7b-warm-instruct:Q4_K_M gave no valid QuestionDraft in 3 attempts. Last error: 1 validation error for QuestionDraft\nsentence\n  Value error, sentence must contain exactly one ___, found 0 [type=value_error, input_value='The fish was baked.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+      }
+    ],
+    "seconds": 40.0
+  },
+  {
+    "model": "hf.co/norallm/normistral-7b-warm-instruct:Q4_K_M",
+    "level": "B2",
+    "grammar_area": "preposition",
+    "ok": false,
+    "llm_calls": 12,
+    "rejections": [
+      {
+        "check": "invalid_output",
+        "detail": "hf.co/norallm/normistral-7b-warm-instruct:Q4_K_M gave no valid QuestionDraft in 3 attempts. Last error: 1 validation error for QuestionDraft\nsentence\n  Value error, sentence must contain exactly one ___, found 0 [type=value_error, input_value='the grandparents', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+      },
+      {
+        "check": "invalid_output",
+        "detail": "hf.co/norallm/normistral-7b-warm-instruct:Q4_K_M gave no valid QuestionDraft in 3 attempts. Last error: 1 validation error for QuestionDraft\nsentence\n  Value error, sentence must contain exactly one ___, found 0 [type=value_error, input_value=\"The decision to buy or r...cations of your choice.\", input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+      },
+      {
+        "check": "invalid_output",
+        "detail": "hf.co/norallm/normistral-7b-warm-instruct:Q4_K_M gave no valid QuestionDraft in 3 attempts. Last error: 1 validation error for QuestionDraft\nsentence\n  Value error, sentence must contain exactly one ___, found 0 [type=value_error, input_value='Hun var lærer på skolen.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+      },
+      {
+        "check": "invalid_output",
+        "detail": "hf.co/norallm/normistral-7b-warm-instruct:Q4_K_M gave no valid QuestionDraft in 3 attempts. Last error: 1 validation error for QuestionDraft\nsentence\n  Value error, sentence must contain exactly one ___, found 0 [type=value_error, input_value='In the United Kingdom, t...t Monday before Easter.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+      }
+    ],
+    "seconds": 38.7
+  }
+]

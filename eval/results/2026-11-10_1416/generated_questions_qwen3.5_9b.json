@@ -1,0 +1,470 @@
+[
+  {
+    "model": "qwen3.5:9b",
+    "level": "A1",
+    "grammar_area": "word_order",
+    "ok": false,
+    "llm_calls": 4,
+    "rejections": [
+      {
+        "check": "wrong_word_class",
+        "detail": "'er' is tagged ['AUX'], which doesn't fit word_order",
+        "sentence": "Hjemme ___ jeg hver dag."
+      },
+      {
+        "check": "wrong_word_class",
+        "detail": "'går' is tagged ['VERB'], which doesn't fit word_order",
+        "sentence": "Om vinteren ___ jeg ikke skole."
+      },
+      {
+        "check": "wrong_word_class",
+        "detail": "'drikker' is tagged ['VERB'], which doesn't fit word_order",
+        "sentence": "Om kvelden ___ jeg en kopp te."
+      },
+      {
+        "check": "wrong_word_class",
+        "detail": "'går' is tagged ['VERB'], which doesn't fit word_order",
+        "sentence": "Etter skolen ___ de til Norge."
+      }
+    ],
+    "seconds": 9.8
+  },
+  {
+    "model": "qwen3.5:9b",
+    "level": "A1",
+    "grammar_area": "noun_gender",
+    "ok": true,
+    "llm_calls": 3,
+    "rejections": [
+      {
+        "check": "wrong_word_class",
+        "detail": "'hus' is tagged ['NOUN'], which doesn't fit noun_gender",
+        "sentence": "Jeg leier et ___, som er veldig stort."
+      }
+    ],
+    "question": {
+      "sentence": "Jeg så en ___ (stor) trær i dag.",
+      "hint": "",
+      "accepted_answers": [
+        "stort"
+      ],
+      "explanation": "The adjective must agree in gender and number with the noun 'trær' (masculine plural), requiring the form 'stort'.",
+      "type": "fill_blank",
+      "level": "A1",
+      "grammar_area": "noun_gender",
+      "topic": "nature",
+      "model": "qwen3.5:9b"
+    },
+    "seconds": 5.0
+  },
+  {
+    "model": "qwen3.5:9b",
+    "level": "A1",
+    "grammar_area": "verb_tense",
+    "ok": true,
+    "llm_calls": 2,
+    "rejections": [],
+    "question": {
+      "sentence": "I går ___ vi soloppgang over fjellet.",
+      "hint": "(å se)",
+      "accepted_answers": [
+        "så"
+      ],
+      "explanation": "The time word 'i går' requires the past tense, and the subject 'vi' takes the form 'så' from the infinitive 'å se'.",
+      "type": "fill_blank",
+      "level": "A1",
+      "grammar_area": "verb_tense",
+      "topic": "nature",
+      "model": "qwen3.5:9b"
+    },
+    "seconds": 3.1
+  },
+  {
+    "model": "qwen3.5:9b",
+    "level": "A1",
+    "grammar_area": "preposition",
+    "ok": true,
+    "llm_calls": 2,
+    "rejections": [],
+    "question": {
+      "sentence": "Vi kan se fuglene ___ treet.",
+      "hint": "",
+      "accepted_answers": [
+        "i"
+      ],
+      "explanation": "The preposition 'i' is used to indicate being inside or within a three-dimensional space like a tree.",
+      "type": "fill_blank",
+      "level": "A1",
+      "grammar_area": "preposition",
+      "topic": "nature",
+      "model": "qwen3.5:9b"
+    },
+    "seconds": 2.7
+  },
+  {
+    "model": "qwen3.5:9b",
+    "level": "A2",
+    "grammar_area": "word_order",
+    "ok": false,
+    "llm_calls": 4,
+    "rejections": [
+      {
+        "check": "wrong_word_class",
+        "detail": "'spiste' is tagged ['VERB'], which doesn't fit word_order",
+        "sentence": "Etterpå ___ jeg spise pizza."
+      },
+      {
+        "check": "wrong_word_class",
+        "detail": "'har' is tagged ['AUX'], which doesn't fit word_order",
+        "sentence": "I fjor ___ jeg løp maraton."
+      },
+      {
+        "check": "wrong_word_class",
+        "detail": "'vil' is tagged ['AUX'], which doesn't fit word_order",
+        "sentence": "I morgen ___ jeg sjekke e-posten min."
+      },
+      {
+        "check": "answer_in_sentence",
+        "detail": "answer 'gikk' already appears in the sentence",
+        "sentence": "Neste uke ___ jeg gikk til skolen."
+      }
+    ],
+    "seconds": 10.6
+  },
+  {
+    "model": "qwen3.5:9b",
+    "level": "A2",
+    "grammar_area": "noun_gender",
+    "ok": true,
+    "llm_calls": 2,
+    "rejections": [],
+    "question": {
+      "sentence": "Jeg har ingen penger, så jeg kan ikke kjøpe ___ billett.",
+      "hint": "",
+      "accepted_answers": [
+        "en",
+        "ei"
+      ],
+      "explanation": "The indefinite article must agree in gender with the noun 'billett', which is neuter (et), so the correct forms are 'en' or 'ei' before vowels/consonants depending on dialectal preference for neuter singular.",
+      "type": "fill_blank",
+      "level": "A2",
+      "grammar_area": "noun_gender",
+      "topic": "money",
+      "model": "qwen3.5:9b"
+    },
+    "seconds": 3.7
+  },
+  {
+    "model": "qwen3.5:9b",
+    "level": "A2",
+    "grammar_area": "verb_tense",
+    "ok": true,
+    "llm_calls": 2,
+    "rejections": [],
+    "question": {
+      "sentence": "Jeg ___ i går at vennene mine kom sent til festen.",
+      "hint": "[å forstå]",
+      "accepted_answers": [
+        "forsto"
+      ],
+      "explanation": "The past time word 'i går' requires the verb to be in the simple past tense.",
+      "type": "fill_blank",
+      "level": "A2",
+      "grammar_area": "verb_tense",
+      "topic": "friends",
+      "model": "qwen3.5:9b"
+    },
+    "seconds": 2.8
+  },
+  {
+    "model": "qwen3.5:9b",
+    "level": "A2",
+    "grammar_area": "preposition",
+    "ok": true,
+    "llm_calls": 8,
+    "rejections": [
+      {
+        "check": "unsolvable",
+        "detail": "solver answered 'i', not in ['under']",
+        "sentence": "Vi boede i en liten leilighet ___ sokket."
+      },
+      {
+        "check": "unsolvable",
+        "detail": "solver answered 'på', not in ['med']",
+        "sentence": "Jeg jobbet ___ en stor prosjekt i går."
+      },
+      {
+        "check": "unsolvable",
+        "detail": "solver answered 'den', not in ['med']",
+        "sentence": "Jeg reiste med tog til Oslo, men jeg må bruke ___ buss for å komme hjem."
+      }
+    ],
+    "question": {
+      "sentence": "Vi reiste med tog til Oslo, men vi mistet bagasjen ___ stasjonen.",
+      "hint": "",
+      "accepted_answers": [
+        "på"
+      ],
+      "explanation": "The preposition 'på' is required with the location 'stasjonen' to indicate being at a specific place like a station.",
+      "type": "fill_blank",
+      "level": "A2",
+      "grammar_area": "preposition",
+      "topic": "transport",
+      "model": "qwen3.5:9b"
+    },
+    "seconds": 11.4
+  },
+  {
+    "model": "qwen3.5:9b",
+    "level": "B1",
+    "grammar_area": "word_order",
+    "ok": true,
+    "llm_calls": 5,
+    "rejections": [
+      {
+        "check": "repeated_word",
+        "detail": "'spiste jeg' gives the repeated word 'jeg jeg'",
+        "sentence": "Etterpå ___, jeg spiste en kake."
+      },
+      {
+        "check": "wrong_word_class",
+        "detail": "'dro' is tagged ['VERB'], which doesn't fit word_order",
+        "sentence": "I fjor ___ jeg kjort bilen ut av garasjen."
+      },
+      {
+        "check": "wrong_word_class",
+        "detail": "'var' is tagged ['AUX'], which doesn't fit word_order",
+        "sentence": "Klokka åtte ___ hun våknet."
+      }
+    ],
+    "question": {
+      "sentence": "Etterpå ___,",
+      "hint": "(jeg fotball, spilte)",
+      "accepted_answers": [
+        "spilte jeg fotball"
+      ],
+      "explanation": "In Norwegian main clauses, the finite verb must be in the second position, requiring inversion of the subject when it follows a fronted element.",
+      "type": "fill_blank",
+      "level": "B1",
+      "grammar_area": "word_order",
+      "topic": "sports",
+      "model": "qwen3.5:9b"
+    },
+    "seconds": 10.3
+  },
+  {
+    "model": "qwen3.5:9b",
+    "level": "B1",
+    "grammar_area": "noun_gender",
+    "ok": true,
+    "llm_calls": 2,
+    "rejections": [],
+    "question": {
+      "sentence": "Det er kaldt ute, så jeg har kjøpt ___ varm kopp kaffe for meg selv.",
+      "hint": "",
+      "accepted_answers": [
+        "en",
+        "ett"
+      ],
+      "explanation": "The article must agree with the noun 'kopp' (common gender) while allowing for alternative neuter usage in this specific context of indefinite reference, though 'en' is the standard choice here.",
+      "type": "fill_blank",
+      "level": "B1",
+      "grammar_area": "noun_gender",
+      "topic": "weather",
+      "model": "qwen3.5:9b"
+    },
+    "seconds": 3.5
+  },
+  {
+    "model": "qwen3.5:9b",
+    "level": "B1",
+    "grammar_area": "verb_tense",
+    "ok": true,
+    "llm_calls": 3,
+    "rejections": [
+      {
+        "check": "wrong_word_class",
+        "detail": "'sky' is tagged ['NOUN'], which doesn't fit verb_tense",
+        "sentence": "Da jeg tenkte på hvor mye penger jeg hadde spilt bort i går, følte jeg meg ___."
+      }
+    ],
+    "question": {
+      "sentence": "Min sønn har aldri ___ en bryllupsgave for sin mor, selv om det er hennes fødselsdag i morgen.",
+      "hint": "(å gi)",
+      "accepted_answers": [
+        "gitt"
+      ],
+      "explanation": "The present perfect tense 'har alltid' requires the past participle of the verb.",
+      "type": "fill_blank",
+      "level": "B1",
+      "grammar_area": "verb_tense",
+      "topic": "family",
+      "model": "qwen3.5:9b"
+    },
+    "seconds": 5.5
+  },
+  {
+    "model": "qwen3.5:9b",
+    "level": "B1",
+    "grammar_area": "preposition",
+    "ok": false,
+    "llm_calls": 7,
+    "rejections": [
+      {
+        "check": "wrong_word_class",
+        "detail": "'/' is tagged ['PUNCT'], which doesn't fit preposition",
+        "sentence": "Vi bør spise mer ___ grønnkål for å få i oss flere vitaminer."
+      },
+      {
+        "check": "wrong_word_class",
+        "detail": "'årsak' is tagged ['NOUN'], which doesn't fit preposition",
+        "sentence": "Det er ingen ___ å regne i dag."
+      },
+      {
+        "check": "invalid_output",
+        "detail": "retried by src.llm"
+      },
+      {
+        "check": "unsolvable",
+        "detail": "solver answered 'om', not in ['med']",
+        "sentence": "Jeg er veldig nervøs ___ den nye datamaskinen min."
+      },
+      {
+        "check": "unsolvable",
+        "detail": "solver answered 'for', not in ['med']",
+        "sentence": "Jeg føler meg utrygg ___ min helse, så jeg går til legen."
+      }
+    ],
+    "seconds": 13.6
+  },
+  {
+    "model": "qwen3.5:9b",
+    "level": "B2",
+    "grammar_area": "word_order",
+    "ok": false,
+    "llm_calls": 6,
+    "rejections": [
+      {
+        "check": "unsolvable",
+        "detail": "solver answered 'ble', not in ['ble jeg', 'er jeg']",
+        "sentence": "På lørdag ___ boligen flyttet."
+      },
+      {
+        "check": "unsolvable",
+        "detail": "solver answered 'skal vi reise', not in ['har vi reist']",
+        "sentence": "Neste uke ___"
+      },
+      {
+        "check": "wrong_word_class",
+        "detail": "'skal' is tagged ['AUX'], which doesn't fit word_order",
+        "sentence": "I morgen ___ han ikke komme til møtet."
+      },
+      {
+        "check": "wrong_word_class",
+        "detail": "'spiste' is tagged ['VERB'], which doesn't fit word_order",
+        "sentence": "Etterpå ___ vi maten på bordet."
+      }
+    ],
+    "seconds": 28.2
+  },
+  {
+    "model": "qwen3.5:9b",
+    "level": "B2",
+    "grammar_area": "noun_gender",
+    "ok": true,
+    "llm_calls": 4,
+    "rejections": [
+      {
+        "check": "invalid_output",
+        "detail": "retried by src.llm"
+      },
+      {
+        "check": "answer_in_sentence",
+        "detail": "answer 'stjerneskytter' already appears in the sentence",
+        "sentence": "Da han var barn, hadde han alltid drømt om å bli en profesjonell ___ (stjerneskytter) i NBL-sesongen."
+      }
+    ],
+    "question": {
+      "sentence": "Da vi flyttet inn i den nye leiligheten, oppdaget vi at ___ vinduer var for store og ikke isolerte nok til vinter.",
+      "hint": "",
+      "accepted_answers": [
+        "de"
+      ],
+      "explanation": "The demonstrative pronoun 'de' is used to agree with the plural noun 'vinduer' (neuter gender) in the definite form.",
+      "type": "fill_blank",
+      "level": "B2",
+      "grammar_area": "noun_gender",
+      "topic": "housing",
+      "model": "qwen3.5:9b"
+    },
+    "seconds": 27.6
+  },
+  {
+    "model": "qwen3.5:9b",
+    "level": "B2",
+    "grammar_area": "verb_tense",
+    "ok": false,
+    "llm_calls": 9,
+    "rejections": [
+      {
+        "check": "unsolvable",
+        "detail": "solver answered 'begynte', not in ['var']",
+        "sentence": "Da væretet ___ for å bli verre, besluttet vi å avlyse ekspedisjonen til Arktis."
+      },
+      {
+        "check": "unsolvable",
+        "detail": "solver answered 'ville', not in ['ville fått']",
+        "sentence": "Hvis du hadde gått til skolen, ___ du allerede å få vite om endringene som ble gjort i læreplanen før sommerferien."
+      },
+      {
+        "check": "unsolvable",
+        "detail": "solver answered 'hadde gått', not in ['har gått']",
+        "sentence": "Da moren ___ å jobbe i en sosial stilling, hadde hun allerede bestemt seg for å flytte hjemmefra og starte sin egen familie."
+      },
+      {
+        "check": "invalid_output",
+        "detail": "retried by src.llm"
+      },
+      {
+        "check": "unsolvable",
+        "detail": "solver answered 'klart', not in ['besluttet']",
+        "sentence": "Etter at vi hadde diskutert kostholdet i en time, ble det ___, at alle måltider skal bestilles digitalt før klocken slår midnatt."
+      }
+    ],
+    "seconds": 49.7
+  },
+  {
+    "model": "qwen3.5:9b",
+    "level": "B2",
+    "grammar_area": "preposition",
+    "ok": false,
+    "llm_calls": 8,
+    "rejections": [
+      {
+        "check": "invalid_output",
+        "detail": "retried by src.llm"
+      },
+      {
+        "check": "unsolvable",
+        "detail": "solver answered 'å ta vare på', not in ['mot']",
+        "sentence": "Det var viktig å huske at vi alle har en plikt til ___ våre foreldre, uansett hvor mye tid som er gått siden de døde."
+      },
+      {
+        "check": "wrong_word_class",
+        "detail": "'i' is tagged ['SCONJ'], which doesn't fit preposition",
+        "sentence": "Mange mener at boligkrisen skyldes at vi ikke prioriterer bærekraftige løsninger ___ å bygge flere leiligheter sentralt."
+      },
+      {
+        "check": "unsolvable",
+        "detail": "solver answered 'mer opptatt av', not in ['med']",
+        "sentence": "Da vi endelig fikk skolen på nytt etter brannen, var det en stor feil å ikke være ___ sikkerhet."
+      },
+      {
+        "check": "unsolvable",
+        "detail": "solver answered 'de', not in ['fra']",
+        "sentence": "Vi reiste til fjellet for å unngå ___ turmenneskene som vanligvis fylte skiheiser."
+      }
+    ],
+    "seconds": 43.7
+  }
+]

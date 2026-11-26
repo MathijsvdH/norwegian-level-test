@@ -1,0 +1,28 @@
+[project]
+name = "norwegian-level-test"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "langgraph>=1.2.20",
+    "matplotlib>=3.11.2",
+    "nb-core-news-sm",
+    "ollama>=0.6.3",
+    "pydantic>=2.14.3",
+    "spacy==3.8.7",
+    "streamlit>=1.67.0",
+]
+
+[tool.uv]
+# Windows Smart App Control blocks some compiled DLLs from very recent
+# releases ("An Application Control policy has blocked this file"), which
+# breaks `import spacy`. blis 1.3.4 and spacy 3.8.18 were blocked; these
+# older builds load fine (spacy is pinned in dependencies above).
+constraint-dependencies = ["blis<1.3.4"]
+# Smart App Control also blocks the launcher python.exe that uv puts in a new
+# .venv. Python's own venv launcher is allowed, so if .venv ever has to be
+# recreated, make it with the base interpreter and let uv fill it:
+#   <uv python dir>\cpython-3.12.*\python.exe -m venv --clear --without-pip .venv
+#   uv sync
+
+[tool.uv.sources]
+nb-core-news-sm = { url = "https://github.com/explosion/spacy-models/releases/download/nb_core_news_sm-3.8.0/nb_core_news_sm-3.8.0-py3-none-any.whl" }

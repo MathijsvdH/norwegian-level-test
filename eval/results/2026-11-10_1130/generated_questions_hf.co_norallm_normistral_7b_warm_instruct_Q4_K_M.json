@@ -1,0 +1,324 @@
+[
+  {
+    "model": "hf.co/norallm/normistral-7b-warm-instruct:Q4_K_M",
+    "level": "A1",
+    "grammar_area": "word_order",
+    "ok": true,
+    "attempts": 1,
+    "question": {
+      "sentence": "I dag  ___",
+      "hint": "(subject, verb)",
+      "accepted_answers": [
+        "reiser jeg"
+      ],
+      "explanation": "The sentence has exactly one gap, which holds both the finite verb and the subject. The subject  'I' appears nowhere else in the sentence, and the verb  'reiser' is the only verb found. Therefore, the correct answer is 'reiser jeg'. This is a V2 sentence, where the subject appears in second position and the finite verb in first position.",
+      "type": "fill_blank",
+      "level": "A1",
+      "grammar_area": "word_order",
+      "model": "hf.co/norallm/normistral-7b-warm-instruct:Q4_K_M"
+    },
+    "seconds": 4.4
+  },
+  {
+    "model": "hf.co/norallm/normistral-7b-warm-instruct:Q4_K_M",
+    "level": "A1",
+    "grammar_area": "noun_gender",
+    "ok": true,
+    "attempts": 2,
+    "question": {
+      "sentence": "I går ___ jeg en ny jakke.",
+      "hint": "(kjøpe)",
+      "accepted_answers": [
+        "kjøpte"
+      ],
+      "explanation": "Past tense because of 'i går'.",
+      "type": "fill_blank",
+      "level": "A1",
+      "grammar_area": "noun_gender",
+      "model": "hf.co/norallm/normistral-7b-warm-instruct:Q4_K_M"
+    },
+    "seconds": 3.5
+  },
+  {
+    "model": "hf.co/norallm/normistral-7b-warm-instruct:Q4_K_M",
+    "level": "A1",
+    "grammar_area": "verb_tense",
+    "ok": true,
+    "attempts": 2,
+    "question": {
+      "sentence": "I dag  ___ jeg en ny jakke.",
+      "hint": "kjøpe",
+      "accepted_answers": [
+        "kjøper"
+      ],
+      "explanation": "Verbet 'kjøpe' brukes i nåtid, som indikert av 'i dag'-tidsklokken.",
+      "type": "fill_blank",
+      "level": "A1",
+      "grammar_area": "verb_tense",
+      "model": "hf.co/norallm/normistral-7b-warm-instruct:Q4_K_M"
+    },
+    "seconds": 2.9
+  },
+  {
+    "model": "hf.co/norallm/normistral-7b-warm-instruct:Q4_K_M",
+    "level": "A1",
+    "grammar_area": "preposition",
+    "ok": true,
+    "attempts": 1,
+    "question": {
+      "sentence": "I dag  ___  jeg en ny jakke.",
+      "hint": "",
+      "accepted_answers": [
+        "I dag kjøpte jeg en ny jakke."
+      ],
+      "explanation": "The correct answer is  'I dag kjøpte jeg en ny jakke' because 'i dag' is in the present tense and 'jeg' is a subject in the main clause. The preposition 'på' is the gap in this context, and it can only be filled with 'på', 'i', or 'til'.",
+      "type": "fill_blank",
+      "level": "A1",
+      "grammar_area": "preposition",
+      "model": "hf.co/norallm/normistral-7b-warm-instruct:Q4_K_M"
+    },
+    "seconds": 2.8
+  },
+  {
+    "model": "hf.co/norallm/normistral-7b-warm-instruct:Q4_K_M",
+    "level": "A2",
+    "grammar_area": "word_order",
+    "ok": true,
+    "attempts": 1,
+    "question": {
+      "sentence": "I dag  ___ til Oslo.",
+      "hint": "(subject, verb)",
+      "accepted_answers": [
+        "reiser jeg"
+      ],
+      "explanation": "The sentence has exactly one gap, written as  ___. The gap must have exactly one correct answer. If variants are equally correct, they are listed all together. The explanation provides context about the rule and is written in English.",
+      "type": "fill_blank",
+      "level": "A2",
+      "grammar_area": "word_order",
+      "model": "hf.co/norallm/normistral-7b-warm-instruct:Q4_K_M"
+    },
+    "seconds": 2.7
+  },
+  {
+    "model": "hf.co/norallm/normistral-7b-warm-instruct:Q4_K_M",
+    "level": "A2",
+    "grammar_area": "noun_gender",
+    "ok": true,
+    "attempts": 1,
+    "question": {
+      "sentence": "I dag ___ jeg en ny jakke.",
+      "hint": "(kjøpe)",
+      "accepted_answers": [
+        "kjøpte"
+      ],
+      "explanation": "Past tense because of  'i dag'.",
+      "type": "fill_blank",
+      "level": "A2",
+      "grammar_area": "noun_gender",
+      "model": "hf.co/norallm/normistral-7b-warm-instruct:Q4_K_M"
+    },
+    "seconds": 1.6
+  },
+  {
+    "model": "hf.co/norallm/normistral-7b-warm-instruct:Q4_K_M",
+    "level": "A2",
+    "grammar_area": "verb_tense",
+    "ok": true,
+    "attempts": 1,
+    "question": {
+      "sentence": "I går  ___ jeg en ny jakke.",
+      "hint": "(kjøpe)",
+      "accepted_answers": [
+        "kjøpte"
+      ],
+      "explanation": "Past tense because of  'i går'.",
+      "type": "fill_blank",
+      "level": "A2",
+      "grammar_area": "verb_tense",
+      "model": "hf.co/norallm/normistral-7b-warm-instruct:Q4_K_M"
+    },
+    "seconds": 1.7
+  },
+  {
+    "model": "hf.co/norallm/normistral-7b-warm-instruct:Q4_K_M",
+    "level": "A2",
+    "grammar_area": "preposition",
+    "ok": true,
+    "attempts": 1,
+    "question": {
+      "sentence": "I dag skal jeg ___ til Bergen.",
+      "hint": "(reise)",
+      "accepted_answers": [
+        "reiser"
+      ],
+      "explanation": "Preposisjonen 'til' brukes til å angi destinasjon for reisen.",
+      "type": "fill_blank",
+      "level": "A2",
+      "grammar_area": "preposition",
+      "model": "hf.co/norallm/normistral-7b-warm-instruct:Q4_K_M"
+    },
+    "seconds": 1.5
+  },
+  {
+    "model": "hf.co/norallm/normistral-7b-warm-instruct:Q4_K_M",
+    "level": "B1",
+    "grammar_area": "word_order",
+    "ok": true,
+    "attempts": 1,
+    "question": {
+      "sentence": "I dag  ___ jeg en ny jakke.",
+      "hint": "(reise)",
+      "accepted_answers": [
+        "reiser"
+      ],
+      "explanation": "The sentence has exactly one gap, written as  ___. The gap holds both the finite verb and the subject, which appear nowhere else in the sentence. The correct answer is 'reiser', because that is the action being described by the subject 'jeg' in the past tense.",
+      "type": "fill_blank",
+      "level": "B1",
+      "grammar_area": "word_order",
+      "model": "hf.co/norallm/normistral-7b-warm-instruct:Q4_K_M"
+    },
+    "seconds": 2.8
+  },
+  {
+    "model": "hf.co/norallm/normistral-7b-warm-instruct:Q4_K_M",
+    "level": "B1",
+    "grammar_area": "noun_gender",
+    "ok": true,
+    "attempts": 1,
+    "question": {
+      "sentence": "I dag skal jeg  ___ til Bergen.",
+      "hint": "(reise)",
+      "accepted_answers": [
+        "reiser",
+        "reiser til"
+      ],
+      "explanation": "The correct answer is 'reiser', as 'til' is a preposition and does not agree with the noun 'Bergen' in this context.",
+      "type": "fill_blank",
+      "level": "B1",
+      "grammar_area": "noun_gender",
+      "model": "hf.co/norallm/normistral-7b-warm-instruct:Q4_K_M"
+    },
+    "seconds": 2.2
+  },
+  {
+    "model": "hf.co/norallm/normistral-7b-warm-instruct:Q4_K_M",
+    "level": "B1",
+    "grammar_area": "verb_tense",
+    "ok": true,
+    "attempts": 2,
+    "question": {
+      "sentence": "I går ___ jeg en ny jakke.",
+      "hint": "(kjøpe)",
+      "accepted_answers": [
+        "kjøpte"
+      ],
+      "explanation": "Preteritum fordi av setningen «i går kjøpte jeg en ny jakke.»",
+      "type": "fill_blank",
+      "level": "B1",
+      "grammar_area": "verb_tense",
+      "model": "hf.co/norallm/normistral-7b-warm-instruct:Q4_K_M"
+    },
+    "seconds": 3.6
+  },
+  {
+    "model": "hf.co/norallm/normistral-7b-warm-instruct:Q4_K_M",
+    "level": "B1",
+    "grammar_area": "preposition",
+    "ok": true,
+    "attempts": 2,
+    "question": {
+      "sentence": "I dag  ___  jeg en ny jakke.",
+      "hint": "",
+      "accepted_answers": [
+        "kjøpte"
+      ],
+      "explanation": "Past tense because of  'i dag'.",
+      "type": "fill_blank",
+      "level": "B1",
+      "grammar_area": "preposition",
+      "model": "hf.co/norallm/normistral-7b-warm-instruct:Q4_K_M"
+    },
+    "seconds": 3.7
+  },
+  {
+    "model": "hf.co/norallm/normistral-7b-warm-instruct:Q4_K_M",
+    "level": "B2",
+    "grammar_area": "word_order",
+    "ok": true,
+    "attempts": 2,
+    "question": {
+      "sentence": "I dag  ___  jeg til Oslo.",
+      "hint": "(subject, verb)",
+      "accepted_answers": [
+        "reiser jeg"
+      ],
+      "explanation": "The sentence has exactly one gap, written as  ___. The gap must have exactly one correct answer. If variants are equally correct, list them all. The explanation is one short English sentence about the rule.",
+      "type": "fill_blank",
+      "level": "B2",
+      "grammar_area": "word_order",
+      "model": "hf.co/norallm/normistral-7b-warm-instruct:Q4_K_M"
+    },
+    "seconds": 3.7
+  },
+  {
+    "model": "hf.co/norallm/normistral-7b-warm-instruct:Q4_K_M",
+    "level": "B2",
+    "grammar_area": "noun_gender",
+    "ok": true,
+    "attempts": 1,
+    "question": {
+      "sentence": "I dag skal jeg  ___",
+      "hint": "kjøpe",
+      "accepted_answers": [
+        "kjøpe"
+      ],
+      "explanation": "Past tense because of 'i dag'.",
+      "type": "fill_blank",
+      "level": "B2",
+      "grammar_area": "noun_gender",
+      "model": "hf.co/norallm/normistral-7b-warm-instruct:Q4_K_M"
+    },
+    "seconds": 1.9
+  },
+  {
+    "model": "hf.co/norallm/normistral-7b-warm-instruct:Q4_K_M",
+    "level": "B2",
+    "grammar_area": "verb_tense",
+    "ok": true,
+    "attempts": 1,
+    "question": {
+      "sentence": "I går ___ jeg en ny jakke.",
+      "hint": "(kjøpe)",
+      "accepted_answers": [
+        "kjøpte"
+      ],
+      "explanation": "Past tense because of  'i går'.",
+      "type": "fill_blank",
+      "level": "B2",
+      "grammar_area": "verb_tense",
+      "model": "hf.co/norallm/normistral-7b-warm-instruct:Q4_K_M"
+    },
+    "seconds": 1.6
+  },
+  {
+    "model": "hf.co/norallm/normistral-7b-warm-instruct:Q4_K_M",
+    "level": "B2",
+    "grammar_area": "preposition",
+    "ok": true,
+    "attempts": 2,
+    "question": {
+      "sentence": "I dag skal jeg ___ til Bergen.",
+      "hint": "(reise)",
+      "accepted_answers": [
+        "reiser",
+        "reiser til"
+      ],
+      "explanation": "In this sentence, the preposition  `til` can be used to indicate location. The correct answer depends on the context of the sentence. For example, if you are currently in Bergen and you are  ___ to make a trip to another city, you should say `reiser til`. If you are leaving Bergen and you are  ___ to make a trip to another city, you should say `reiser til`. If you are not in Bergen and you are  ___ to make a trip to another city, you should say `reiser til`. The preposition  `til` can also be used to indicate the destination of a journey, such as a car trip.",
+      "type": "fill_blank",
+      "level": "B2",
+      "grammar_area": "preposition",
+      "model": "hf.co/norallm/normistral-7b-warm-instruct:Q4_K_M"
+    },
+    "seconds": 6.6
+  }
+]

@@ -1,0 +1,324 @@
+[
+  {
+    "model": "gemma4:12b",
+    "level": "A1",
+    "grammar_area": "word_order",
+    "ok": true,
+    "attempts": 1,
+    "question": {
+      "sentence": "I dag ___ en kaffe.",
+      "hint": "(jeg, drikker)",
+      "accepted_answers": [
+        "drikker jeg"
+      ],
+      "explanation": "In Norwegian, the verb must be the second element in a sentence, causing inversion when starting with an adverbial phrase.",
+      "type": "fill_blank",
+      "level": "A1",
+      "grammar_area": "word_order",
+      "model": "gemma4:12b"
+    },
+    "seconds": 49.8
+  },
+  {
+    "model": "gemma4:12b",
+    "level": "A1",
+    "grammar_area": "noun_gender",
+    "ok": true,
+    "attempts": 1,
+    "question": {
+      "sentence": "Jeg har ___ blå bil.",
+      "hint": "(en)",
+      "accepted_answers": [
+        "en"
+      ],
+      "explanation": "The noun 'bil' is masculine, so it takes the indefinite article 'en'.",
+      "type": "fill_blank",
+      "level": "A1",
+      "grammar_area": "noun_gender",
+      "model": "gemma4:12b"
+    },
+    "seconds": 3.1
+  },
+  {
+    "model": "gemma4:12b",
+    "level": "A1",
+    "grammar_area": "verb_tense",
+    "ok": true,
+    "attempts": 1,
+    "question": {
+      "sentence": "I går ___ jeg en film.",
+      "hint": "(se)",
+      "accepted_answers": [
+        "så"
+      ],
+      "explanation": "The word 'i går' indicates the past tense.",
+      "type": "fill_blank",
+      "level": "A1",
+      "grammar_area": "verb_tense",
+      "model": "gemma4:12b"
+    },
+    "seconds": 2.8
+  },
+  {
+    "model": "gemma4:12b",
+    "level": "A1",
+    "grammar_area": "preposition",
+    "ok": true,
+    "attempts": 1,
+    "question": {
+      "sentence": "Jeg bor ___ Oslo.",
+      "hint": "",
+      "accepted_answers": [
+        "i"
+      ],
+      "explanation": "Use the preposition 'i' for cities and countries.",
+      "type": "fill_blank",
+      "level": "A1",
+      "grammar_area": "preposition",
+      "model": "gemma4:12b"
+    },
+    "seconds": 2.5
+  },
+  {
+    "model": "gemma4:12b",
+    "level": "A2",
+    "grammar_area": "word_order",
+    "ok": true,
+    "attempts": 1,
+    "question": {
+      "sentence": "Etter jobben ___ hjem.",
+      "hint": "(jeg, går)",
+      "accepted_answers": [
+        "går jeg"
+      ],
+      "explanation": "The verb must come in the second position (V2 rule) when a sentence starts with an adverbial phrase.",
+      "type": "fill_blank",
+      "level": "A2",
+      "grammar_area": "word_order",
+      "model": "gemma4:12b"
+    },
+    "seconds": 3.4
+  },
+  {
+    "model": "gemma4:12b",
+    "level": "A2",
+    "grammar_area": "noun_gender",
+    "ok": true,
+    "attempts": 1,
+    "question": {
+      "sentence": "Jeg kjøpte ___ nytt hus i går.",
+      "hint": "(nytt)",
+      "accepted_answers": [
+        "et"
+      ],
+      "explanation": "The noun 'hus' is a neuter noun, so it requires the article 'et'.",
+      "type": "fill_blank",
+      "level": "A2",
+      "grammar_area": "noun_gender",
+      "model": "gemma4:12b"
+    },
+    "seconds": 3.4
+  },
+  {
+    "model": "gemma4:12b",
+    "level": "A2",
+    "grammar_area": "verb_tense",
+    "ok": true,
+    "attempts": 1,
+    "question": {
+      "sentence": "I morgen ___ jeg til Bergen.",
+      "hint": "(reise)",
+      "accepted_answers": [
+        "reiser",
+        "skal reise"
+      ],
+      "explanation": "Present tense is used for planned future events in Norwegian.",
+      "type": "fill_blank",
+      "level": "A2",
+      "grammar_area": "verb_tense",
+      "model": "gemma4:12b"
+    },
+    "seconds": 3.8
+  },
+  {
+    "model": "gemma4:12b",
+    "level": "A2",
+    "grammar_area": "preposition",
+    "ok": true,
+    "attempts": 1,
+    "question": {
+      "sentence": "Jeg skal møte vennen min ___ kinoen på lørdag.",
+      "hint": "",
+      "accepted_answers": [
+        "på"
+      ],
+      "explanation": "The preposition 'på' is used with 'kino' when referring to the location.",
+      "type": "fill_blank",
+      "level": "A2",
+      "grammar_area": "preposition",
+      "model": "gemma4:12b"
+    },
+    "seconds": 3.7
+  },
+  {
+    "model": "gemma4:12b",
+    "level": "B1",
+    "grammar_area": "word_order",
+    "ok": true,
+    "attempts": 1,
+    "question": {
+      "sentence": "Etter jobben ___ vi på restaurant.",
+      "hint": "(vi, spiser)",
+      "accepted_answers": [
+        "spiser vi"
+      ],
+      "explanation": "The verb must come second in the sentence, followed by the subject, because the sentence starts with an adverbial phrase.",
+      "type": "fill_blank",
+      "level": "B1",
+      "grammar_area": "word_order",
+      "model": "gemma4:12b"
+    },
+    "seconds": 4.0
+  },
+  {
+    "model": "gemma4:12b",
+    "level": "B1",
+    "grammar_area": "noun_gender",
+    "ok": true,
+    "attempts": 1,
+    "question": {
+      "sentence": "Jeg tror at ___ gamle huset er veldig vakkert.",
+      "hint": "(det)",
+      "accepted_answers": [
+        "det"
+      ],
+      "explanation": "The definite neuter article 'det' is used before the definite noun 'huset'.",
+      "type": "fill_blank",
+      "level": "B1",
+      "grammar_area": "noun_gender",
+      "model": "gemma4:12b"
+    },
+    "seconds": 3.8
+  },
+  {
+    "model": "gemma4:12b",
+    "level": "B1",
+    "grammar_area": "verb_tense",
+    "ok": true,
+    "attempts": 1,
+    "question": {
+      "sentence": "Jeg ___ allerede ferdig med leksene mine.",
+      "hint": "(å være)",
+      "accepted_answers": [
+        "har vært"
+      ],
+      "explanation": "The word 'allerede' combined with the context of completed action requires the present perfect tense.",
+      "type": "fill_blank",
+      "level": "B1",
+      "grammar_area": "verb_tense",
+      "model": "gemma4:12b"
+    },
+    "seconds": 4.1
+  },
+  {
+    "model": "gemma4:12b",
+    "level": "B1",
+    "grammar_area": "preposition",
+    "ok": true,
+    "attempts": 1,
+    "question": {
+      "sentence": "Vi pleier å dra ___ skii i helgen når det er snø.",
+      "hint": "",
+      "accepted_answers": [
+        "på"
+      ],
+      "explanation": "The preposition 'på' is used with sports and activities like 'ski' or 'tur'.",
+      "type": "fill_blank",
+      "level": "B1",
+      "grammar_area": "preposition",
+      "model": "gemma4:12b"
+    },
+    "seconds": 4.9
+  },
+  {
+    "model": "gemma4:12b",
+    "level": "B2",
+    "grammar_area": "word_order",
+    "ok": true,
+    "attempts": 1,
+    "question": {
+      "sentence": "Etter den lange konferansen ___ de fleste deltakerne.",
+      "hint": "(de fleste, var)",
+      "accepted_answers": [
+        "var de fleste"
+      ],
+      "explanation": "When a sentence starts with an adverbial phrase, the verb must come second, followed by the subject.",
+      "type": "fill_blank",
+      "level": "B2",
+      "grammar_area": "word_order",
+      "model": "gemma4:12b"
+    },
+    "seconds": 4.4
+  },
+  {
+    "model": "gemma4:12b",
+    "level": "B2",
+    "grammar_area": "noun_gender",
+    "ok": true,
+    "attempts": 1,
+    "question": {
+      "sentence": "Det er viktig å ta hensyn til ___ sosiale konsekvenser av denne beslutningen.",
+      "hint": "(alvorlig)",
+      "accepted_answers": [
+        "de",
+        "dei"
+      ],
+      "explanation": "The definite plural article 'de' (or 'dei') must agree with the feminine/masculine plural noun 'konsekvenser'.",
+      "type": "fill_blank",
+      "level": "B2",
+      "grammar_area": "noun_gender",
+      "model": "gemma4:12b"
+    },
+    "seconds": 5.1
+  },
+  {
+    "model": "gemma4:12b",
+    "level": "B2",
+    "grammar_area": "verb_tense",
+    "ok": true,
+    "attempts": 1,
+    "question": {
+      "sentence": "Prosjektet ___ allerede fullført av teamet før tidsfristen utløp.",
+      "hint": "(bli)",
+      "accepted_answers": [
+        "ble"
+      ],
+      "explanation": "Past tense 'ble' is used because the action was completed before a past deadline.",
+      "type": "fill_blank",
+      "level": "B2",
+      "grammar_area": "verb_tense",
+      "model": "gemma4:12b"
+    },
+    "seconds": 4.3
+  },
+  {
+    "model": "gemma4:12b",
+    "level": "B2",
+    "grammar_area": "preposition",
+    "ok": true,
+    "attempts": 1,
+    "question": {
+      "sentence": "Selskapet er kjent ___ sin innovative tilnærming til bærekraftig energi.",
+      "hint": "",
+      "accepted_answers": [
+        "for"
+      ],
+      "explanation": "The adjective 'kjent' (known) is followed by the preposition 'for' to indicate what something is known for.",
+      "type": "fill_blank",
+      "level": "B2",
+      "grammar_area": "preposition",
+      "model": "gemma4:12b"
+    },
+    "seconds": 4.8
+  }
+]

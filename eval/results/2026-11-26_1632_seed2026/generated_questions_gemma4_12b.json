@@ -1,0 +1,488 @@
+[
+  {
+    "model": "gemma4:12b",
+    "level": "A1",
+    "grammar_area": "word_order",
+    "ok": true,
+    "llm_calls": 3,
+    "rejections": [
+      {
+        "check": "answer_in_sentence",
+        "detail": "'er' from the answer 'er det' also appears in the sentence",
+        "sentence": "Hjemme ___ er det veldig koselig."
+      }
+    ],
+    "question": {
+      "type": "multiple_choice",
+      "level": "A1",
+      "grammar_area": "word_order",
+      "sentence": "Om vinteren ___ mye trening.",
+      "options": [
+        "jeg trener",
+        "trener jeg"
+      ],
+      "answer": "trener jeg",
+      "explanation": "In Norwegian, the verb must be the second element in a sentence, requiring inversion when the sentence starts with an adverbial phrase.",
+      "topic": "health",
+      "model": "gemma4:12b"
+    },
+    "seconds": 11.7
+  },
+  {
+    "model": "gemma4:12b",
+    "level": "A1",
+    "grammar_area": "noun_gender",
+    "ok": true,
+    "llm_calls": 3,
+    "rejections": [
+      {
+        "check": "agreement_error",
+        "detail": "indefinite 'et' before a definite form in 'et store hus'",
+        "sentence": "Jeg bor i ___ store hus."
+      }
+    ],
+    "question": {
+      "type": "multiple_choice",
+      "level": "A1",
+      "grammar_area": "noun_gender",
+      "sentence": "Jeg har ___ ny bil.",
+      "options": [
+        "de",
+        "en",
+        "det",
+        "et"
+      ],
+      "answer": "en",
+      "explanation": "The noun 'bil' is masculine, so the indefinite article 'en' is used.",
+      "topic": "money",
+      "model": "gemma4:12b"
+    },
+    "seconds": 7.9
+  },
+  {
+    "model": "gemma4:12b",
+    "level": "A1",
+    "grammar_area": "verb_tense",
+    "ok": true,
+    "llm_calls": 3,
+    "rejections": [
+      {
+        "check": "wrong_word_class",
+        "detail": "'gå' is tagged ['NOUN'], which doesn't fit verb_tense",
+        "sentence": "I ___ i skogen i går."
+      }
+    ],
+    "question": {
+      "type": "multiple_choice",
+      "level": "A1",
+      "grammar_area": "verb_tense",
+      "sentence": "Jeg ___ på mobilen nå.",
+      "options": [
+        "så",
+        "har sett",
+        "ser",
+        "se"
+      ],
+      "answer": "ser",
+      "explanation": "The word 'nå' (now) indicates the present tense.",
+      "topic": "technology",
+      "model": "gemma4:12b"
+    },
+    "seconds": 9.8
+  },
+  {
+    "model": "gemma4:12b",
+    "level": "A1",
+    "grammar_area": "preposition",
+    "ok": true,
+    "llm_calls": 6,
+    "rejections": [
+      {
+        "check": "distractor_also_correct",
+        "detail": "judge also accepted ['etter', 'ved']",
+        "sentence": "Jeg går ___ skogen."
+      },
+      {
+        "check": "distractor_also_correct",
+        "detail": "judge also accepted ['på']",
+        "sentence": "Jeg går ___ treningssenteret hver morgen."
+      }
+    ],
+    "question": {
+      "type": "multiple_choice",
+      "level": "A1",
+      "grammar_area": "preposition",
+      "sentence": "Jeg bor ___ samme hus som venninnen min.",
+      "options": [
+        "ved",
+        "i",
+        "til",
+        "på"
+      ],
+      "answer": "i",
+      "explanation": "The preposition 'i' is used to indicate being inside a house.",
+      "topic": "friends",
+      "model": "gemma4:12b"
+    },
+    "seconds": 16.0
+  },
+  {
+    "model": "gemma4:12b",
+    "level": "A2",
+    "grammar_area": "word_order",
+    "ok": true,
+    "llm_calls": 3,
+    "rejections": [
+      {
+        "check": "answer_in_sentence",
+        "detail": "'spiste' from the answer 'spiste vi' also appears in the sentence",
+        "sentence": "Etterpå ___ vi spiste middag."
+      }
+    ],
+    "question": {
+      "type": "multiple_choice",
+      "level": "A2",
+      "grammar_area": "word_order",
+      "sentence": "I fjor ___ mye penger på ferien.",
+      "options": [
+        "jeg brukte",
+        "brukte jeg"
+      ],
+      "answer": "brukte jeg",
+      "explanation": "In Norwegian, the verb must be the second element in a sentence, causing the subject to move after the verb when a time expression starts the sentence.",
+      "topic": "money",
+      "model": "gemma4:12b"
+    },
+    "seconds": 10.5
+  },
+  {
+    "model": "gemma4:12b",
+    "level": "A2",
+    "grammar_area": "noun_gender",
+    "ok": true,
+    "llm_calls": 4,
+    "rejections": [
+      {
+        "check": "agreement_error",
+        "detail": "indefinite 'en' before a definite form in 'en nye bil'",
+        "sentence": "Jeg har kjøpt ___ nye bil for å spare penger."
+      },
+      {
+        "check": "too_few_options",
+        "detail": "only 0 wrong option(s) for answer 'ferie'",
+        "sentence": "Jeg hadde en veldig fin ___ ferie i fjor sommer."
+      }
+    ],
+    "question": {
+      "type": "multiple_choice",
+      "level": "A2",
+      "grammar_area": "noun_gender",
+      "sentence": "Jeg kjøpte ___ ny sykkel i går.",
+      "options": [
+        "de",
+        "en",
+        "et",
+        "den"
+      ],
+      "answer": "en",
+      "explanation": "The noun 'sykkel' is masculine, so the indefinite article 'en' is required.",
+      "topic": "transport",
+      "model": "gemma4:12b"
+    },
+    "seconds": 14.6
+  },
+  {
+    "model": "gemma4:12b",
+    "level": "A2",
+    "grammar_area": "verb_tense",
+    "ok": true,
+    "llm_calls": 2,
+    "rejections": [],
+    "question": {
+      "type": "multiple_choice",
+      "level": "A2",
+      "grammar_area": "verb_tense",
+      "sentence": "Jeg ___ med vennene mine i går.",
+      "options": [
+        "spiste",
+        "spiser",
+        "har spist",
+        "spise"
+      ],
+      "answer": "spiste",
+      "explanation": "The word 'i går' (yesterday) requires the past tense form of the verb.",
+      "topic": "friends",
+      "model": "gemma4:12b"
+    },
+    "seconds": 5.3
+  },
+  {
+    "model": "gemma4:12b",
+    "level": "A2",
+    "grammar_area": "preposition",
+    "ok": true,
+    "llm_calls": 4,
+    "rejections": [
+      {
+        "check": "distractor_also_correct",
+        "detail": "judge also accepted ['ved']",
+        "sentence": "Jeg bor i en leilighet ___ sentrum av byen."
+      }
+    ],
+    "question": {
+      "type": "multiple_choice",
+      "level": "A2",
+      "grammar_area": "preposition",
+      "sentence": "Jeg reiser til Oslo ___ tog på mandag.",
+      "options": [
+        "på",
+        "i",
+        "etter",
+        "med"
+      ],
+      "answer": "med",
+      "explanation": "The preposition 'med' is used to indicate the means of transport.",
+      "topic": "transport",
+      "model": "gemma4:12b"
+    },
+    "seconds": 11.2
+  },
+  {
+    "model": "gemma4:12b",
+    "level": "B1",
+    "grammar_area": "word_order",
+    "ok": false,
+    "llm_calls": 7,
+    "rejections": [
+      {
+        "check": "answer_in_sentence",
+        "detail": "'spiste' from the answer 'spiste vi' also appears in the sentence",
+        "sentence": "Etterpå ___ vi spiste middag."
+      },
+      {
+        "check": "distractor_also_correct",
+        "detail": "judge also accepted ['vi dro']",
+        "sentence": "Klokka åtte ___ til flyplassen for å rekke ferien."
+      },
+      {
+        "check": "answer_judged_wrong",
+        "detail": "judge accepted ['du skal'], not the answer 'skal du'",
+        "sentence": "Etterpå ___ må man hvile seg hvis man har vært syk."
+      },
+      {
+        "check": "distractor_also_correct",
+        "detail": "judge also accepted ['jeg skal']",
+        "sentence": "I morgen ___ til banken for å hente ut penger."
+      }
+    ],
+    "seconds": 22.0
+  },
+  {
+    "model": "gemma4:12b",
+    "level": "B1",
+    "grammar_area": "noun_gender",
+    "ok": true,
+    "llm_calls": 3,
+    "rejections": [
+      {
+        "check": "too_few_options",
+        "detail": "only 0 wrong option(s) for answer 'solen'",
+        "sentence": "Jeg ble veldig glad da ___ sol var så sterk i går."
+      }
+    ],
+    "question": {
+      "type": "multiple_choice",
+      "level": "B1",
+      "grammar_area": "noun_gender",
+      "sentence": "Jeg liker å gå tur i ___ skogen når det er høst.",
+      "options": [
+        "et",
+        "det",
+        "den",
+        "ei"
+      ],
+      "answer": "den",
+      "explanation": "The word 'skog' is a masculine noun, so the definite article 'den' is used.",
+      "topic": "nature",
+      "model": "gemma4:12b"
+    },
+    "seconds": 11.5
+  },
+  {
+    "model": "gemma4:12b",
+    "level": "B1",
+    "grammar_area": "verb_tense",
+    "ok": true,
+    "llm_calls": 6,
+    "rejections": [
+      {
+        "check": "answer_in_sentence",
+        "detail": "answer 'fikk' already appears in the sentence",
+        "sentence": "Jeg ___ mye penger på kontoen i går fordi jeg fikk lønn."
+      },
+      {
+        "check": "distractor_also_correct",
+        "detail": "judge also accepted ['kjøpte']",
+        "sentence": "Jeg ___ allerede kjøpt en ny laptop fordi den gamle begynte å bli for treg."
+      },
+      {
+        "check": "wrong_word_class",
+        "detail": "'tatt en medisin' is tagged ['VERB', 'DET', 'NOUN'], which doesn't fit verb_tense",
+        "sentence": "Jeg har allerede ___, så jeg føler meg mye bedre nå."
+      }
+    ],
+    "question": {
+      "type": "multiple_choice",
+      "level": "B1",
+      "grammar_area": "verb_tense",
+      "sentence": "Jeg ___ fotball med vennene mine i går ettermiddag.",
+      "options": [
+        "har spilt",
+        "spilte",
+        "spille",
+        "spiller"
+      ],
+      "answer": "spilte",
+      "explanation": "The word 'i går' (yesterday) indicates that the past tense must be used.",
+      "topic": "sports",
+      "model": "gemma4:12b"
+    },
+    "seconds": 24.4
+  },
+  {
+    "model": "gemma4:12b",
+    "level": "B1",
+    "grammar_area": "preposition",
+    "ok": true,
+    "llm_calls": 3,
+    "rejections": [
+      {
+        "check": "wrong_word_class",
+        "detail": "'sin' is tagged ['PRON'], which doesn't fit preposition",
+        "sentence": "Jeg er veldig glad i ___ mat som min bestemor lager til oss."
+      }
+    ],
+    "question": {
+      "type": "multiple_choice",
+      "level": "B1",
+      "grammar_area": "preposition",
+      "sentence": "Jeg er veldig fornøyd ___ resultatet av investeringen min.",
+      "options": [
+        "på",
+        "med",
+        "til",
+        "av"
+      ],
+      "answer": "med",
+      "explanation": "The adjective 'fornøyd' is always followed by the preposition 'med' in Norwegian.",
+      "topic": "money",
+      "model": "gemma4:12b"
+    },
+    "seconds": 11.1
+  },
+  {
+    "model": "gemma4:12b",
+    "level": "B2",
+    "grammar_area": "word_order",
+    "ok": false,
+    "llm_calls": 4,
+    "rejections": [
+      {
+        "check": "answer_in_sentence",
+        "detail": "'vi' from the answer 'skal vi' also appears in the sentence",
+        "sentence": "På lørdag ___ vi planlegge å vise frem den nye boligen til potensielle kjøpere."
+      },
+      {
+        "check": "answer_in_sentence",
+        "detail": "'det' from the answer 'blir det nye prosjektet' also appears in the sentence",
+        "sentence": "I morgen ___ det nye prosjektet ferdigstilt av teamet før fristen utløper."
+      },
+      {
+        "check": "answer_in_sentence",
+        "detail": "'den' from the answer 'ble den nye togforbindelsen' also appears in the sentence",
+        "sentence": "I fjor ___ den nye togforbindelsen mellom Oslo og Bergen ferdigstilt."
+      },
+      {
+        "check": "answer_in_sentence",
+        "detail": "'vi' from the answer 'reiste vi' also appears in the sentence",
+        "sentence": "I fjor ___ vi bestemte oss for å starte en frivillig organisasjon for å hjelpe hjemløse i byen."
+      }
+    ],
+    "seconds": 22.6
+  },
+  {
+    "model": "gemma4:12b",
+    "level": "B2",
+    "grammar_area": "noun_gender",
+    "ok": true,
+    "llm_calls": 2,
+    "rejections": [],
+    "question": {
+      "type": "multiple_choice",
+      "level": "B2",
+      "grammar_area": "noun_gender",
+      "sentence": "Mange mener at ___ betydelige investeringer i idrettsanlegg kan bidra til bedre folkehelse.",
+      "options": [
+        "ei",
+        "et",
+        "de",
+        "den"
+      ],
+      "answer": "de",
+      "explanation": "The noun 'investeringer' is plural, so the definite plural article 'de' is required.",
+      "topic": "sports",
+      "model": "gemma4:12b"
+    },
+    "seconds": 6.5
+  },
+  {
+    "model": "gemma4:12b",
+    "level": "B2",
+    "grammar_area": "verb_tense",
+    "ok": true,
+    "llm_calls": 2,
+    "rejections": [],
+    "question": {
+      "type": "multiple_choice",
+      "level": "B2",
+      "grammar_area": "verb_tense",
+      "sentence": "Da meteorologene endelig sendte ut varslet, ___ det allerede begynt å snø kraftig i fjellene.",
+      "options": [
+        "har begynt",
+        "begynte",
+        "hadde",
+        "begynner"
+      ],
+      "answer": "hadde",
+      "explanation": "The past perfect 'hadde' is used because the action of snowing started before the point in the past when the warning was sent.",
+      "topic": "weather",
+      "model": "gemma4:12b"
+    },
+    "seconds": 7.6
+  },
+  {
+    "model": "gemma4:12b",
+    "level": "B2",
+    "grammar_area": "preposition",
+    "ok": true,
+    "llm_calls": 2,
+    "rejections": [],
+    "question": {
+      "type": "multiple_choice",
+      "level": "B2",
+      "grammar_area": "preposition",
+      "sentence": "Mange barn lever i dag i en tid der de er mer eksponert ___ sosiale medier enn tidligere generasjoner.",
+      "options": [
+        "av",
+        "til",
+        "for",
+        "med"
+      ],
+      "answer": "for",
+      "explanation": "The verb 'å være eksponert' requires the preposition 'for' in this context.",
+      "topic": "family",
+      "model": "gemma4:12b"
+    },
+    "seconds": 7.3
+  }
+]

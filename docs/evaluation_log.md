@@ -305,3 +305,78 @@ The number of good questions went up only a little; the main gain is that
 far fewer bad questions get through (from about 5–6 per 16 to 0–2), and that
 every remaining question has exactly one intended answer. These numbers are
 one reader's first impression and must be confirmed by the hand check.
+
+## Rating: simulated learners (2026-11-26)
+
+**Design** (`src/rating.py`). Ratings run from 0 to 1200 in 12 sub-levels of 100
+points (A1- … B2+; C1/C2 are left out, these question types can't tell them
+apart from B2). A question's difficulty is the middle of its CEFR level (A1
+150, A2 450, B1 750, B2 1050). The chance of a right answer is the Elo curve
+plus the chance of guessing (1/4, or 1/2 for word order). The test starts at
+B1- (650) or the learner's previous rating, asks the level nearest the
+current rating, covers each grammar area once and then targets the weakest,
+falls back to other levels when a question can't be generated, and stops
+after 15 questions or when the rating has moved less than 50 points over the
+last 5 answers (after at least 8).
+
+**Simulation** (`eval/simulate_learners.py`). Simulated learners answer with
+the model's own probabilities, made harder than the model in two ways: each
+question's real difficulty is off by random noise (sd 100 points), and B1
+word order is unavailable (as in every model comparison). 1000 tests per true
+CEFR level, true rating uniform within the level.
+
+| Settings | A2 within one sub-level | B1 | B2 |
+|---|---|---|---|
+| first guess: K 150→40, scale 300 (`simulation_2026-11-26_1702`) | 77% | 90% | 43% |
+| tuned: K 250→70, scale 200 (`simulation_2026-11-26_1704`) | 87% | 88% | 84% |
+
+The tuned settings came from a sweep (K start, K minimum, decay, scale) on a
+different random seed than the final run, so the final numbers aren't tuned
+to the same simulated learners. With the first settings B2 learners were
+underestimated: the test starts at B1-, a correct answer on an easier
+question barely raises the rating once guessing is counted, and 15 questions
+weren't enough to climb. On average the test uses 13.7–14.7 questions; the
+early stop rarely triggers. Convergence plot and per-question table:
+`eval/results/simulation_2026-11-26_1704/`.
+
+**Elo is close to the best possible estimate.** As a reference, the most
+likely rating given the same 15 answers (a MAP estimate: maximum likelihood
+with a wide prior around the start) scores 86% / 89% / 90% within one
+sub-level, against Elo's 86% / 90% / 84%. Only at B2 does the reference do
+noticeably better. So Elo, as in the proposal, is kept.
+
+**Finding: 15 multiple-choice questions can't reliably show a weak grammar
+area.** A simulated learner 200 points weaker in one area:
+- The threshold rule ("area rating ≥ 100 below overall") is useless: the weak
+  area is flagged about as often as any area is flagged for a learner without
+  one (A2 14% vs 14%, B1 25% vs 48%), and for B2 learners 96% get a false
+  weak area, because the area ratings (≈4 answers each) lag behind the
+  overall rating as it climbs.
+- A MAP estimate per area, pulled towards the overall rating, gives the same
+  picture: detection and false alarms rise together.
+- Ranking instead of a threshold: the weak area comes out lowest in about
+  50% of the tests (chance is 25%), 60% at 30 questions, 65–70% at 60.
+
+The reason is the format: one multiple-choice answer with a 25–50% chance of
+guessing says little about one grammar area, and each area only gets about
+four questions. This affects the second half of the design challenge ("which
+grammar areas hold them back"); a decision on how to report areas is open.
+
+## Decision: grammar areas as a ranking with mistakes (2026-11-26)
+
+The "weak area" label is dropped. The result shows every grammar area with
+its right/wrong count, ordered from lowest to highest area rating, next to the
+learner's actual mistakes (sentence, chosen option, right option,
+explanation). It is presented as an indication, not a verdict. The real
+diagnosis of what holds a learner back is left to the later question types
+("correct the sentence", short writing), where the grader explains each
+mistake; those answers carry far more information than a multiple-choice click.
+
+Simulation with the ranking (`eval/results/simulation_2026-11-26_1706/`, same
+seed as the tuned run, so the level results are identical):
+
+| True level | Within one sub-level | Weak area ranked lowest (chance 25%) | Weak area in lowest two (chance 50%) |
+|---|---|---|---|
+| A2 | 87% | 46% | 62% |
+| B1 | 88% | 51% | 71% |
+| B2 | 84% | 49% | 72% |

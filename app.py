@@ -1,0 +1,168 @@
+"""Streamlit app: the test screen and the result dashboard.
+
+Run from the repo root:
+    uv run streamlit run app.py
+
+The app is a thin layer over the LangGraph loop in `src.graph`: it starts a
+test, shows each question the graph pauses on, sends the chosen option back,
+and shows the result when the graph finishes. Streamlit reruns this script
+on every click, so everything that must survive a click lives in
+`st.session_state`:
+
+- thread:   the LangGraph thread of the running test
+- step:     what the graph returned last (a question or the result)
+- feedback: the learner's last answer, shown while the next question is made
+- pending:  the graph's next step, generated while the feedback is shown
+"""
+
+import streamlit as st
+
+from src import config, db
+from src.graph import answer, build_graph, start_test
+
+AREA_NAMES = {
+    "word_order": "Word order (V2)",
+    "noun_gender": "Noun gender and agreement",
+    "verb_tense": "Verb tenses",
+    "preposition": "Prepositions",
+}
+
+st.set_page_config(page_title="Norwegian level test", page_icon="🇳🇴", layout="centered")
+
+
+@st.cache_resource
+def get_graph():
+    """One compiled graph for the app; each test runs in its own thread."""
+    return build_graph()
+
+
+def reset() -> None:
+    """Forget the current test, back to the start screen."""
+    for key in ("thread", "step", "feedback", "pending"):
+        st.session_state.pop(key, None)
+
+
+def show_sentence(sentence: str) -> None:
+    """Show the question sentence with the gap as a visible line."""
+    gap = r"\_\_\_\_\_"  # escaped, or Markdown would read the underscores as emphasis
+    st.markdown("### " + sentence.replace(config.BLANK, gap))
+
+
+# --- Screens -------------------------------------------------------------------
+
+
+def start_screen() -> None:
+    """Ask for a name, show earlier results, and start a test."""
+    st.title("Norwegian level test")
+    st.write(
+        "An adaptive grammar test for Norwegian (Bokmål). It estimates your level from A1 to B2 "
+        f"in up to {config.MAX_QUESTIONS} multiple-choice questions, adjusting the difficulty to your answers."
+    )
+    name = st.text_input("Your name", placeholder="Used to keep your results, no account needed")
+    if name.strip():
+        history = db.user_history(db.get_or_create_user(name))
+        if history:
+            st.caption(f"Earlier results: {' → '.join(h['sub_level'] for h in history)}. "
+                       "The test starts from your last level.")
+    if st.button("Start test", type="primary", disabled=not name.strip()):
+        st.session_state.user_id = db.get_or_create_user(name)
+        with st.spinner("Preparing your first question…"):
+            st.session_state.thread, st.session_state.step = start_test(get_graph(), name.strip())
+        st.rerun()
+
+
+def question_screen(step: dict) -> None:
+    """Show the current question and send the chosen option to the graph."""
+    question = step["question"]
+    st.progress(min(step["number"] / config.MAX_QUESTIONS, 1.0),
+                text=f"Question {step['number']} of up to {config.MAX_QUESTIONS}")
+    st.caption(AREA_NAMES[question["grammar_area"]])
+    show_sentence(question["sentence"])
+    with st.form(f"question-{step['number']}"):
+        chosen = st.radio("Choose the right option", question["options"], index=None)
+        if st.form_submit_button("Answer", type="primary") and chosen is not None:
+            st.session_state.feedback = {
+                "chosen": chosen,
+                "answer": question["answer"],
+                "correct": chosen == question["answer"],
+                "explanation": question["explanation"],
+                "sentence": question["sentence"],
+            }
+            st.rerun()
+
+
+def feedback_screen() -> None:
+    """Show whether the answer was right, while the next question is generated."""
+    fb = st.session_state.feedback
+    show_sentence(fb["sentence"])
+    if fb["correct"]:
+        st.success(f"Right: **{fb['answer']}**")
+    else:
+        st.error(f"Not quite. You chose **{fb['chosen']}**; the right answer is **{fb['answer']}**.")
+    st.info(fb["explanation"])
+
+    if "pending" not in st.session_state:
+        with st.spinner("Preparing the next question…"):
+            st.session_state.pending = answer(get_graph(), st.session_state.thread, fb["chosen"])
+
+    label = "See your result" if "result" in st.session_state.pending else "Next question"
+    if st.button(label, type="primary"):
+        st.session_state.step = st.session_state.pop("pending")
+        st.session_state.pop("feedback")
+        st.rerun()
+
+
+def result_screen(result: dict) -> None:
+    """The result dashboard: level, grammar areas, mistakes and progress."""
+    st.title("Your result")
+    if result.get("error"):
+        st.warning(result["error"])
+
+    col1, col2, col3 = st.columns(3)
+    col1.metric("Estimated level", result["sub_level"])
+    col2.metric("Rating", result["rating"], help="0–1200; every sub-level spans 100 points.")
+    col3.metric("Right answers", f"{result['n_correct']} / {result['n_answers']}")
+
+    st.subheader("Grammar areas")
+    st.caption(
+        "From weakest to strongest in this test. Each area had only a few questions, "
+        "so treat this as an indication. Your mistakes below say more."
+    )
+    rows = [
+        {
+            "Area": AREA_NAMES[area],
+            "Right": f"{result['areas'][area]['n_correct']} / {result['areas'][area]['n_answers']}",
+            "Rating": result["areas"][area]["rating"],
+        }
+        for area in result["area_ranking"]
+    ]
+    st.dataframe(rows, hide_index=True, width="stretch")
+
+    st.subheader("Your mistakes")
+    if not result["mistakes"]:
+        st.write("No mistakes. Well done!")
+    for m in result["mistakes"]:
+        with st.expander(f"{AREA_NAMES[m['grammar_area']]} ({m['level']}): {m['sentence']}"):
+            st.write(f"You chose **{m['chosen']}**; the right answer is **{m['answer']}**.")
+            st.write(m["explanation"])
+
+    history = db.user_history(st.session_state.user_id)
+    if len(history) > 1:
+        st.subheader("Your progress")
+        st.line_chart({"Rating": [h["final_rating"] for h in history]}, y_label="Rating", x_label="Test")
+
+    if st.button("Take the test again", type="primary"):
+        reset()
+        st.rerun()
+
+
+# --- Main ----------------------------------------------------------------------
+
+if "thread" not in st.session_state:
+    start_screen()
+elif "feedback" in st.session_state:
+    feedback_screen()
+elif "result" in st.session_state.step:
+    result_screen(st.session_state.step["result"])
+else:
+    question_screen(st.session_state.step)

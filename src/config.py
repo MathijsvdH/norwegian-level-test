@@ -43,6 +43,15 @@ SIMILARITY_THRESHOLD = 0.8
 # keys and questions with two right options, but adds an LLM call per question.
 JUDGE_CHECK = True
 
+# When no question can be generated for the preferred level and grammar area,
+# the test loop tries this many (level, area) pairs in total before giving up.
+MAX_FALLBACK_PAIRS = 3
+
+# (level, area) pairs the model never managed to generate in the model
+# comparison runs (docs/evaluation_log.md). The test skips them up front
+# instead of spending ~25 s failing on them every time.
+UNAVAILABLE_PAIRS = {("B1", "word_order")}
+
 # A filled-in sentence shorter than this is treated as incomplete.
 MIN_SENTENCE_WORDS = 4
 
@@ -57,7 +66,51 @@ GRAMMAR_AREAS = ["word_order", "noun_gender", "verb_tense", "preposition"]
 # The placeholder that marks the gap in a fill-in-the-blank sentence.
 BLANK = "___"
 
+# --- Rating (src/rating.py) ----------------------------------------------------
+
+# Each CEFR level is split in three sub-levels. "Within one sub-level of the
+# true level" (the proposal's success criterion) is measured on this scale.
+SUB_LEVELS = [f"{level}{suffix}" for level in LEVELS for suffix in ("-", "", "+")]
+
+# Every sub-level spans this many rating points, starting at 0 for A1-,
+# so A1- is 0–100, A1 is 100–200, ..., B2+ is 1100–1200.
+POINTS_PER_SUB_LEVEL = 100
+
+# Where a learner without an earlier result starts.
+START_SUB_LEVEL = "B1-"
+
+# How quickly the chance of a right answer changes with the gap between the
+# learner and the question (the Elo "scale"). With 200, a learner one full
+# CEFR level (300 points) above a question knows the answer about 97% of the
+# time, before the chance of guessing is added.
+RATING_SCALE = 200
+
+# How far one answer can move the rating. It starts large, so the first
+# answers quickly find the right region, and shrinks with every answer down
+# to K_MIN, so later answers fine-tune instead of jumping around.
+# Tuned with eval/simulate_learners.py (see docs/evaluation_log.md): the first
+# values (150 / 40, scale 300) moved too slowly, and B2 learners ended up
+# within one sub-level in only 43% of the tests.
+K_START = 250
+K_MIN = 70
+# After n answers the step size is K_START / (1 + K_DECAY * n), at least K_MIN.
+K_DECAY = 0.25
+
+# Stop condition: never more than MAX_QUESTIONS; stop earlier when, after at
+# least MIN_QUESTIONS, the rating moved less than STABLE_RANGE points over the
+# last STABLE_WINDOW answers.
+MAX_QUESTIONS = 15
+MIN_QUESTIONS = 8
+STABLE_WINDOW = 5
+STABLE_RANGE = 50
+
+# Grammar areas are reported as a ranking with right/wrong counts, not as a
+# "weak area" verdict: with about four multiple-choice answers per area, the
+# simulation found weak areas can't be detected reliably (see
+# docs/evaluation_log.md). The diagnosis comes from the mistakes themselves.
+
 # --- Paths -------------------------------------------------------------------
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 LLM_LOG_PATH = PROJECT_ROOT / "logs" / "llm_calls.jsonl"
+DB_PATH = PROJECT_ROOT / "data" / "level_test.db"

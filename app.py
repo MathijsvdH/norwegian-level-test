@@ -72,16 +72,20 @@ def start_screen() -> None:
 
 
 def question_screen(step: dict) -> None:
-    """Show the current question and send the chosen option to the graph."""
+    """Show the current question and send the learner's answer to the graph."""
     question = step["question"]
     st.progress(min(step["number"] / config.MAX_QUESTIONS, 1.0),
                 text=f"Question {step['number']} of up to {config.MAX_QUESTIONS}")
     st.caption(AREA_NAMES[question["grammar_area"]])
+    if question["type"] == "correct_sentence":
+        correction_form(step)
+        return
     show_sentence(question["sentence"])
     with st.form(f"question-{step['number']}"):
         chosen = st.radio("Choose the right option", question["options"], index=None)
         if st.form_submit_button("Answer", type="primary") and chosen is not None:
             st.session_state.feedback = {
+                "type": "multiple_choice",
                 "chosen": chosen,
                 "answer": question["answer"],
                 "correct": chosen == question["answer"],
@@ -91,9 +95,52 @@ def question_screen(step: dict) -> None:
             st.rerun()
 
 
+def correction_form(step: dict) -> None:
+    """A correct-the-sentence question: the learner edits the sentence."""
+    question = step["question"]
+    st.write("This sentence contains one grammar error. Correct it.")
+    st.markdown(f"### {question['sentence']}")
+    with st.form(f"question-{step['number']}"):
+        text = st.text_area("Your corrected sentence", value=question["sentence"], height=80)
+        if st.form_submit_button("Answer", type="primary"):
+            st.session_state.feedback = {
+                "type": "correct_sentence",
+                "chosen": text.strip(),
+                "answer": question["answer"],
+                "sentence": question["sentence"],
+            }
+            st.rerun()
+
+
+def correction_feedback(fb: dict) -> None:
+    """Grade an open answer (via the graph) and show the verdict.
+
+    The verdict comes from the grader inside the graph, so the next question
+    is generated in the same call; the spinner covers both.
+    """
+    st.markdown(f"### {fb['sentence']}")
+    st.write(f"Your answer: **{fb['chosen']}**")
+    if "pending" not in st.session_state:
+        with st.spinner("Checking your answer and preparing the next question…"):
+            st.session_state.pending = answer(get_graph(), st.session_state.thread, fb["chosen"])
+    last = st.session_state.pending["last"]
+    if last["correct"] is True:
+        st.success("Right!" if fb["chosen"].rstrip(".!? ").lower() == fb["answer"].rstrip(".!? ").lower()
+                   else f"Right! Another correct version: **{fb['answer']}**")
+    elif last["correct"] is False:
+        st.error(f"Not quite. A correct version: **{fb['answer']}**")
+    else:
+        st.warning(f"Unsure. A correct version: **{fb['answer']}**")
+    st.info(last["explanation"])
+
+
 def feedback_screen() -> None:
     """Show whether the answer was right, while the next question is generated."""
     fb = st.session_state.feedback
+    if fb["type"] == "correct_sentence":
+        correction_feedback(fb)
+        next_button()
+        return
     show_sentence(fb["sentence"])
     if fb["correct"]:
         st.success(f"Right: **{fb['answer']}**")
@@ -104,7 +151,11 @@ def feedback_screen() -> None:
     if "pending" not in st.session_state:
         with st.spinner("Preparing the next question…"):
             st.session_state.pending = answer(get_graph(), st.session_state.thread, fb["chosen"])
+    next_button()
 
+
+def next_button() -> None:
+    """Continue to the next question (or the result) prepared during the feedback."""
     label = "See your result" if "result" in st.session_state.pending else "Next question"
     if st.button(label, type="primary"):
         st.session_state.step = st.session_state.pop("pending")
@@ -142,9 +193,16 @@ def result_screen(result: dict) -> None:
     if not result["mistakes"]:
         st.write("No mistakes. Well done!")
     for m in result["mistakes"]:
-        with st.expander(f"{AREA_NAMES[m['grammar_area']]} ({m['level']}): {m['sentence']}"):
-            st.write(f"You chose **{m['chosen']}**; the right answer is **{m['answer']}**.")
+        area = AREA_NAMES[m.get("error_area") or m["grammar_area"]]
+        with st.expander(f"{area} ({m['level']}): {m['sentence']}"):
+            if m.get("type") == "correct_sentence":
+                st.write(f"You wrote **{m['chosen']}**; a correct version is **{m['answer']}**.")
+            else:
+                st.write(f"You chose **{m['chosen']}**; the right answer is **{m['answer']}**.")
             st.write(m["explanation"])
+    if result.get("uncertain"):
+        st.caption(f"{result['uncertain']} answer(s) couldn't be graded consistently and "
+                   "don't count toward your level.")
 
     history = db.user_history(st.session_state.user_id)
     if len(history) > 1:

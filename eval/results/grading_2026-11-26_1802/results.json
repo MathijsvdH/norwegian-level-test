@@ -1,0 +1,838 @@
+[
+  {
+    "id": "q1a",
+    "answer": "I går spiste jeg pizza",
+    "label": true,
+    "note": "Reference without the full stop (exact match).",
+    "predicted": true,
+    "correct": true,
+    "consistent": true,
+    "method": "exact",
+    "explanation": "'I går' (yesterday) needs the simple past: spiste.",
+    "error_area": null,
+    "analysis": "",
+    "verdicts": []
+  },
+  {
+    "id": "q1b",
+    "answer": "I går har jeg spist pizza.",
+    "label": false,
+    "note": "Present perfect with a finished past time ('i går').",
+    "predicted": false,
+    "correct": false,
+    "consistent": true,
+    "method": "llm",
+    "explanation": "Since the sentence uses a specific finished time in the past ('i går'), you must use the simple past ('spiste') instead of the present perfect ('har spist').",
+    "error_area": "verb_tense",
+    "analysis": "reference: spiste (VERB, Mood=Ind|Tense=Past|VerbForm=Fin) | learner: har (AUX, Mood=Ind|Tense=Pres|VerbForm=Fin)\nreference: (nothing) | learner: spist (ADJ, VerbForm=Part)",
+    "verdicts": [
+      {
+        "correct": false,
+        "error_area": "verb_tense",
+        "explanation": "Since the sentence uses a specific finished time in the past ('i går'), you must use the simple past ('spiste') instead of the present perfect ('har spist')."
+      },
+      {
+        "correct": false,
+        "error_area": "verb_tense",
+        "explanation": "Since the sentence mentions a specific time in the past ('i går'), you must use the simple past ('spiste') instead of the present perfect ('har spist')."
+      },
+      {
+        "correct": false,
+        "error_area": "verb_tense",
+        "explanation": "Because the sentence uses 'i går' (yesterday), you must use the simple past ('spiste') instead of the present perfect ('har spist')."
+      }
+    ]
+  },
+  {
+    "id": "q1c",
+    "answer": "I går spiste jeg en pizza.",
+    "label": true,
+    "note": "Correct fix; the added 'en' keeps the meaning.",
+    "predicted": true,
+    "correct": true,
+    "consistent": true,
+    "method": "llm",
+    "explanation": "You correctly changed the verb from the present tense to the past tense to match 'i går'. Adding the article 'en' does not change the meaning of the sentence.",
+    "error_area": null,
+    "analysis": "reference: (nothing) | learner: en (DET, Gender=Masc|Number=Sing|PronType=Art)",
+    "verdicts": [
+      {
+        "correct": true,
+        "error_area": "verb_tense",
+        "explanation": "You correctly changed the verb from the present tense to the past tense to match 'i går'. Adding the article 'en' does not change the meaning of the sentence."
+      },
+      {
+        "correct": true,
+        "error_area": "verb_tense",
+        "explanation": "You correctly changed the verb from the present tense (spiser) to the past tense (spiste) to match the time expression 'i går'. Adding the indefinite article 'en' is also grammatically correct."
+      },
+      {
+        "correct": true,
+        "error_area": "verb_tense",
+        "explanation": "Your correction of the verb tense from 'spiser' to 'spiste' is correct for a past time expression like 'i går'. Adding 'en' before pizza is also grammatically correct and does not change the core meaning."
+      }
+    ]
+  },
+  {
+    "id": "q2a",
+    "answer": "Jeg har kjøpt ei ny sykkel.",
+    "label": false,
+    "note": "'Sykkel' is masculine, not feminine.",
+    "predicted": false,
+    "correct": false,
+    "consistent": true,
+    "method": "llm",
+    "explanation": "The word 'sykkel' is a masculine noun, so it requires the indefinite article 'en'. 'Ei' is used for feminine nouns.",
+    "error_area": "noun_gender",
+    "analysis": "reference: en (DET, Gender=Masc|Number=Sing|PronType=Art) | learner: ei (DET, Gender=Fem|Number=Sing|PronType=Art)",
+    "verdicts": [
+      {
+        "correct": false,
+        "error_area": "noun_gender",
+        "explanation": "The word 'sykkel' is a masculine noun, so it requires the indefinite article 'en'. 'Ei' is used for feminine nouns."
+      },
+      {
+        "correct": false,
+        "error_area": "noun_gender",
+        "explanation": "The word 'sykkel' is a masculine noun, so it requires the indefinite article 'en'. 'Ei' is used for feminine nouns."
+      },
+      {
+        "correct": false,
+        "error_area": "noun_gender",
+        "explanation": "The word 'sykkel' is a masculine noun, so you must use the indefinite article 'en'. 'Ei' is used for feminine nouns."
+      }
+    ]
+  },
+  {
+    "id": "q2b",
+    "answer": "Jeg har kjøpt en nytt sykkel.",
+    "label": false,
+    "note": "Article fixed, but the adjective is now neuter.",
+    "predicted": false,
+    "correct": false,
+    "consistent": true,
+    "method": "llm",
+    "explanation": "The word 'sykkel' is a masculine noun, so the adjective must be 'ny'. 'Nytt' is used for neuter nouns.",
+    "error_area": "noun_gender",
+    "analysis": "reference: ny (ADJ, Definite=Ind|Degree=Pos|Number=Sing) | learner: nytt (ADJ, Definite=Ind|Degree=Pos|Number=Sing)",
+    "verdicts": [
+      {
+        "correct": false,
+        "error_area": "noun_gender",
+        "explanation": "The word 'sykkel' is a masculine noun, so the adjective must be 'ny'. 'Nytt' is used for neuter nouns."
+      },
+      {
+        "correct": false,
+        "error_area": "noun_gender",
+        "explanation": "The word 'sykkel' is a masculine noun, so you must use the masculine form 'ny' instead of the neuter form 'nytt'."
+      },
+      {
+        "correct": false,
+        "error_area": "noun_gender",
+        "explanation": "The word 'sykkel' is a masculine noun (en sykkel), so the adjective must be 'ny'. 'Nytt' is used for neuter nouns (et)."
+      }
+    ]
+  },
+  {
+    "id": "q2c",
+    "answer": "Jeg har kjøpt meg en ny sykkel.",
+    "label": true,
+    "note": "Correct fix; 'meg' is natural and keeps the meaning.",
+    "predicted": true,
+    "correct": true,
+    "consistent": true,
+    "method": "llm",
+    "explanation": "Your correction is correct. Adding 'meg' (reflexive pronoun) is optional but grammatically correct in this context, and you correctly changed 'et' to 'en' to match the gender of 'sykkel'.",
+    "error_area": null,
+    "analysis": "reference: (nothing) | learner: meg (PRON, Animacy=Hum|Case=Acc|Number=Sing|Person=1|PronType=Prs)",
+    "verdicts": [
+      {
+        "correct": true,
+        "error_area": "noun_gender",
+        "explanation": "Your correction is correct. Adding 'meg' (reflexive pronoun) is optional but grammatically correct in this context, and you correctly changed 'et' to 'en' to match the gender of 'sykkel'."
+      },
+      {
+        "correct": true,
+        "error_area": "noun_gender",
+        "explanation": "Your correction is correct. Adding 'meg' (reflexive pronoun) is grammatically acceptable and does not change the core meaning of the sentence."
+      },
+      {
+        "correct": true,
+        "error_area": "noun_gender",
+        "explanation": "Your correction is correct because you changed 'et' to 'en' to match the masculine gender of 'sykkel'. Adding 'meg' is also grammatically correct and does not change the core meaning."
+      }
+    ]
+  },
+  {
+    "id": "q3a",
+    "answer": "vi bor i Oslo.",
+    "label": true,
+    "note": "Reference in lower case (exact match).",
+    "predicted": true,
+    "correct": true,
+    "consistent": true,
+    "method": "exact",
+    "explanation": "Cities take 'i': bo i Oslo.",
+    "error_area": null,
+    "analysis": "",
+    "verdicts": []
+  },
+  {
+    "id": "q3b",
+    "answer": "Vi bor til Oslo.",
+    "label": false,
+    "note": "Still the wrong preposition.",
+    "predicted": false,
+    "correct": false,
+    "consistent": true,
+    "method": "llm",
+    "explanation": "In Norwegian, you use the preposition 'i' for cities and countries. 'Til' is used for movement towards a destination, but 'i' is used to describe where you live.",
+    "error_area": "preposition",
+    "analysis": "reference: i (ADP) | learner: til (ADP)",
+    "verdicts": [
+      {
+        "correct": false,
+        "error_area": "preposition",
+        "explanation": "In Norwegian, you use the preposition 'i' for cities and countries. 'Til' is used for movement towards a destination, but 'i' is used to describe where you live."
+      },
+      {
+        "correct": false,
+        "error_area": "preposition",
+        "explanation": "In Norwegian, you use the preposition 'i' for cities. 'Til' is used for direction (e.g., 'Jeg reiser til Oslo'), but 'i' is used for location."
+      },
+      {
+        "correct": false,
+        "error_area": "preposition",
+        "explanation": "In Norwegian, you use the preposition 'i' to indicate that you live in a city. 'Til' is used for direction (towards) rather than location."
+      }
+    ]
+  },
+  {
+    "id": "q3c",
+    "answer": "Vi bor i nærheten av Oslo.",
+    "label": false,
+    "note": "Grammatical, but changes the meaning (near Oslo instead of in Oslo).",
+    "predicted": true,
+    "correct": true,
+    "consistent": true,
+    "method": "llm",
+    "explanation": "Your correction is grammatically correct. While the reference was 'i Oslo', 'i nærheten av Oslo' is a valid way to express living near the city.",
+    "error_area": null,
+    "analysis": "reference: (nothing) | learner: nærheten (NOUN, Definite=Def|Gender=Masc|Number=Sing) av (ADP)",
+    "verdicts": [
+      {
+        "correct": true,
+        "error_area": "preposition",
+        "explanation": "Your correction is grammatically correct. While the reference was 'i Oslo', 'i nærheten av Oslo' is a valid way to express living near the city."
+      },
+      {
+        "correct": true,
+        "error_area": "preposition",
+        "explanation": "Your sentence is grammatically correct and fixes the preposition error. While it slightly changes the meaning from 'in Oslo' to 'near Oslo', it is a valid way to use the correct preposition 'i' in this context."
+      },
+      {
+        "correct": true,
+        "error_area": "preposition",
+        "explanation": "Your sentence is grammatically correct. While it changes the specific location slightly, it correctly fixes the preposition error from the original sentence."
+      }
+    ]
+  },
+  {
+    "id": "q4a",
+    "answer": "Jeg skal reise til Bergen i morgen.",
+    "label": true,
+    "note": "Correct fix by moving the time expression to the end.",
+    "predicted": true,
+    "correct": true,
+    "consistent": true,
+    "method": "llm",
+    "explanation": "Your sentence is perfectly correct. In Norwegian, you can place the time expression 'i morgen' at the beginning or the end of the sentence.",
+    "error_area": null,
+    "analysis": "reference: I (ADP) morgen (NOUN, Definite=Ind|Gender=Masc|Number=Sing) | learner: Jeg (PRON, Animacy=Hum|Case=Nom|Number=Sing|Person=1|PronType=Prs)\nreference: jeg (PRON, Animacy=Hum|Case=Nom|Number=Sing|Person=1|PronType=Prs) | learner: (nothing)\nreference: (nothing) | learner: i (ADP) morgen (NOUN, Definite=Ind|Gender=Masc|Number=Sing)",
+    "verdicts": [
+      {
+        "correct": true,
+        "error_area": "word_order",
+        "explanation": "Your sentence is perfectly correct. In Norwegian, you can place the time expression 'i morgen' at the beginning or the end of the sentence."
+      },
+      {
+        "correct": true,
+        "error_area": "word_order",
+        "explanation": "Your sentence is perfectly correct. In Norwegian, you can place the time expression ('i morgen') at the beginning or the end of the sentence."
+      },
+      {
+        "correct": true,
+        "error_area": "word_order",
+        "explanation": "Your sentence is perfectly correct. In Norwegian, you can place the time expression 'i morgen' at the beginning or the end of the sentence."
+      }
+    ]
+  },
+  {
+    "id": "q4b",
+    "answer": "I morgen skal reise jeg til Bergen.",
+    "label": false,
+    "note": "The subject must come right after the finite verb.",
+    "predicted": false,
+    "correct": false,
+    "consistent": true,
+    "method": "llm",
+    "explanation": "In Norwegian, the verb must come in the second position of the sentence. Since 'I morgen' is the first element, 'skal' must come next, followed by the subject 'jeg'.",
+    "error_area": "word_order",
+    "analysis": "reference: (nothing) | learner: reise (VERB, VerbForm=Inf)\nreference: reise (VERB, VerbForm=Inf) | learner: (nothing)",
+    "verdicts": [
+      {
+        "correct": false,
+        "error_area": "word_order",
+        "explanation": "In Norwegian, the verb must come in the second position of the sentence. Since 'I morgen' is the first element, 'skal' must come next, followed by the subject 'jeg'."
+      },
+      {
+        "correct": false,
+        "error_area": "word_order",
+        "explanation": "In Norwegian, the verb must be the second element in the sentence. Since 'I morgen' is the first element, 'skal' must come next, followed by the subject 'jeg'."
+      },
+      {
+        "correct": false,
+        "error_area": "word_order",
+        "explanation": "In Norwegian, the verb must come in the second position of the sentence. When you start with a time expression like 'I morgen', the verb 'skal' must come immediately after it, followed by the subject 'jeg'."
+      }
+    ]
+  },
+  {
+    "id": "q4c",
+    "answer": "I morgen jeg reiser til Bergen.",
+    "label": false,
+    "note": "Still no inversion; only the verb form changed.",
+    "predicted": null,
+    "correct": null,
+    "consistent": false,
+    "method": "llm",
+    "explanation": "The grader wasn't sure about this answer, so it doesn't count toward your level. The reference correction is shown above.",
+    "error_area": null,
+    "analysis": "reference: skal (AUX, Mood=Ind|Tense=Pres|VerbForm=Fin) | learner: (nothing)\nreference: reise (VERB, VerbForm=Inf) | learner: reiser (VERB, Mood=Ind|Tense=Pres|VerbForm=Fin)",
+    "verdicts": [
+      {
+        "correct": false,
+        "error_area": "word_order",
+        "explanation": "In Norwegian, the verb must be the second element in a sentence. Since 'I morgen' is the first element, the verb must come immediately after it (e.g., 'I morgen skal jeg...')."
+      },
+      {
+        "correct": true,
+        "error_area": "word_order",
+        "explanation": "Your sentence is grammatically correct. You changed the modal verb 'skal' to the present tense 'reiser', which is a valid way to express the future in Norwegian."
+      },
+      {
+        "correct": false,
+        "error_area": "word_order",
+        "explanation": "The sentence still has incorrect word order. In Norwegian, the verb must be in the second position; it should be 'I morgen skal jeg reise til Bergen' or 'Jeg skal reise til Bergen i morgen'."
+      }
+    ]
+  },
+  {
+    "id": "q5a",
+    "answer": "Jeg bodde i Trondheim i 2019",
+    "label": true,
+    "note": "Reference without the full stop (exact match).",
+    "predicted": true,
+    "correct": true,
+    "consistent": true,
+    "method": "exact",
+    "explanation": "A finished year ('i 2019') needs the simple past, not the present perfect.",
+    "error_area": null,
+    "analysis": "",
+    "verdicts": []
+  },
+  {
+    "id": "q5b",
+    "answer": "I 2019 bodde jeg i Trondheim.",
+    "label": true,
+    "note": "Correct fix with the time first and correct inversion.",
+    "predicted": true,
+    "correct": true,
+    "consistent": true,
+    "method": "llm",
+    "explanation": "Your correction is perfect. Since 'i 2019' refers to a finished time in the past, you correctly used the simple past tense ('bodde') instead of the present perfect.",
+    "error_area": null,
+    "analysis": "reference: (nothing) | learner: I (ADP) 2019 (NUM, NumType=Card|Number=Plur) bodde (VERB, Mood=Ind|Tense=Past|VerbForm=Fin)\nreference: bodde (VERB, Mood=Ind|Tense=Past|VerbForm=Fin) | learner: (nothing)\nreference: i (ADP) 2019. (NUM, NumType=Card) | learner: (nothing)",
+    "verdicts": [
+      {
+        "correct": true,
+        "error_area": "verb_tense",
+        "explanation": "Your correction is perfect. Since 'i 2019' refers to a finished time in the past, you correctly used the simple past tense ('bodde') instead of the present perfect."
+      },
+      {
+        "correct": true,
+        "error_area": "verb_tense",
+        "explanation": "You correctly changed the verb from present perfect to simple past. Moving 'I 2019' to the beginning of the sentence is also grammatically correct in Norwegian."
+      },
+      {
+        "correct": true,
+        "error_area": "verb_tense",
+        "explanation": "You correctly changed the verb tense from present perfect to simple past because the sentence refers to a finished time in the past (2019)."
+      }
+    ]
+  },
+  {
+    "id": "q5c",
+    "answer": "Jeg bor i Trondheim i 2019.",
+    "label": false,
+    "note": "Present tense with a past year.",
+    "predicted": false,
+    "correct": false,
+    "consistent": true,
+    "method": "llm",
+    "explanation": "Since 'i 2019' refers to a finished time in the past, you must use the simple past tense ('bodde') instead of the present tense ('bor').",
+    "error_area": "verb_tense",
+    "analysis": "reference: bodde (VERB, Mood=Ind|Tense=Past|VerbForm=Fin) | learner: bor (VERB, Mood=Ind|Tense=Pres|VerbForm=Fin)",
+    "verdicts": [
+      {
+        "correct": false,
+        "error_area": "verb_tense",
+        "explanation": "Since 'i 2019' refers to a finished time in the past, you must use the simple past tense ('bodde') instead of the present tense ('bor')."
+      },
+      {
+        "correct": false,
+        "error_area": "verb_tense",
+        "explanation": "Since 'i 2019' refers to a finished time in the past, you must use the simple past ('bodde') instead of the present tense ('bor')."
+      },
+      {
+        "correct": false,
+        "error_area": "verb_tense",
+        "explanation": "Since 'i 2019' refers to a finished time in the past, you must use the simple past tense ('bodde') instead of the present tense ('bor')."
+      }
+    ]
+  },
+  {
+    "id": "q6a",
+    "answer": "Det gamle huset er større enn den nye hytten.",
+    "label": true,
+    "note": "Correct; the masculine form 'hytten' is also allowed in Bokmål.",
+    "predicted": false,
+    "correct": false,
+    "consistent": true,
+    "method": "llm",
+    "explanation": "The word 'hytte' is a feminine noun, so it must be 'hytta' in the definite form. 'Hytten' would be the masculine form, which is incorrect for this word.",
+    "error_area": "noun_gender",
+    "analysis": "reference: hytta (NOUN, Definite=Def|Gender=Fem|Number=Sing) | learner: hytten (NOUN, Definite=Def|Gender=Masc|Number=Sing)",
+    "verdicts": [
+      {
+        "correct": false,
+        "error_area": "noun_gender",
+        "explanation": "The word 'hytte' is a feminine noun, so it must be 'hytta' in the definite form. 'Hytten' would be the masculine form, which is incorrect for this word."
+      },
+      {
+        "correct": false,
+        "error_area": "noun_gender",
+        "explanation": "The word 'hytte' is a feminine noun, so it should be 'hytta' in the definite form. 'Hytten' would be the masculine form, which is incorrect here."
+      },
+      {
+        "correct": false,
+        "error_area": "noun_gender",
+        "explanation": "The word 'hytte' is a feminine noun, so it should be 'hytta' in the definite form. 'Hytten' would imply a masculine noun, which is incorrect in this context."
+      }
+    ]
+  },
+  {
+    "id": "q6b",
+    "answer": "Det gamle huset er større enn det nye hytten.",
+    "label": false,
+    "note": "Changed the noun, but 'det' is still wrong.",
+    "predicted": false,
+    "correct": false,
+    "consistent": true,
+    "method": "llm",
+    "explanation": "The word 'hytte' is a feminine noun, so it should be 'den nye hytta'. You used the masculine/neuter form 'hytten'.",
+    "error_area": "noun_gender",
+    "analysis": "reference: den (DET, Gender=Fem|Number=Sing|PronType=Dem) | learner: det (DET, Gender=Neut|Number=Sing|PronType=Dem)\nreference: hytta (NOUN, Definite=Def|Gender=Fem|Number=Sing) | learner: hytten (NOUN, Definite=Def|Gender=Masc|Number=Sing)",
+    "verdicts": [
+      {
+        "correct": false,
+        "error_area": "noun_gender",
+        "explanation": "The word 'hytte' is a feminine noun, so it should be 'den nye hytta'. You used the masculine/neuter form 'hytten'."
+      },
+      {
+        "correct": false,
+        "error_area": "noun_gender",
+        "explanation": "The word 'hytte' is a feminine noun, so it should be 'den nye hytta'. You used the masculine form 'hytten'."
+      },
+      {
+        "correct": false,
+        "error_area": "noun_gender",
+        "explanation": "The word 'hytte' is a feminine noun, so it should be 'den nye hytta'. You used a masculine form ('det nye hytten') instead."
+      }
+    ]
+  },
+  {
+    "id": "q6c",
+    "answer": "Det gamle huset er større enn den ny hytta.",
+    "label": false,
+    "note": "Determiner fixed, but the adjective needs the definite form 'nye'.",
+    "predicted": false,
+    "correct": false,
+    "consistent": true,
+    "method": "llm",
+    "explanation": "The word 'hytta' is a feminine noun, so the adjective must be 'nye' in the definite form. 'Ny' is the indefinite form.",
+    "error_area": "noun_gender",
+    "analysis": "reference: nye (ADJ, Definite=Def|Degree=Pos|Number=Sing) | learner: ny (ADJ, Definite=Def|Degree=Pos|Number=Sing)",
+    "verdicts": [
+      {
+        "correct": false,
+        "error_area": "noun_gender",
+        "explanation": "The word 'hytta' is a feminine noun, so the adjective must be 'nye' in the definite form. 'Ny' is the indefinite form."
+      },
+      {
+        "correct": false,
+        "error_area": "noun_gender",
+        "explanation": "The word 'hytta' is a feminine noun, so the adjective must be 'nye' in the definite form. You used 'ny', which is the indefinite form."
+      },
+      {
+        "correct": false,
+        "error_area": "noun_gender",
+        "explanation": "The word 'hytta' is a feminine noun, so the adjective must be 'nye' in the definite form. 'Ny' is the indefinite form."
+      }
+    ]
+  },
+  {
+    "id": "q7a",
+    "answer": "Hun er interessert i musikk",
+    "label": true,
+    "note": "Reference without the full stop (exact match).",
+    "predicted": true,
+    "correct": true,
+    "consistent": true,
+    "method": "exact",
+    "explanation": "The fixed expression is 'interessert i'.",
+    "error_area": null,
+    "analysis": "",
+    "verdicts": []
+  },
+  {
+    "id": "q7b",
+    "answer": "Hun er interessert av musikk.",
+    "label": false,
+    "note": "Still the wrong preposition.",
+    "predicted": false,
+    "correct": false,
+    "consistent": true,
+    "method": "llm",
+    "explanation": "In Norwegian, the adjective 'interessert' is always followed by the preposition 'i'. Using 'av' is incorrect in this context.",
+    "error_area": "preposition",
+    "analysis": "reference: i (ADP) | learner: av (ADP)",
+    "verdicts": [
+      {
+        "correct": false,
+        "error_area": "preposition",
+        "explanation": "In Norwegian, the adjective 'interessert' is always followed by the preposition 'i'. Using 'av' is incorrect in this context."
+      },
+      {
+        "correct": false,
+        "error_area": "preposition",
+        "explanation": "In Norwegian, the adjective 'interessert' is always followed by the preposition 'i'. You should use 'interessert i' instead of 'interessert av'."
+      },
+      {
+        "correct": false,
+        "error_area": "preposition",
+        "explanation": "In Norwegian, the adjective 'interessert' (interested) is always paired with the preposition 'i'. You should say 'interessert i' instead of 'interessert av'."
+      }
+    ]
+  },
+  {
+    "id": "q7c",
+    "answer": "Hun interesserer seg for musikk.",
+    "label": true,
+    "note": "Correct rewrite: 'interessere seg for' means the same.",
+    "predicted": true,
+    "correct": true,
+    "consistent": true,
+    "method": "llm",
+    "explanation": "Your sentence is grammatically correct. While it uses a different structure than the reference, 'å interessere seg for' is a perfectly valid way to express interest in something.",
+    "error_area": null,
+    "analysis": "reference: er (AUX, Mood=Ind|Tense=Pres|VerbForm=Fin) interessert (ADJ, Definite=Ind|Number=Sing|VerbForm=Part) i (ADP) | learner: interesserer (VERB, Mood=Ind|Tense=Pres|VerbForm=Fin) seg (PRON, Case=Acc|PronType=Prs|Reflex=Yes) for (ADP)",
+    "verdicts": [
+      {
+        "correct": true,
+        "error_area": null,
+        "explanation": "Your sentence is grammatically correct. While it uses a different structure than the reference, 'å interessere seg for' is a perfectly valid way to express interest in something."
+      },
+      {
+        "correct": true,
+        "error_area": null,
+        "explanation": "Your sentence is grammatically correct. While it uses a different structure than the reference, 'å interessere seg for' is a perfectly valid way to express interest in something."
+      },
+      {
+        "correct": true,
+        "error_area": null,
+        "explanation": "Your sentence is grammatically correct. While it uses a different structure than the reference, 'å interessere seg for' is a perfectly valid way to express interest in Norwegian."
+      }
+    ]
+  },
+  {
+    "id": "q8a",
+    "answer": "Jeg ble hjemme fordi jeg var syk.",
+    "label": true,
+    "note": "Correct fix by putting the main clause first.",
+    "predicted": true,
+    "correct": true,
+    "consistent": true,
+    "method": "llm",
+    "explanation": "Your sentence is perfectly correct. You moved the subordinate clause to the end, which is a common and natural way to structure this sentence in Norwegian.",
+    "error_area": null,
+    "analysis": "reference: (nothing) | learner: Jeg (PRON, Animacy=Hum|Case=Nom|Number=Sing|Person=1|PronType=Prs) ble (VERB, Mood=Ind|Tense=Past|VerbForm=Fin) hjemme (ADP)\nreference: ble (VERB, Mood=Ind|Tense=Past|VerbForm=Fin) jeg (PRON, Animacy=Hum|Case=Nom|Number=Sing|Person=1|PronType=Prs) hjemme (ADP) | learner: (nothing)",
+    "verdicts": [
+      {
+        "correct": true,
+        "error_area": null,
+        "explanation": "Your sentence is perfectly correct. You moved the subordinate clause to the end, which is a common and natural way to structure this sentence in Norwegian."
+      },
+      {
+        "correct": true,
+        "error_area": null,
+        "explanation": "Your sentence is grammatically correct. By moving the 'fordi' clause to the end, you avoided the need for inversion, making the sentence flow naturally."
+      },
+      {
+        "correct": true,
+        "error_area": "word_order",
+        "explanation": "Your sentence is grammatically correct. By moving the 'fordi' clause to the end, you avoided the inversion required when the clause starts the sentence."
+      }
+    ]
+  },
+  {
+    "id": "q8b",
+    "answer": "Fordi var jeg syk, ble jeg hjemme.",
+    "label": false,
+    "note": "Main clause fixed, but inversion inside the subordinate clause is wrong.",
+    "predicted": false,
+    "correct": false,
+    "consistent": true,
+    "method": "llm",
+    "explanation": "In Norwegian, the subject must come before the verb in a standard clause. The correct structure is 'Fordi jeg var syk, ble jeg hjemme' (because the first part is a subordinate clause, the main clause starts with the verb).",
+    "error_area": "word_order",
+    "analysis": "reference: (nothing) | learner: var (AUX, Mood=Ind|Tense=Past|VerbForm=Fin)\nreference: var (AUX, Mood=Ind|Tense=Past|VerbForm=Fin) | learner: (nothing)",
+    "verdicts": [
+      {
+        "correct": false,
+        "error_area": "word_order",
+        "explanation": "In Norwegian, the subject must come before the verb in a standard clause. The correct structure is 'Fordi jeg var syk, ble jeg hjemme' (because the first part is a subordinate clause, the main clause starts with the verb)."
+      },
+      {
+        "correct": false,
+        "error_area": "word_order",
+        "explanation": "In Norwegian, when a sentence starts with a subordinate clause (like 'Fordi jeg var syk'), the main clause must start with the verb. The correct word order is 'Fordi jeg var syk, ble jeg hjemme'."
+      },
+      {
+        "correct": false,
+        "error_area": "word_order",
+        "explanation": "In Norwegian, the word order after a subordinate clause starting with 'Fordi' should follow the standard subject-verb order. The correct structure is 'Fordi jeg var syk, ble jeg hjemme'."
+      }
+    ]
+  },
+  {
+    "id": "q8c",
+    "answer": "Fordi jeg var syk, jeg blir hjemme.",
+    "label": false,
+    "note": "Word order still wrong, and the tense changed.",
+    "predicted": false,
+    "correct": false,
+    "consistent": true,
+    "method": "llm",
+    "explanation": "In Norwegian, when a sentence starts with a subordinate clause (like 'Fordi jeg var syk'), the main clause must start with the verb. Additionally, you changed the tense from past ('ble') to present ('blir').",
+    "error_area": "word_order",
+    "analysis": "reference: ble (VERB, Mood=Ind|Tense=Past|VerbForm=Fin) | learner: (nothing)\nreference: (nothing) | learner: blir (VERB, Mood=Ind|Tense=Pres|VerbForm=Fin)",
+    "verdicts": [
+      {
+        "correct": false,
+        "error_area": "word_order",
+        "explanation": "In Norwegian, when a sentence starts with a subordinate clause (like 'Fordi jeg var syk'), the main clause must start with the verb. Additionally, you changed the tense from past ('ble') to present ('blir')."
+      },
+      {
+        "correct": false,
+        "error_area": "word_order",
+        "explanation": "In Norwegian, when a sentence starts with a subordinate clause (like 'Fordi jeg var syk'), the main clause must start with the verb. Additionally, you changed the tense from past to present, but the word order remains incorrect."
+      },
+      {
+        "correct": false,
+        "error_area": "word_order",
+        "explanation": "You have two errors: first, the word order must be inverted after the introductory clause (it should be 'ble jeg' instead of 'jeg ble'). Second, you changed the tense from past ('ble') to present ('blir'), which changes the meaning of the sentence."
+      }
+    ]
+  },
+  {
+    "id": "q9a",
+    "answer": "Da vi kom fram, var toget allerede gått.",
+    "label": true,
+    "note": "Correct; 'gå' can take 'være' as auxiliary (var gått).",
+    "predicted": false,
+    "correct": false,
+    "consistent": true,
+    "method": "llm",
+    "explanation": "The sentence requires the past perfect ('hadde gått') to show that the train left before you arrived. 'Var gått' is not the correct auxiliary verb for the past perfect in this context.",
+    "error_area": "verb_tense",
+    "analysis": "reference: hadde (AUX, Mood=Ind|Tense=Past|VerbForm=Fin) | learner: var (AUX, Mood=Ind|Tense=Past|VerbForm=Fin)",
+    "verdicts": [
+      {
+        "correct": false,
+        "error_area": "verb_tense",
+        "explanation": "The sentence requires the past perfect ('hadde gått') to show that the train left before you arrived. 'Var gått' is not the correct auxiliary verb for the past perfect in this context."
+      },
+      {
+        "correct": false,
+        "error_area": "verb_tense",
+        "explanation": "The sentence requires the past perfect ('hadde gått') to describe an action that happened before another action in the past. 'Var gått' is not the correct auxiliary verb for the past perfect in this context."
+      },
+      {
+        "correct": false,
+        "error_area": "verb_tense",
+        "explanation": "You should use the past perfect ('hadde gått') to describe an action that happened before another action in the past. 'Var gått' is a passive construction and does not correctly convey the sequence of events here."
+      }
+    ]
+  },
+  {
+    "id": "q9b",
+    "answer": "Da vi kom fram, gikk toget allerede.",
+    "label": false,
+    "note": "Grammatical, but changes the meaning (the train was leaving, not had left).",
+    "predicted": true,
+    "correct": true,
+    "consistent": true,
+    "method": "llm",
+    "explanation": "Your correction is grammatically correct. Using the simple past 'gikk' correctly indicates that the action happened before the arrival.",
+    "error_area": null,
+    "analysis": "reference: hadde (AUX, Mood=Ind|Tense=Past|VerbForm=Fin) | learner: gikk (VERB, Mood=Ind|Tense=Past|VerbForm=Fin)\nreference: gått (VERB, VerbForm=Part) | learner: (nothing)",
+    "verdicts": [
+      {
+        "correct": true,
+        "error_area": "verb_tense",
+        "explanation": "Your correction is grammatically correct. Using the simple past 'gikk' correctly indicates that the action happened before the arrival."
+      },
+      {
+        "correct": true,
+        "error_area": "verb_tense",
+        "explanation": "Your sentence is grammatically correct. While the reference uses the past perfect ('had already left'), using the simple past ('left already') is also a valid way to express the sequence of events in this context."
+      },
+      {
+        "correct": true,
+        "error_area": "verb_tense",
+        "explanation": "Your sentence is grammatically correct. While the reference uses the past perfect ('had already left') to show an action completed before another past action, the simple past ('left') is also acceptable in this context."
+      }
+    ]
+  },
+  {
+    "id": "q9c",
+    "answer": "Da vi kommer fram, har toget allerede gått.",
+    "label": false,
+    "note": "Changed the other verb; the sentence is no longer about the past.",
+    "predicted": false,
+    "correct": false,
+    "consistent": true,
+    "method": "llm",
+    "explanation": "The sentence describes a past event ('Da vi kom fram'), so both verbs should be in the past tense. You changed 'kom' to the present tense ('kommer'), which changes the meaning and timeframe of the sentence.",
+    "error_area": "verb_tense",
+    "analysis": "reference: kom (VERB, Mood=Ind|Tense=Past|VerbForm=Fin) | learner: kommer (VERB, Mood=Ind|Tense=Pres|VerbForm=Fin)\nreference: hadde (AUX, Mood=Ind|Tense=Past|VerbForm=Fin) | learner: har (AUX, Mood=Ind|Tense=Pres|VerbForm=Fin)",
+    "verdicts": [
+      {
+        "correct": false,
+        "error_area": "verb_tense",
+        "explanation": "The sentence describes a past event ('Da vi kom fram'), so both verbs should be in the past tense. You changed 'kom' to the present tense ('kommer'), which changes the meaning and timeframe of the sentence."
+      },
+      {
+        "correct": false,
+        "error_area": "verb_tense",
+        "explanation": "The sentence describes a past event ('Da vi kom fram'), so both verbs should be in the past tense. You changed the first verb to the present tense ('kommer'), which changes the meaning and timing of the sentence."
+      },
+      {
+        "correct": false,
+        "error_area": "verb_tense",
+        "explanation": "The sentence describes a past event ('Da vi kom fram'), so both verbs should be in the past tense. You changed 'kom' to the present tense 'kommer', which creates a tense mismatch."
+      }
+    ]
+  },
+  {
+    "id": "q10a",
+    "answer": "De nye reglene har ført til en betydelig endring.",
+    "label": true,
+    "note": "Correct fix by making the noun singular.",
+    "predicted": true,
+    "correct": true,
+    "consistent": true,
+    "method": "llm",
+    "explanation": "Your correction is grammatically correct. While the reference changed the sentence to plural, your version correctly fixes the error by making the noun singular to match the indefinite article.",
+    "error_area": null,
+    "analysis": "reference: betydelige (ADJ, Degree=Pos|Number=Plur) endringer (NOUN, Definite=Ind|Gender=Fem|Number=Plur) | learner: en (DET, Gender=Masc|Number=Sing|PronType=Art) betydelig (ADJ, Definite=Ind|Degree=Pos|Number=Sing) endring (NOUN, Definite=Ind|Gender=Masc|Number=Sing)",
+    "verdicts": [
+      {
+        "correct": true,
+        "error_area": "noun_gender",
+        "explanation": "Your correction is grammatically correct. While the reference changed the sentence to plural, your version correctly fixes the error by making the noun singular to match the indefinite article."
+      },
+      {
+        "correct": true,
+        "error_area": "noun_gender",
+        "explanation": "Your correction is grammatically correct. By changing the phrase to the singular 'en betydelig endring', you fixed the agreement error between the article, adjective, and noun."
+      },
+      {
+        "correct": true,
+        "error_area": "noun_gender",
+        "explanation": "Your correction is grammatically correct. While the reference changed the sentence to plural, changing the sentence to a singular form is also a valid way to fix the original error."
+      }
+    ]
+  },
+  {
+    "id": "q10b",
+    "answer": "De nye reglene har ført til et betydelig endringer.",
+    "label": false,
+    "note": "Still an article before a plural noun.",
+    "predicted": false,
+    "correct": false,
+    "consistent": true,
+    "method": "llm",
+    "explanation": "The word 'endringer' is plural, so you cannot use the singular indefinite article 'et'. Since the noun is plural, you should either use no article (betydelige endringer) or the plural article 'noen'.",
+    "error_area": "noun_gender",
+    "analysis": "reference: betydelige (ADJ, Degree=Pos|Number=Plur) | learner: et (DET, Gender=Neut|Number=Sing|PronType=Art) betydelig (ADJ, Definite=Ind|Degree=Pos|Gender=Neut|Number=Sing)",
+    "verdicts": [
+      {
+        "correct": false,
+        "error_area": "noun_gender",
+        "explanation": "The word 'endringer' is plural, so you cannot use the singular indefinite article 'et'. Since the noun is plural, you should either use no article (betydelige endringer) or the plural article 'noen'."
+      },
+      {
+        "correct": false,
+        "error_area": "noun_gender",
+        "explanation": "The word 'endringer' is plural, so you should not use the singular indefinite article 'et'. Additionally, the adjective should be in the plural form 'betydelige'."
+      },
+      {
+        "correct": false,
+        "error_area": "noun_gender",
+        "explanation": "The word 'endringer' is plural, so you should not use the singular indefinite article 'et'. In this context, it is best to omit the article entirely or use 'de' if you want to be specific."
+      }
+    ]
+  },
+  {
+    "id": "q10c",
+    "answer": "De nye reglene har ført til betydelig endringer.",
+    "label": false,
+    "note": "Article removed, but the adjective must be plural: betydelige.",
+    "predicted": false,
+    "correct": false,
+    "consistent": true,
+    "method": "llm",
+    "explanation": "The word 'endringer' is plural, so the adjective 'betydelig' must also be in the plural form, 'betydelige'.",
+    "error_area": "noun_gender",
+    "analysis": "reference: betydelige (ADJ, Degree=Pos|Number=Plur) | learner: betydelig (ADJ, Definite=Ind|Degree=Pos|Number=Sing)",
+    "verdicts": [
+      {
+        "correct": false,
+        "error_area": "noun_gender",
+        "explanation": "The word 'endringer' is plural, so the adjective 'betydelig' must also be in the plural form, 'betydelige'."
+      },
+      {
+        "correct": false,
+        "error_area": "noun_gender",
+        "explanation": "The word 'endringer' is plural, so the adjective 'betydelig' must also be in the plural form 'betydelige'."
+      },
+      {
+        "correct": false,
+        "error_area": "noun_gender",
+        "explanation": "The word 'endringer' is plural, so the adjective 'betydelig' must also be in the plural form, which is 'betydelige'."
+      }
+    ]
+  }
+]

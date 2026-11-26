@@ -87,21 +87,66 @@ class QuestionDraft(BaseModel):
         return cleaned
 
 
-class Question(BaseModel):
-    """A complete multiple-choice question, as shown to the learner.
+class CorrectionDraft(BaseModel):
+    """A correct-the-sentence question as written by the LLM.
 
-    `options` holds the answer and the wrong options in display order.
+    The model writes a sentence with exactly one grammar error and the
+    corrected version; the learner sees the first and has to produce the
+    second (or another correct fix).
     """
 
-    type: Literal["multiple_choice"] = "multiple_choice"
+    sentence_with_error: str = Field(description="Bokmål sentence with exactly one grammar error.")
+    corrected_sentence: str = Field(description="The same sentence with only that error fixed.")
+    explanation: str = Field(description="One English sentence on the error and the rule.")
+
+    @field_validator("sentence_with_error", "corrected_sentence")
+    @classmethod
+    def clean(cls, value: str) -> str:
+        """Collapse whitespace and require a non-empty sentence."""
+        value = clean_text(value)
+        if not value:
+            raise ValueError("sentence is empty")
+        return value
+
+
+class Question(BaseModel):
+    """A complete question, as shown to the learner.
+
+    - multiple_choice: `sentence` has a gap, `options` holds the answer and
+      the wrong options in display order, `answer` is the right option.
+    - correct_sentence: `sentence` contains one error, `options` is empty,
+      `answer` is the corrected sentence (one correct fix; others can be
+      right too, which is why these answers go to the grader).
+    """
+
+    type: Literal["multiple_choice", "correct_sentence"] = "multiple_choice"
     level: Level
     grammar_area: GrammarArea
     sentence: str
-    options: list[str]
+    options: list[str] = Field(default_factory=list)
     answer: str
     explanation: str
     topic: str = Field(description="The topic the generator asked for.")
     model: str = Field(description="The LLM that generated the question, for evaluation.")
+
+
+class SentencePairJudgement(BaseModel):
+    """The LLM's check of a generated correction question."""
+
+    error_sentence_is_correct: bool = Field(description="Is the sentence with the error correct Bokmål?")
+    corrected_sentence_is_correct: bool = Field(description="Is the corrected sentence correct Bokmål?")
+
+
+class Verdict(BaseModel):
+    """The grader's judgement of one open answer, as returned by the LLM.
+
+    `error_area` names the grammar area of the mistake that is left (or was
+    made) when the answer is wrong, so mistakes can be counted per area.
+    """
+
+    correct: bool = Field(description="Is the learner's sentence a correct fix of the error?")
+    error_area: GrammarArea | None = Field(description="Grammar area of the remaining mistake, or null if correct.")
+    explanation: str = Field(description="One or two English sentences for the learner.")
 
 
 def judge_schema(options: list[str]) -> type[BaseModel]:

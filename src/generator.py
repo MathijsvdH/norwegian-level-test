@@ -23,8 +23,8 @@ from dataclasses import dataclass, field
 
 from src import config
 from src.llm import LLMOutputError, chat_structured
-from src.models import GrammarArea, Level, Question, QuestionDraft
-from src.question_checks import determiner_family, equivalent_form, run_checks
+from src.models import CorrectionDraft, GrammarArea, Level, Question, QuestionDraft
+from src.question_checks import correction_checks, determiner_family, equivalent_form, fill_gap, run_checks
 
 # --- Prompts -----------------------------------------------------------------
 
@@ -84,6 +84,32 @@ USER_PROMPT = """Write one multiple-choice gap question.
 Level {level}: {level_description}
 Grammar area: {area_instruction}
 Topic: {topic}.{fronted_line}
+Reply with JSON only."""
+
+# --- Prompts: correct-the-sentence ---------------------------------------------
+
+CORRECTION_SYSTEM_PROMPT = """You write correct-the-sentence questions for a Norwegian (Bokmål) level test.
+Rules:
+- Write one natural, complete Bokmål sentence ending with . or ? or !
+- Put exactly one grammar error in it, of the kind asked for. Everything else is correct.
+- corrected_sentence is the same sentence with only that error fixed.
+- Put nothing in brackets.
+- The explanation is one short English sentence about the error and the rule.
+Reply with JSON with the keys: sentence_with_error, corrected_sentence, explanation."""
+
+CORRECTION_ERRORS = {
+    "word_order": "word order: after a fronted element (time or place) the verb does not come "
+                  "second, because the subject was put before the verb.",
+    "noun_gender": "noun gender and agreement: a wrong article, determiner or adjective form "
+                   "for the noun's gender, number or definiteness.",
+    "verb_tense": "verb tenses: a wrong tense or verb form for the time the sentence is about.",
+    "preposition": "prepositions: a wrong preposition in a fixed expression.",
+}
+
+CORRECTION_USER_PROMPT = """Write one correct-the-sentence question.
+Level {level}: {level_description}
+The error: {error}
+Topic: {topic}.
 Reply with JSON only."""
 
 # Each question gets the answer plus at most this many wrong options.
@@ -255,3 +281,107 @@ def generate_question(
         llm_calls,
         rejections,
     )
+
+
+def generate_correction(
+    level: Level,
+    grammar_area: GrammarArea,
+    *,
+    model: str | None = None,
+    earlier: list[str] | None = None,
+    rng: random.Random | None = None,
+    judge: bool = config.JUDGE_CHECK,
+) -> Generation:
+    """Generate one checked correct-the-sentence question at `level` for `grammar_area`.
+
+    Works like `generate_question`: pick a topic, ask the model, run the
+    checks (`question_checks.correction_checks`), and try again with a new
+    topic when a check fails. The result is a `Question` of type
+    'correct_sentence' whose `answer` is the corrected sentence.
+
+    Raises `QuestionGenerationError` if no question passes within
+    `config.MAX_GENERATION_TRIES`.
+    """
+    model = model or config.MODEL
+    rng = rng or random.Random()
+    earlier = earlier or []
+    if grammar_area == "word_order":
+        return _word_order_correction(level, model=model, earlier=earlier, rng=rng, judge=judge)
+    rejections: list[dict] = []
+    llm_calls = 0
+
+    for _ in range(config.MAX_GENERATION_TRIES):
+        topic = rng.choice(TOPICS)
+        prompt = CORRECTION_USER_PROMPT.format(
+            level=level,
+            level_description=LEVEL_DESCRIPTIONS[level],
+            error=CORRECTION_ERRORS[grammar_area],
+            topic=topic,
+        )
+        try:
+            draft, attempts = chat_structured(
+                CorrectionDraft,
+                CORRECTION_SYSTEM_PROMPT,
+                prompt,
+                purpose="generate_correction",
+                temperature=config.GENERATION_TEMPERATURE,
+                model=model,
+            )
+        except LLMOutputError as exc:
+            llm_calls += config.MAX_RETRIES
+            rejections.append({"check": "invalid_output", "detail": str(exc), "sentence": ""})
+            continue
+        llm_calls += attempts
+
+        question = Question(
+            type="correct_sentence",
+            level=level,
+            grammar_area=grammar_area,
+            sentence=draft.sentence_with_error,
+            answer=draft.corrected_sentence,
+            explanation=draft.explanation,
+            topic=topic,
+            model=model,
+        )
+        try:
+            failure = correction_checks(question, earlier=earlier, model=model, judge=judge)
+        except LLMOutputError as exc:
+            failure = ("judge_failed", f"judge gave no valid verdict: {exc}")
+        if judge and (failure is None or failure[0] in ("error_not_found", "correction_wrong", "judge_failed")):
+            llm_calls += 1
+        if failure is None:
+            return Generation(question, llm_calls, rejections)
+        rejections.append({"check": failure[0], "detail": failure[1], "sentence": question.sentence})
+
+    raise QuestionGenerationError(
+        f"no {level} {grammar_area} correction question passed the checks in "
+        f"{config.MAX_GENERATION_TRIES} tries",
+        llm_calls,
+        rejections,
+    )
+
+
+def _word_order_correction(
+    level: Level, *, model: str, earlier: list[str], rng: random.Random, judge: bool
+) -> Generation:
+    """Build a word order correction question from a checked multiple-choice one.
+
+    Asked to write a sentence with a word order error, the model kept writing
+    correct sentences. A word order multiple-choice question already has both
+    versions: its gap filled with the wrong option (subject before verb) is the
+    sentence with the error, filled with the answer it is the correction.
+    """
+    generation = generate_question(level, "word_order", model=model, earlier=earlier, rng=rng, judge=judge)
+    mc = generation.question
+    wrong = next(option for option in mc.options if option != mc.answer)
+    question = Question(
+        type="correct_sentence",
+        level=level,
+        grammar_area="word_order",
+        sentence=fill_gap(mc.sentence, wrong),
+        answer=fill_gap(mc.sentence, mc.answer),
+        explanation=mc.explanation,
+        topic=mc.topic,
+        model=model,
+    )
+    return Generation(question, generation.llm_calls, generation.rejections)

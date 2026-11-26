@@ -3,8 +3,9 @@
 Three tables:
 - users:    a name only, no accounts (out of scope)
 - sessions: one row per test, with the start and final rating and the result
-- answers:  every question asked, the option chosen, whether it was right,
-            and the rating before and after
+- answers:  every question asked, the learner's answer, whether it was right
+            (NULL when the grader's verdicts disagreed), the grader's
+            verdicts, and the rating before and after
 
 Storing every answer lets a learner retake the test starting from their last
 rating and see their progress, and it gives the evaluation a record of real
@@ -36,6 +37,9 @@ CREATE TABLE IF NOT EXISTS sessions (
     sub_level     TEXT,
     summary_json  TEXT
 );
+"""
+
+ANSWERS_TABLE = """
 CREATE TABLE IF NOT EXISTS answers (
     id             INTEGER PRIMARY KEY,
     session_id     INTEGER NOT NULL REFERENCES sessions(id),
@@ -44,12 +48,36 @@ CREATE TABLE IF NOT EXISTS answers (
     grammar_area   TEXT NOT NULL,
     question_json  TEXT NOT NULL,
     chosen         TEXT NOT NULL,
-    correct        INTEGER NOT NULL,
+    correct        INTEGER,
     rating_before  REAL NOT NULL,
     rating_after   REAL NOT NULL,
-    answered_at    TEXT NOT NULL
+    answered_at    TEXT NOT NULL,
+    verdict_json   TEXT
 );
 """
+
+OLD_ANSWER_COLUMNS = (
+    "id, session_id, position, level, grammar_area, question_json, chosen, "
+    "correct, rating_before, rating_after, answered_at"
+)
+
+
+def _migrate(conn: sqlite3.Connection) -> None:
+    """Bring a database made by an older version up to date.
+
+    The first version stored only multiple-choice answers: `correct` could not
+    be NULL and there was no column for the grader's verdicts. SQLite can't
+    change a column's constraint, so the table is rebuilt and the rows copied.
+    """
+    columns = {row["name"] for row in conn.execute("PRAGMA table_info(answers)")}
+    if "verdict_json" in columns:
+        return
+    conn.executescript(
+        "ALTER TABLE answers RENAME TO answers_old;"
+        + ANSWERS_TABLE
+        + f"INSERT INTO answers ({OLD_ANSWER_COLUMNS}) SELECT {OLD_ANSWER_COLUMNS} FROM answers_old;"
+        + "DROP TABLE answers_old;"
+    )
 
 
 def _now() -> str:
@@ -69,7 +97,8 @@ def connect(path: Path | None = None):
     conn = sqlite3.connect(path)
     conn.row_factory = sqlite3.Row
     try:
-        conn.executescript(SCHEMA)
+        conn.executescript(SCHEMA + ANSWERS_TABLE)
+        _migrate(conn)
         yield conn
         conn.commit()
     finally:
@@ -111,19 +140,23 @@ def save_answer(
     position: int,
     question: dict,
     chosen: str,
-    correct: bool,
+    correct: bool | None,
     rating_before: float,
     rating_after: float,
+    grading: dict | None = None,
 ) -> None:
-    """Store one answered question with the rating before and after it."""
+    """Store one answered question with its grading and the rating before and after it."""
     with connect() as conn:
         conn.execute(
             "INSERT INTO answers (session_id, position, level, grammar_area, question_json, chosen, "
-            "correct, rating_before, rating_after, answered_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+            "correct, rating_before, rating_after, answered_at, verdict_json) "
+            "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
             (
                 session_id, position, question["level"], question["grammar_area"],
-                json.dumps(question, ensure_ascii=False), chosen, int(correct),
+                json.dumps(question, ensure_ascii=False), chosen,
+                None if correct is None else int(correct),
                 rating_before, rating_after, _now(),
+                json.dumps(grading, ensure_ascii=False) if grading else None,
             ),
         )
 

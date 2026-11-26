@@ -380,3 +380,76 @@ seed as the tuned run, so the level results are identical):
 | A2 | 87% | 46% | 62% |
 | B1 | 88% | 51% | 71% |
 | B2 | 84% | 49% | 72% |
+
+## Found in a real test (2026-11-26)
+
+"Ige var på besøk hos bestefaren sin ___ i går." with options including
+*være* and the key *var*: the answer was already in the sentence, so no
+option fits. The answer-in-sentence check skipped all answers of three
+letters or fewer (meant for articles and prepositions such as *en*, *i*), so
+short verbs like *var*, *har*, *er* slipped through; the judge accepted it too.
+The exception now only applies to noun gender and preposition questions.
+
+## Correct-the-sentence questions and the grader (2026-11-26)
+
+Every third question is now a correct-the-sentence question: a sentence with
+one grammar error, which the learner rewrites. Open answers carry more
+information than a multiple-choice click (no guessing, and an explained
+mistake per grammar area), which is what the area ranking was missing.
+
+- **Generation:** the model writes the sentence with the error and the
+  correction; checks require a real difference of at most 3 words, complete
+  sentences, a subject, no repeat, and an LLM judgement that the first
+  sentence is wrong and the second right. Asked for a word order error,
+  gemma kept writing correct sentences (4 of 4 rejected), so word order
+  corrections are built from a checked word order multiple-choice question:
+  the gap filled with the wrong option is the error, filled with the answer
+  the correction.
+- **Grading** (`src/grader.py`): an answer equal to the reference (ignoring
+  case and final punctuation) is right without the LLM, an unchanged or empty
+  answer wrong. Anything else goes to the LLM with spaCy's word-by-word
+  analysis of how it differs from the reference, 3× at temperature 0.5. If
+  the verdicts disagree, the answer is flagged and doesn't count toward the
+  rating.
+- **First grader error found:** "i fjor har jeg bodd" (present perfect with a
+  finished past time) was accepted as correct, consistently. A general rule
+  in the prompt (finished past time needs the simple past) fixed this case.
+  The grading-accuracy evaluation (~30 hand-labelled answers) still has to
+  measure how often this kind of thing happens.
+
+## Grading accuracy: 30 hand-labelled answers (2026-11-26)
+
+Test set: `eval/grading_testset.json`, 10 correct-the-sentence questions (all
+four grammar areas, A1–B2) with 3 learner answers each: 13 correct (9 of them
+different from the reference: other valid fixes, rewrites, allowed variant
+forms) and 17 wrong (mostly near misses). Labels drafted by Claude, checked
+by hand. Results: `eval/results/grading_2026-11-26_1802/`.
+
+| Answers | Consistent (3× same verdict) | Accuracy | False alarms (right graded wrong) | Misses (wrong graded right) |
+|---|---|---|---|---|
+| all 30 | 29/30 (97%) | 25/29 (86%) | 2/13 (15%) | 2/16 (12%) |
+| 26 graded by the LLM | 25/26 (96%) | 21/25 (84%) | 2/9 (22%) | 2/16 (12%) |
+
+The 4 exact matches are decided without the LLM and are all right.
+
+**The errors follow two patterns:**
+- **False alarms are valid Bokmål variants the grader doesn't know.** "den
+  nye hytten" (the masculine form of a feminine noun, allowed in Bokmål) was
+  rejected as "must be hytta"; "toget var gått" (*være* as auxiliary for a
+  verb of motion) was rejected as "must be hadde gått". Both times the
+  grader stated a stricter rule than Bokmål has.
+- **Misses are meaning changes.** "Vi bor i nærheten av Oslo" (near Oslo
+  instead of in Oslo) and "gikk toget allerede" (was leaving instead of had
+  left) were accepted because they are grammatical. The grader checks
+  grammar much better than whether the meaning was kept.
+
+**Consistency:** one answer got different verdicts across the three runs
+("I morgen jeg reiser til Bergen", clearly wrong); it is flagged and would
+not have counted toward the rating, which is what the consistency check is
+for.
+
+**Not done on purpose:** the prompt could be given rules for these variants
+and for meaning changes, but then it would be tuned to this test set and a
+new set of answers would be needed to measure it fairly. With 13 correct and
+17 wrong answers, one more or fewer error moves the rates by 6–8 percentage
+points, so the figures are indications, not precise rates.

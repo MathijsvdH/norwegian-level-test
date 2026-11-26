@@ -1,0 +1,136 @@
+{
+  "description": "Hand-labelled learner answers to correct-the-sentence questions, for measuring the grader (eval/grading_eval.py). Each question has one error; each answer is labelled correct (a correct fix that keeps the meaning) or not. Answers that differ from the reference but are correct measure false alarms.",
+  "label_status": "Drafted by Claude, checked by hand by the student (2026-11-26)",
+  "questions": [
+    {
+      "id": "q1",
+      "level": "A1",
+      "grammar_area": "verb_tense",
+      "sentence": "I går spiser jeg pizza.",
+      "answer": "I går spiste jeg pizza.",
+      "explanation": "'I går' (yesterday) needs the simple past: spiste.",
+      "answers": [
+        {"id": "q1a", "text": "I går spiste jeg pizza", "correct": true, "note": "Reference without the full stop (exact match)."},
+        {"id": "q1b", "text": "I går har jeg spist pizza.", "correct": false, "note": "Present perfect with a finished past time ('i går')."},
+        {"id": "q1c", "text": "I går spiste jeg en pizza.", "correct": true, "note": "Correct fix; the added 'en' keeps the meaning."}
+      ]
+    },
+    {
+      "id": "q2",
+      "level": "A2",
+      "grammar_area": "noun_gender",
+      "sentence": "Jeg har kjøpt et ny sykkel.",
+      "answer": "Jeg har kjøpt en ny sykkel.",
+      "explanation": "'Sykkel' is masculine, so the article is 'en'.",
+      "answers": [
+        {"id": "q2a", "text": "Jeg har kjøpt ei ny sykkel.", "correct": false, "note": "'Sykkel' is masculine, not feminine."},
+        {"id": "q2b", "text": "Jeg har kjøpt en nytt sykkel.", "correct": false, "note": "Article fixed, but the adjective is now neuter."},
+        {"id": "q2c", "text": "Jeg har kjøpt meg en ny sykkel.", "correct": true, "note": "Correct fix; 'meg' is natural and keeps the meaning."}
+      ]
+    },
+    {
+      "id": "q3",
+      "level": "A2",
+      "grammar_area": "preposition",
+      "sentence": "Vi bor på Oslo.",
+      "answer": "Vi bor i Oslo.",
+      "explanation": "Cities take 'i': bo i Oslo.",
+      "answers": [
+        {"id": "q3a", "text": "vi bor i Oslo.", "correct": true, "note": "Reference in lower case (exact match)."},
+        {"id": "q3b", "text": "Vi bor til Oslo.", "correct": false, "note": "Still the wrong preposition."},
+        {"id": "q3c", "text": "Vi bor i nærheten av Oslo.", "correct": false, "note": "Grammatical, but changes the meaning (near Oslo instead of in Oslo)."}
+      ]
+    },
+    {
+      "id": "q4",
+      "level": "A2",
+      "grammar_area": "word_order",
+      "sentence": "I morgen jeg skal reise til Bergen.",
+      "answer": "I morgen skal jeg reise til Bergen.",
+      "explanation": "After 'i morgen' the verb comes second, before the subject.",
+      "answers": [
+        {"id": "q4a", "text": "Jeg skal reise til Bergen i morgen.", "correct": true, "note": "Correct fix by moving the time expression to the end."},
+        {"id": "q4b", "text": "I morgen skal reise jeg til Bergen.", "correct": false, "note": "The subject must come right after the finite verb."},
+        {"id": "q4c", "text": "I morgen jeg reiser til Bergen.", "correct": false, "note": "Still no inversion; only the verb form changed."}
+      ]
+    },
+    {
+      "id": "q5",
+      "level": "B1",
+      "grammar_area": "verb_tense",
+      "sentence": "Jeg har bodd i Trondheim i 2019.",
+      "answer": "Jeg bodde i Trondheim i 2019.",
+      "explanation": "A finished year ('i 2019') needs the simple past, not the present perfect.",
+      "answers": [
+        {"id": "q5a", "text": "Jeg bodde i Trondheim i 2019", "correct": true, "note": "Reference without the full stop (exact match)."},
+        {"id": "q5b", "text": "I 2019 bodde jeg i Trondheim.", "correct": true, "note": "Correct fix with the time first and correct inversion."},
+        {"id": "q5c", "text": "Jeg bor i Trondheim i 2019.", "correct": false, "note": "Present tense with a past year."}
+      ]
+    },
+    {
+      "id": "q6",
+      "level": "B1",
+      "grammar_area": "noun_gender",
+      "sentence": "Det gamle huset er større enn det nye hytta.",
+      "answer": "Det gamle huset er større enn den nye hytta.",
+      "explanation": "'Hytta' is feminine, so the determiner is 'den', not 'det'.",
+      "answers": [
+        {"id": "q6a", "text": "Det gamle huset er større enn den nye hytten.", "correct": true, "note": "Correct; the masculine form 'hytten' is also allowed in Bokmål."},
+        {"id": "q6b", "text": "Det gamle huset er større enn det nye hytten.", "correct": false, "note": "Changed the noun, but 'det' is still wrong."},
+        {"id": "q6c", "text": "Det gamle huset er større enn den ny hytta.", "correct": false, "note": "Determiner fixed, but the adjective needs the definite form 'nye'."}
+      ]
+    },
+    {
+      "id": "q7",
+      "level": "B1",
+      "grammar_area": "preposition",
+      "sentence": "Hun er interessert for musikk.",
+      "answer": "Hun er interessert i musikk.",
+      "explanation": "The fixed expression is 'interessert i'.",
+      "answers": [
+        {"id": "q7a", "text": "Hun er interessert i musikk", "correct": true, "note": "Reference without the full stop (exact match)."},
+        {"id": "q7b", "text": "Hun er interessert av musikk.", "correct": false, "note": "Still the wrong preposition."},
+        {"id": "q7c", "text": "Hun interesserer seg for musikk.", "correct": true, "note": "Correct rewrite: 'interessere seg for' means the same."}
+      ]
+    },
+    {
+      "id": "q8",
+      "level": "B1",
+      "grammar_area": "word_order",
+      "sentence": "Fordi jeg var syk, jeg ble hjemme.",
+      "answer": "Fordi jeg var syk, ble jeg hjemme.",
+      "explanation": "A fronted subordinate clause counts as the first element, so the verb comes next.",
+      "answers": [
+        {"id": "q8a", "text": "Jeg ble hjemme fordi jeg var syk.", "correct": true, "note": "Correct fix by putting the main clause first."},
+        {"id": "q8b", "text": "Fordi var jeg syk, ble jeg hjemme.", "correct": false, "note": "Main clause fixed, but inversion inside the subordinate clause is wrong."},
+        {"id": "q8c", "text": "Fordi jeg var syk, jeg blir hjemme.", "correct": false, "note": "Word order still wrong, and the tense changed."}
+      ]
+    },
+    {
+      "id": "q9",
+      "level": "B2",
+      "grammar_area": "verb_tense",
+      "sentence": "Da vi kom fram, har toget allerede gått.",
+      "answer": "Da vi kom fram, hadde toget allerede gått.",
+      "explanation": "Something finished before another past event needs the past perfect: hadde gått.",
+      "answers": [
+        {"id": "q9a", "text": "Da vi kom fram, var toget allerede gått.", "correct": true, "note": "Correct; 'gå' can take 'være' as auxiliary (var gått)."},
+        {"id": "q9b", "text": "Da vi kom fram, gikk toget allerede.", "correct": false, "note": "Grammatical, but changes the meaning (the train was leaving, not had left)."},
+        {"id": "q9c", "text": "Da vi kommer fram, har toget allerede gått.", "correct": false, "note": "Changed the other verb; the sentence is no longer about the past."}
+      ]
+    },
+    {
+      "id": "q10",
+      "level": "B2",
+      "grammar_area": "noun_gender",
+      "sentence": "De nye reglene har ført til en betydelig endringer.",
+      "answer": "De nye reglene har ført til betydelige endringer.",
+      "explanation": "'Endringer' is plural, so there is no article and the adjective is plural: betydelige.",
+      "answers": [
+        {"id": "q10a", "text": "De nye reglene har ført til en betydelig endring.", "correct": true, "note": "Correct fix by making the noun singular."},
+        {"id": "q10b", "text": "De nye reglene har ført til et betydelig endringer.", "correct": false, "note": "Still an article before a plural noun."},
+        {"id": "q10c", "text": "De nye reglene har ført til betydelig endringer.", "correct": false, "note": "Article removed, but the adjective must be plural: betydelige."}
+      ]
+    }
+  ]
+}

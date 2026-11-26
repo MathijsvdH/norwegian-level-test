@@ -51,10 +51,11 @@ def expected_score(rating: float, difficulty: float, n_options: int) -> float:
     doesn't know it can still guess right with probability 1 / n_options, so
     the chance of a right answer is guess + (1 − guess) × know. Without this,
     a lucky guess on a 2-option word order question would count as strong
-    evidence of a high level.
+    evidence of a high level. An open answer (correct-the-sentence) can't be
+    guessed; pass `n_options=0` for it.
     """
     know = 1 / (1 + 10 ** ((difficulty - rating) / config.RATING_SCALE))
-    guess = 1 / n_options
+    guess = 1 / n_options if n_options else 0.0
     return guess + (1 - guess) * know
 
 

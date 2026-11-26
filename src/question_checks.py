@@ -20,7 +20,7 @@ import spacy
 
 from src import config
 from src.llm import chat_structured
-from src.models import Question, judge_schema
+from src.models import Question, SentencePairJudgement, judge_schema
 
 # --- Prompt for the one-right-answer judge -------------------------------------
 
@@ -102,7 +102,10 @@ def answer_in_sentence(question: Question) -> str | None:
             if _contains_phrase(question.sentence, word):
                 return f"'{word}' from the answer '{answer}' also appears in the sentence"
         return None
-    if " " not in answer and len(answer) <= 3:
+    # The short-word exception is only for articles and prepositions. For verbs
+    # it let through 'Ige var på besøk hos bestefaren sin ___ i går.' with the
+    # answer 'var' (found in a real test).
+    if question.grammar_area in ("noun_gender", "preposition") and " " not in answer and len(answer) <= 3:
         return None
     if _contains_phrase(question.sentence, answer):
         return f"answer '{answer}' already appears in the sentence"
@@ -278,13 +281,19 @@ def missing_subject(question: Question) -> str | None:
     good sentences like 'Hjemme er det en stor sofa.', because the parser
     attached 'det' elsewhere.
     """
-    doc = _nlp()(fill_gap(question.sentence, question.answer))
-    # A preposition never is a subject. Without this rule 'I var i Spania
-    # forrige sommer.' passed (run 5): spaCy tagged 'I' as a preposition and
-    # still labelled it as the subject.
-    if not any(token.dep_ in SUBJECT_DEPS and token.pos_ != "ADP" for token in doc):
+    if not has_subject(fill_gap(question.sentence, question.answer)):
         return "spaCy finds no subject in the sentence"
     return None
+
+
+def has_subject(sentence: str) -> bool:
+    """Whether spaCy finds a subject (or formal 'det') anywhere in the sentence.
+
+    A preposition never is a subject. Without that rule 'I var i Spania
+    forrige sommer.' passed (run 5): spaCy tagged 'I' as a preposition and
+    still labelled it as the subject.
+    """
+    return any(token.dep_ in SUBJECT_DEPS and token.pos_ != "ADP" for token in _nlp()(sentence))
 
 
 # --- LLM check -----------------------------------------------------------------
@@ -346,4 +355,71 @@ def run_checks(
             return name, detail
     if judge:
         return not_one_right_answer(question, model)
+    return None
+
+
+# --- Correct-the-sentence questions --------------------------------------------
+
+PAIR_JUDGE_SYSTEM_PROMPT = """You check two Norwegian (Bokmål) sentences for a grammar test.
+For each sentence, decide whether it is correct, natural Bokmål.
+Reply with JSON with the keys: error_sentence_is_correct, corrected_sentence_is_correct."""
+
+PAIR_JUDGE_USER_PROMPT = """Sentence with an error: {sentence}
+Corrected sentence: {corrected}"""
+
+
+def normalise_sentence(text: str) -> str:
+    """Lowercase, collapse whitespace and drop final punctuation, for comparing sentences."""
+    return " ".join(text.lower().split()).rstrip(" .!?")
+
+
+def word_changes(a: str, b: str) -> int:
+    """How many words differ between two sentences (the larger side of each change)."""
+    words_a, words_b = normalise_sentence(a).split(), normalise_sentence(b).split()
+    matcher = difflib.SequenceMatcher(None, words_a, words_b)
+    return sum(
+        max(i2 - i1, j2 - j1)
+        for op, i1, i2, j1, j2 in matcher.get_opcodes()
+        if op != "equal"
+    )
+
+
+def correction_checks(question: Question, *, earlier: list[str], model: str, judge: bool) -> tuple[str, str] | None:
+    """Checks for a correct-the-sentence question; returns the first failure as (check, detail).
+
+    - the two sentences must differ, by at most `config.MAX_CHANGED_WORDS`
+      words, so there is one clear error to find
+    - both sentences complete, without brackets, not a repeat
+    - the LLM must judge the error sentence wrong and the correction right
+    """
+    changes = word_changes(question.sentence, question.answer)
+    if changes == 0:
+        return "no_error", "the sentence and its correction are the same"
+    if changes > config.MAX_CHANGED_WORDS:
+        return "too_many_changes", f"{changes} words differ between the sentence and its correction"
+    for sentence in (question.sentence, question.answer):
+        if re.search(r"[()\[\]{}]", sentence):
+            return "brackets_in_sentence", f"brackets in '{sentence}'"
+        if len(sentence.split()) < config.MIN_SENTENCE_WORDS or not sentence.endswith((".", "!", "?")):
+            return "incomplete_sentence", f"'{sentence}' is not a complete sentence"
+    if not has_subject(question.answer):
+        return "missing_subject", f"spaCy finds no subject in '{question.answer}'"
+    detail = too_similar(question, earlier)
+    if detail:
+        return "too_similar", detail
+    if not judge:
+        return None
+
+    verdict, _ = chat_structured(
+        SentencePairJudgement,
+        PAIR_JUDGE_SYSTEM_PROMPT,
+        PAIR_JUDGE_USER_PROMPT.format(sentence=question.sentence, corrected=question.answer),
+        purpose="judge_correction",
+        temperature=config.GRADING_TEMPERATURE,
+        model=model,
+    )
+    if verdict.error_sentence_is_correct:
+        return "error_not_found", "the judge found no error in the sentence with the error"
+    if not verdict.corrected_sentence_is_correct:
+        return "correction_wrong", "the judge found the corrected sentence wrong"
     return None

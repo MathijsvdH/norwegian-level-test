@@ -29,6 +29,25 @@ GRADING_TEMPERATURE = 0.0
 # How often an LLM call is retried when its output fails schema validation.
 MAX_RETRIES = 3
 
+# --- Correct-the-sentence questions and grading (src/grader.py) ----------------
+
+# Every n-th question in a test is a correct-the-sentence question; the rest
+# are multiple choice. Open answers carry more information (no guessing, an
+# explained mistake), but each takes longer to answer and to grade.
+CORRECTION_EVERY = 3
+
+# A generated error may change at most this many words (word order errors
+# move words around, so more than one word can differ).
+MAX_CHANGED_WORDS = 3
+
+# Each open answer is graded this many times; if the verdicts disagree the
+# answer is flagged as inconsistent and doesn't count toward the rating.
+CONSISTENCY_RUNS = 3
+# Grading at temperature 0 would give the same verdict three times by
+# construction, so the repeated grading uses a little randomness to show how
+# stable a verdict really is.
+CONSISTENCY_TEMPERATURE = 0.5
+
 # --- Question checks (src/question_checks.py) ----------------------------------
 
 # How many questions the generator may write before giving up, when a

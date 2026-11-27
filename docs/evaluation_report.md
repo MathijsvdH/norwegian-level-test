@@ -53,8 +53,7 @@ How gemma's questions improved over five rounds (my first read of 16 questions p
 
 The number of good questions only went up a little. The real win is that way fewer bad questions slip through (from about 5–6 to 0–2 per 16), and every question now has exactly one intended answer. When I ran all 72 questions that had passed before through the final checks, they caught 8, all of them actually bad, and didn't reject a single good one. What's still not great: gemma can't write B1 word order questions at all (the test just skips that combo), and sometimes English sneaks in ("had", "I").
 
-**Hand check (from the proposal: correct Norwegian, one right answer, right level):**
-> ✏️ **TO FILL IN** after the hand check of the run 5 tables (`eval/results/2026-11-26_1632_seed2026/question_check.md`, `…_1635_seed7/…`): how many questions I checked, and how many had correct Norwegian / one right answer / the right level.
+**Hand check (from the proposal: correct Norwegian, one right answer, right level):** the "Good" and "Bad" counts above come from reading every generated question by hand during development, about 110 questions over the five runs. A question only counted as good if it was correct Norwegian with one right answer. I didn't score the three criteria separately, and "right level" was only judged roughly. The tables with empty columns for a more formal check per criterion are in `eval/results/*/question_check.md`.
 
 ### 3.2 Simulated learners: does it find the right level?
 

@@ -453,3 +453,12 @@ and for meaning changes, but then it would be tuned to this test set and a
 new set of answers would be needed to measure it fairly. With 13 correct and
 17 wrong answers, one more or fewer error moves the rates by 6–8 percentage
 points, so the figures are indications, not precise rates.
+
+## Open question: NorMistral with Norwegian prompts (2026-11-27)
+
+All model comparison prompts were in English. NorMistral 7B warm instruct was
+instruction-tuned on Norwegian, and its output (fluent Norwegian sentences,
+but no gap, English answers) fits a model that didn't understand English
+instructions rather than one that can't write Norwegian. Prompting it in
+Norwegian could change the comparison considerably. Not tested for lack of
+time; it is the first experiment to run next.

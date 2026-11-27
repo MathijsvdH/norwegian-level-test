@@ -1,7 +1,7 @@
 """Streamlit app: the test screen and the result dashboard.
 
 Run from the repo root:
-    uv run streamlit run app.py
+    uv run python -m streamlit run app.py
 
 The app is a thin layer over the LangGraph loop in `src.graph`: it starts a
 test, shows each question the graph pauses on, sends the chosen option back,
@@ -13,12 +13,16 @@ on every click, so everything that must survive a click lives in
 - step:     what the graph returned last (a question or the result)
 - feedback: the learner's last answer, shown while the next question is made
 - pending:  the graph's next step, generated while the feedback is shown
+- prefetch: the first question, generated in the background while the
+            learner types their name
 """
+
+from concurrent.futures import ThreadPoolExecutor
 
 import streamlit as st
 
 from src import config, db
-from src.graph import answer, build_graph, start_test
+from src.graph import answer, build_graph, first_question, start_test
 
 AREA_NAMES = {
     "word_order": "Word order (V2)",
@@ -36,9 +40,15 @@ def get_graph():
     return build_graph()
 
 
+@st.cache_resource
+def get_executor() -> ThreadPoolExecutor:
+    """A background worker for generating the first question ahead of time."""
+    return ThreadPoolExecutor(max_workers=2)
+
+
 def reset() -> None:
     """Forget the current test, back to the start screen."""
-    for key in ("thread", "step", "feedback", "pending"):
+    for key in ("thread", "step", "feedback", "pending", "prefetch"):
         st.session_state.pop(key, None)
 
 
@@ -58,16 +68,29 @@ def start_screen() -> None:
         "An adaptive grammar test for Norwegian (Bokmål). It estimates your level from A1 to B2 "
         f"in up to {config.MAX_QUESTIONS} multiple-choice questions, adjusting the difficulty to your answers."
     )
+    # Start making the first question right away, while the learner types.
+    if "prefetch" not in st.session_state:
+        st.session_state.prefetch = get_executor().submit(first_question)
+
     name = st.text_input("Your name", placeholder="Used to keep your results, no account needed")
     if name.strip():
         history = db.user_history(db.get_or_create_user(name))
         if history:
             st.caption(f"Earlier results: {' → '.join(h['sub_level'] for h in history)}. "
                        "The test starts from your last level.")
-    if st.button("Start test", type="primary", disabled=not name.strip()):
+    # The button stays enabled: the name typed so far is sent along with the
+    # click, so there's no need to press Enter first.
+    if st.button("Start test", type="primary"):
+        if not name.strip():
+            st.warning("Type your name first.")
+            return
         st.session_state.user_id = db.get_or_create_user(name)
         with st.spinner("Preparing your first question…"):
-            st.session_state.thread, st.session_state.step = start_test(get_graph(), name.strip())
+            try:
+                prefetched = st.session_state.pop("prefetch").result()
+            except Exception:  # a failed background run: the test generates its own
+                prefetched = None
+            st.session_state.thread, st.session_state.step = start_test(get_graph(), name.strip(), prefetched)
         st.rerun()
 
 

@@ -40,7 +40,7 @@ You need a computer with a reasonably good graphics card. Everything runs on you
    ```
 3. Start the test:
    ```bash
-   uv run streamlit run app.py
+   uv run python -m streamlit run app.py
    ```
    It opens in your browser. Type your name and go.
 

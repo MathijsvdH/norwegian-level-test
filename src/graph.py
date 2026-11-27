@@ -41,6 +41,7 @@ class TestState(TypedDict, total=False):
     """Everything the loop needs between steps."""
 
     user_name: str
+    prefetched: dict | None  # a first question generated before the test started
     user_id: int
     session_id: int
     rating: dict  # LearnerRating.to_dict()
@@ -79,6 +80,10 @@ def generate(state: TestState) -> TestState:
     only `config.MAX_FALLBACK_PAIRS` pairs are tried before the test ends
     with an error.
     """
+    if state.get("prefetched") and not state["answers"]:
+        # The app generated the first question while the learner typed their
+        # name, so the test can start without waiting.
+        return {"question": state["prefetched"], "prefetched": None, "chosen": None, "grading": None}
     rating = LearnerRating.from_dict(state["rating"])
     number = len(state["answers"]) + 1
     make = generate_correction if number % config.CORRECTION_EVERY == 0 else generate_question
@@ -207,10 +212,32 @@ def _step(output: dict) -> dict:
     return {"result": output["result"], "last": answers[-1] if answers else None}
 
 
-def start_test(graph, user_name: str) -> tuple[dict, dict]:
-    """Start a test; returns the thread config (keep it for `answer`) and the first step."""
+def first_question() -> dict | None:
+    """Generate the question a new test starts with, before the test exists.
+
+    The app calls this in the background as soon as the start screen opens
+    (like a mail app loading your inbox while you type your password). It
+    uses the default start level, so a returning learner with another level
+    gets one question at B1 first; the rating corrects for that after one
+    answer. Returns None if no question could be made.
+    """
+    rating = LearnerRating.start()
+    candidates = [pair for pair in rating.next_candidates() if pair not in config.UNAVAILABLE_PAIRS]
+    for level, area in candidates[: config.MAX_FALLBACK_PAIRS]:
+        try:
+            return generate_question(level, area).question.model_dump()
+        except QuestionGenerationError:
+            continue
+    return None
+
+
+def start_test(graph, user_name: str, prefetched: dict | None = None) -> tuple[dict, dict]:
+    """Start a test; returns the thread config (keep it for `answer`) and the first step.
+
+    `prefetched` is a first question from `first_question`, if the app made one.
+    """
     thread = {"configurable": {"thread_id": str(uuid.uuid4())}}
-    return thread, _step(graph.invoke({"user_name": user_name}, thread))
+    return thread, _step(graph.invoke({"user_name": user_name, "prefetched": prefetched}, thread))
 
 
 def answer(graph, thread: dict, chosen: str) -> dict:

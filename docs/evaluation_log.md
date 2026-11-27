@@ -462,3 +462,26 @@ but no gap, English answers) fits a model that didn't understand English
 instructions rather than one that can't write Norwegian. Prompting it in
 Norwegian could change the comparison considerably. Not tested for lack of
 time; it is the first experiment to run next.
+
+## Real check: my own test (2026-11-27)
+
+Result: B1, rating 764, 9/15 right (static quiz said "close to B1, not quite").
+- Questions per area: noun gender 13, preposition 1, verb tense 1, word order 0.
+  Cause: `next_candidates` lists pairs level-first, so with B1 word order
+  unavailable and B1 verb/preposition generation sometimes failing, the
+  fallback (3 pairs) lands on another area at B1, usually noun gender, which
+  almost always generates. Fix (not done): try the same area at another level
+  before switching areas.
+- Mistakes: 4 real *den* vs *det/de* errors and "et liten hus" (should be
+  "lite"); one debatable key (*om* vs *på sommeren*); one broken correction
+  question ("I tror at det blir en solig dag i morgen": English "I", *solig* is
+  not a word). The subject check accepted it because of *det* in the
+  subordinate clause, and the learner's correct fix ("Jeg tror …") was graded
+  wrong.
+
+Fix (2026-11-27): `next_candidates` now tries each area at the nearest and
+second-nearest level before moving to the next area. A new test now starts
+with A2 word order instead of B1 noun gender. Simulation rerun
+(`eval/results/simulation_2026-11-27_2316/`): within one sub-level A2 87%,
+B1 89%, B2 83% (was 87/88/84); weak area ranked lowest 52/54/50% (was
+46/51/49), in the lowest two 68/73/72% (was 62/71/72). Not yet tried in a real test.

@@ -150,9 +150,12 @@ class LearnerRating:
           the previous question goes last, so the test doesn't keep asking
           about the same area.
 
-        The other levels follow as fallbacks, nearest first, for when no
-        question can be generated for a pair (B1 word order failed in every
-        model comparison run).
+        Fallbacks, for when no question can be generated for a pair (B1 word
+        order failed in every model comparison run): each area is tried at
+        the nearest and the second-nearest level before the next area. An
+        earlier version tried all areas at the nearest level first; in a real
+        test that turned 13 of 15 questions into noun gender questions,
+        because those almost always generate (see docs/evaluation_log.md).
         """
         unasked = [a for a in config.GRAMMAR_AREAS if a not in self.asked_areas]
         if unasked:
@@ -163,7 +166,9 @@ class LearnerRating:
             areas = [a for a in areas if a != previous] + [previous]
 
         levels = sorted(config.LEVELS, key=lambda level: abs(level_difficulty(level) - self.overall.value))
-        return [(level, area) for level in levels for area in areas]
+        first = [(level, area) for area in areas for level in levels[:2]]
+        rest = [(level, area) for level in levels[2:] for area in areas]
+        return first + rest
 
     def should_stop(self) -> bool:
         """Whether the test can end: enough questions, or the rating has settled."""

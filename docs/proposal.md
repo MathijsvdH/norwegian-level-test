@@ -1,7 +1,5 @@
 # NLP Exercise Proposal: Adaptive Norwegian Level Test
 
-**Student:** Mathijs · **Date:** November 2026
-
 ## Design challenge
 
 > Design an **adaptive testing app** to enable **learners of Norwegian (Bokmål)**, **when preparing for study in Norway**, to **find out their CEFR level (A1–B2) and which grammar areas hold them back**, with **the level estimate within one sub-level of the true level after 15 questions**.

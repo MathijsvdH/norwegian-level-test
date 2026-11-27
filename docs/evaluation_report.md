@@ -1,8 +1,7 @@
 # Evaluation report: Adaptive Norwegian Level Test
 
-**Student:** Mathijs · **Date:** November 2026
 
-> **Design challenge:** an adaptive testing app that lets learners of Norwegian (Bokmål), preparing for study in Norway, find out their CEFR level (A1–B2) and which grammar areas hold them back, with **the level estimate within one sub-level of the true level after 15 questions**.
+I made an adaptive testing app that lets learners of Norwegian (Bokmål), e.g. preparing for study in Norway, find out their CEFR level (A1–B2) and which grammar areas hold them back, with **the level estimate within one sub-level of the true level after 15 questions**.
 
 Short version: the level part works pretty well (in simulation), the "what holds you back" part only half works, and I learned a lot about how much LLMs copy whatever you show them. Every experiment with all the details and dates is in [`evaluation_log.md`](evaluation_log.md). This report is the summary.
 
@@ -17,9 +16,10 @@ A local AI model (gemma4:12b, running on my own laptop through Ollama) writes ev
 - **Rating:** 12 steps from A1- to B2+. It takes into account that you can guess right on multiple choice. The test stops after 15 questions, or earlier when your level stops moving.
 
 **What changed compared to my proposal** (each because of something I measured):
+
 - **Fill in the blank became multiple choice.** With an open gap there were often several right answers ("Vi går ___ fjellet": på, til and i all work), so as a learner you couldn't know what was being asked.
 - **I dropped the short writing prompts.** The "fix this sentence" questions already give open answers with explained mistakes, and this was supposed to stay a small exercise.
-- **Weak grammar areas are shown as a ranking plus your actual mistakes**, not as a hard "this is your weak spot" (see 3.3 for why).
+- **Weak grammar areas are shown as a ranking plus your actual mistakes**, not as a hard "this is your weak spot".
 
 ## 2. Which AI model? NorMistral vs. the general ones
 
@@ -33,7 +33,7 @@ My plan was to use NorMistral, a model trained specifically on Norwegian, hoping
 
 NorMistral writes nice Norwegian, but it just didn't get the task. In run 1 it only produced gaps because it copied my example sentence. Without examples it basically never wrote a gap at all, and gave answers in English or Nynorsk, or even template placeholders like `{{name}}`. **So I went with gemma4:12b.**
 
-The other big lesson from run 1: **all models copied my prompt examples way too much.** Almost every mistake traced back to a phrase in the prompt (my jacket example sentence, "Etter jobben", "(liten)"). Telling the model "don't reuse this" didn't help at all; small models follow what you *show* them, not what you *forbid*. Removing the examples and getting variety from a random topic fixed it.
+The other big lesson from run 1: **all models copied my prompt examples way too much.** Almost every mistake traced back to a phrase in the prompt (my jacket example sentence, "Etter jobben", "(liten)"). Telling the model "don't reuse this" didn't help at all; small models follow what you show them. Removing the examples and getting variety from a random topic fixed it.
 
 One thing I didn't test, and wish I had: all my prompts were in English, while NorMistral was trained on Norwegian instructions. Its output (good Norwegian, task not understood) looks exactly like a model that doesn't follow English instructions well. Prompting it in Norwegian could change the result a lot. That's the first thing I'd try next.
 
@@ -53,7 +53,6 @@ How gemma's questions improved over five rounds (my first read of 16 questions p
 
 The number of good questions only went up a little. The real win is that way fewer bad questions slip through (from about 5–6 to 0–2 per 16), and every question now has exactly one intended answer. When I ran all 72 questions that had passed before through the final checks, they caught 8, all of them actually bad, and didn't reject a single good one. What's still not great: gemma can't write B1 word order questions at all (the test just skips that combo), and sometimes English sneaks in ("had", "I").
 
-**Hand check (from the proposal: correct Norwegian, one right answer, right level):** the "Good" and "Bad" counts above come from reading every generated question by hand during development, about 110 questions over the five runs. A question only counted as good if it was correct Norwegian with one right answer. I didn't score the three criteria separately, and "right level" was only judged roughly. The tables with empty columns for a more formal check per criterion are in `eval/results/*/question_check.md`.
 
 ### 3.2 Simulated learners: does it find the right level?
 
@@ -99,6 +98,7 @@ I took the full test myself: **B1, rating 764, 9 out of 15 right.** 764 is right
 The mistakes it showed me were mostly spot on: four times I picked *den* where it had to be *det* or *de* (*det* været, *de* skyer, *det* gamle huset), and I wrote "et **liten** hus" instead of "et **lite** hus". That's a real pattern I recognise: I default to *den* and forget about neuter and plural.
 
 But my own test also showed two problems the evaluations above missed:
+
 - **13 of my 15 questions were about noun gender.** I got only one preposition question, one verb tense question and zero word order questions. The cause: B1 word order is skipped, and when a B1 verb or preposition question fails to generate, the test falls back to another area at the same level instead of the same area at another level, and noun gender questions almost always succeed. So for me the area ranking meant very little. **Fixed after this test:** the fallback now tries the same area at the next level first (so a B1 learner gets A2 word order questions instead of yet another noun gender one). Re-running the simulation with this fix gave practically the same level accuracy and slightly better area detection; those are the numbers in 3.2 and 3.3.
 - **One broken question got through:** "I tror at det blir en solig dag i morgen" (English "I", and *solig* isn't a word; it should be *solrik*). I fixed "I" to "Jeg", which was a correct fix, and still got marked wrong. One other question was debatable: it wanted "**om** sommeren" instead of "**på** sommeren", while *på* is also used.
 
@@ -110,15 +110,16 @@ So: the level matches my own feeling and the quiz, the mistakes it explained wer
 - Making a question takes about 10–15 seconds. The app hides some of that: the first question loads while you type your name, and the next one while you read the feedback.
 - gemma4:12b can't write B1 word order questions, so the test skips them.
 - The grader doesn't know every allowed Bokmål variant, and doesn't really check whether the meaning was kept.
-- The grammar areas are a hint, not a diagnosis (see 3.3). In my own test 13 of 15 questions were about noun gender because of how the fallback worked; that's fixed now, but not yet tried in a real test (see 3.5).
+- The grammar areas are a hint, not a diagnosis. In my own test 13 of 15 questions were about noun gender because of how the fallback worked; that's fixed now, but not yet tried in a real test.
 - A question's difficulty is just the level it was made for; it isn't calibrated on real answers.
-- I only prompted NorMistral in English; in Norwegian it might do a lot better (untested, see section 2).
+- I only prompted NorMistral in English; in Norwegian it might do a lot better (untested).
 
 ## 5. Conclusion
 
 Putting the LLM inside a loop does what a plain chatbot can't: it keeps track of your level, picks every next question based on how you're doing, and grades open answers in a way that's checked and repeatable. In simulation the level comes out within one step in 83–89% of 15-question tests, which is close to what I aimed for. The "what's holding you back" part only half works: multiple-choice answers say too little per area, and the explained mistakes from the "fix this sentence" questions turned out to be the more useful part.
 
 My three biggest takeaways:
+
 1. LLMs copy your prompt examples instead of following your rules.
 2. A Norwegian-specific model is no use if it doesn't get the task (at least when you talk to it in English).
 3. Most of the quality gains came from simple checks in code, not from writing better prompts.
